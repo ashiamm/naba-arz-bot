@@ -6,6 +6,7 @@ import io
 import json
 import os
 import re
+import sys
 import time
 from difflib import SequenceMatcher
 from urllib.parse import urljoin, urlsplit, urlunsplit
@@ -23,9 +24,12 @@ except ImportError:
     userdata = None
     IN_COLAB = False
 
-GROQ_MODEL = "openai/gpt-oss-20b"
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_COOLDOWN_SECONDS = 300
+GROQ_MODELS = (
+    "llama-3.1-8b-instant",
+    "llama-3.3-70b-versatile",
+    "openai/gpt-oss-20b",
+)
 
 SEEN_FILE = "seen_news.json"
 CHECK_INTERVAL_MINUTES = 15
@@ -53,19 +57,24 @@ FINANCIAL_EXACT_KEYWORDS = (
     "forex", "dollar", "usd", "euro", "eur", "yen", "yuan", "currency", "currencies",
     "gold", "silver", "crude oil", "brent", "commodities", "commodity",
     "crypto", "bitcoin", "tariff", "tariffs", "unemployment", "payroll", "retail sales",
-    "treasury", "yield", "yields", "bonds", "central bank", "stock market"
+    "treasury", "yield", "yields", "bonds", "central bank", "stock market",
 )
 
 NON_FINANCIAL_NOISE = (
     "gen z", "millennials", "boomers", "adulthood", "turning 30", "dating",
     "relationship", "celebrity", "movie", "tv show", "fashion", "recipe", "horoscope",
-    "sports", "football", "basketball", "tennis", "wedding"
+    "sports", "football", "basketball", "tennis", "wedding",
 )
 
-groq_disabled_until = 0.0
+HTTP_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    )
+}
 
 
-def _get_secret(key):
+def _get_secret(key: str) -> str:
     if IN_COLAB and userdata is not None:
         try:
             val = userdata.get(key)
@@ -83,9 +92,9 @@ def load_tokens():
     groq_api_key = _get_secret("GROQ_API_KEY")
 
     if token.count(":") != 1:
-        raise ValueError("TELEGRAM_BOT_TOKEN format is wrong! It must contain exactly one ':'")
+        raise ValueError("TELEGRAM_BOT_TOKEN format is invalid; expected '<id>:<hash>'.")
     if not channel_id:
-        raise ValueError("TELEGRAM_CHAT_ID is empty!")
+        raise ValueError("TELEGRAM_CHAT_ID is empty.")
 
     if not channel_url and channel_id.startswith("@"):
         channel_url = f"https://t.me/{channel_id[1:]}"
@@ -93,15 +102,18 @@ def load_tokens():
     return token, channel_id, channel_url, groq_api_key
 
 
-def normalize_link(link):
+def normalize_link(link: str) -> str:
     if not link:
         return ""
-    parts = urlsplit(link.strip())
-    clean_path = re.sub(r"/+$", "", parts.path)
-    return urlunsplit((parts.scheme.lower(), parts.netloc.lower(), clean_path, "", ""))
+    try:
+        parts = urlsplit(link.strip())
+        clean_path = re.sub(r"/+$", "", parts.path)
+        return urlunsplit((parts.scheme.lower(), parts.netloc.lower(), clean_path, "", ""))
+    except Exception:
+        return link.strip()
 
 
-def make_content_fingerprint(title, summary):
+def make_content_fingerprint(title: str, summary: str) -> str:
     normalized = re.sub(r"\W+", " ", f"{title} {summary}".lower()).strip()
     return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
 
@@ -114,15 +126,19 @@ def load_seen():
         with open(SEEN_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
         if isinstance(data, list):
-            return {"links": [normalize_link(x) for x in data if x], "fingerprints": [], "titles": []}
+            return {
+                "links": [normalize_link(x) for x in data if x],
+                "fingerprints": [],
+                "titles": [],
+            }
         if isinstance(data, dict):
             return {
                 "links": [normalize_link(x) for x in data.get("links", []) if x],
-                "fingerprints": list(data.get("fingerprints", [])),
-                "titles": list(data.get("titles", [])),
+                "fingerprints": [str(x) for x in data.get("fingerprints", []) if x],
+                "titles": [str(x) for x in data.get("titles", []) if x],
             }
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"[STATE WARNING] Could not read {SEEN_FILE}: {exc}", file=sys.stderr)
     return default_state
 
 
@@ -136,7 +152,7 @@ def save_seen(seen_state):
         json.dump(trimmed, f, ensure_ascii=False, indent=2)
 
 
-def is_duplicate_news(seen_state, link, title, summary):
+def is_duplicate_news(seen_state, link: str, title: str, summary: str) -> bool:
     norm_link = normalize_link(link)
     fp = make_content_fingerprint(title, summary)
     clean_title = re.sub(r"\W+", " ", (title or "").lower()).strip()
@@ -152,7 +168,7 @@ def is_duplicate_news(seen_state, link, title, summary):
     return False
 
 
-def mark_news_seen(seen_state, link, title, summary):
+def mark_news_seen(seen_state, link: str, title: str, summary: str):
     norm_link = normalize_link(link)
     fp = make_content_fingerprint(title, summary)
     clean_title = re.sub(r"\W+", " ", (title or "").lower()).strip()
@@ -164,26 +180,35 @@ def mark_news_seen(seen_state, link, title, summary):
         seen_state.setdefault("titles", []).append(clean_title)
 
 
-def extract_image_url(entry, base_link=""):
+def clean_html_text(raw_text: str) -> str:
+    if not raw_text:
+        return ""
+    text = html.unescape(str(raw_text))
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"\s+", " ", text)
+    return text.strip()
+
+
+def extract_image_url(entry, base_link: str = "") -> str:
     for field in ("media_content", "media_thumbnail"):
         items = entry.get(field)
         if isinstance(items, list):
             for item in items:
                 u = (item.get("url") or "").strip()
-                if u:
+                if u and not u.startswith("data:"):
                     return urljoin(base_link, u) if base_link else u
 
     for lk in entry.get("links") or []:
         rel = (lk.get("rel") or "").lower()
         mtype = (lk.get("type") or "").lower()
         href = (lk.get("href") or "").strip()
-        if href and (mtype.startswith("image/") or rel == "enclosure"):
+        if href and not href.startswith("data:") and (mtype.startswith("image/") or rel == "enclosure"):
             if not mtype or mtype.startswith("image/"):
                 return urljoin(base_link, href) if base_link else href
 
     raw_html = entry.get("summary") or entry.get("description") or ""
     if raw_html:
-        unescaped = html.unescape(raw_html)
+        unescaped = html.unescape(str(raw_html))
         match = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', unescaped, flags=re.IGNORECASE)
         if match:
             u = match.group(1).strip()
@@ -193,64 +218,53 @@ def extract_image_url(entry, base_link=""):
     return ""
 
 
-def fetch_og_image(article_url):
+def fetch_og_image(article_url: str) -> str:
     if not article_url:
         return ""
     try:
-        headers = {"User-Agent": "Mozilla/5.0"}
-        resp = requests.get(article_url, headers=headers, timeout=10)
+        resp = requests.get(article_url, headers=HTTP_HEADERS, timeout=10)
         if resp.status_code != 200:
             return ""
-        m = re.search(
+        patterns = [
             r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
-            resp.text,
-            flags=re.IGNORECASE,
-        )
-        if not m:
-            m = re.search(
-                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
-                resp.text,
-                flags=re.IGNORECASE,
-            )
-        return urljoin(article_url, html.unescape(m.group(1).strip())) if m else ""
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+        ]
+        for pat in patterns:
+            m = re.search(pat, resp.text, flags=re.IGNORECASE)
+            if m:
+                u = html.unescape(m.group(1).strip())
+                if u and not u.startswith("data:"):
+                    return urljoin(article_url, u)
     except Exception:
-        return ""
+        pass
+    return ""
 
 
-def clean_html_text(raw_text):
-    if not raw_text:
-        return ""
-    text = html.unescape(raw_text)
-    text = re.sub(r"<[^>]+>", " ", text)
-    text = re.sub(r"\s+", " ", text)
-    return text.strip()
-
-
-def _has_term(text, term):
+def _has_term(text: str, term: str) -> bool:
     pattern = r"(?<!\w)" + re.escape(term.lower()) + r"(?!\w)"
     return re.search(pattern, text) is not None
 
 
-def is_financial_news(title, summary, link):
+def is_financial_news(title: str, summary: str, link: str) -> bool:
     haystack = f"{title} {summary} {link}".lower()
     if any(_has_term(haystack, noise) for noise in NON_FINANCIAL_NOISE):
         return False
     return any(_has_term(haystack, kw) for kw in FINANCIAL_EXACT_KEYWORDS)
 
 
-def get_unseen_news_batch(seen_state, limit=MAX_POSTS_PER_RUN):
+def get_unseen_news_batch(seen_state, limit: int = MAX_POSTS_PER_RUN):
     found = []
     batch_links = set()
     batch_fps = set()
 
     for url in RSS_FEEDS:
         try:
-            feed = feedparser.parse(url)
+            feed = feedparser.parse(url, agent=HTTP_HEADERS["User-Agent"])
             if getattr(feed, "bozo", False) and not getattr(feed, "entries", None):
                 print(f"[RSS WARNING] Invalid or unreachable feed: {url}")
                 continue
 
-            for entry in feed.entries[:15]:
+            for entry in (getattr(feed, "entries", None) or [])[:15]:
                 raw_link = (entry.get("link") or "").strip()
                 norm_link = normalize_link(raw_link)
                 title = clean_html_text(entry.get("title", ""))
@@ -284,13 +298,13 @@ def get_unseen_news_batch(seen_state, limit=MAX_POSTS_PER_RUN):
 
                 if len(found) >= limit:
                     return found
-        except Exception as e:
-            print(f"[RSS ERROR] {url}: {e}")
+        except Exception as exc:
+            print(f"[RSS ERROR] {url}: {exc}")
 
     return found
 
 
-def pick_topic_emoji(news, rewritten_text=""):
+def pick_topic_emoji(news, rewritten_text: str = "") -> str:
     text = f"{news.get('title', '')} {news.get('summary', '')} {rewritten_text}".lower()
     if any(k in text for k in ("fraud", "convicted", "court", "lawsuit", "sec", "fine", "تقلب", "دادگاه", "حکم", "جریمه")):
         return "⚖️"
@@ -309,17 +323,16 @@ def pick_topic_emoji(news, rewritten_text=""):
     return "📊"
 
 
-def _format_asset_line(line):
-    clean = re.sub(r"^[🟢🔴🟡🥇💵💶🪙•\-*]+\s*", "", line).strip()
+def _format_asset_line(line: str) -> str:
+    clean = re.sub(r"^[🟢🔴🟡🥇💵💶🪙🔸•\-*]+\s*", "", line).strip()
     if ":" in clean:
         label, desc = clean.split(":", 1)
-        label, desc = label.strip(), desc.strip()
     elif "：" in clean:
         label, desc = clean.split("：", 1)
-        label, desc = label.strip(), desc.strip()
     else:
         return html.escape(clean)
 
+    label, desc = label.strip(), desc.strip()
     icon = "🔸"
     if "طلا" in label:
         icon = "🥇"
@@ -340,10 +353,15 @@ def _format_asset_line(line):
     return f"{icon} <b>{html.escape(label)}:</b> {trend} {html.escape(desc)}"
 
 
-def polish_and_format_html(text, news):
-    text = re.sub(r"#+\s*", "", text or "")
-    text = text.replace("**", "").replace("__", "").replace("`", "")
-    text = re.sub(r"^\s*(تیتر|خلاصه|تحلیل|متن|سردبیر)\s*[:：]\s*", "", text, flags=re.MULTILINE)
+def polish_and_format_html(text: str, news) -> str:
+    cleaned = re.sub(r"#+\s*", "", text or "")
+    cleaned = cleaned.replace("**", "").replace("__", "").replace("`", "")
+    cleaned = re.sub(
+        r"^\s*(تیتر|خلاصه|تحلیل|متن|سردبیر)\s*[:：]\s*",
+        "",
+        cleaned,
+        flags=re.MULTILINE,
+    )
 
     replacements = {
         "تاثیر": "تأثیر",
@@ -363,13 +381,13 @@ def polish_and_format_html(text, news):
         "امن تر": "امن‌تر",
     }
     for wrong, right in replacements.items():
-        text = text.replace(wrong, right)
+        cleaned = cleaned.replace(wrong, right)
 
-    raw_lines = [re.sub(r"\s+", " ", ln).strip() for ln in text.splitlines() if ln.strip()]
+    raw_lines = [re.sub(r"\s+", " ", ln).strip() for ln in cleaned.splitlines() if ln.strip()]
     if not raw_lines:
         raise ValueError("Empty content returned after polishing.")
 
-    emoji = pick_topic_emoji(news, text)
+    emoji = pick_topic_emoji(news, cleaned)
     first_line = re.sub(r"^[^\w\u0600-\u06FF]+\s*", "", raw_lines[0]).strip()
     headline_html = f"{emoji} <b>{html.escape(first_line)}</b>"
 
@@ -378,7 +396,16 @@ def polish_and_format_html(text, news):
     in_analysis = False
 
     for ln in raw_lines[1:]:
-        if any(tag in ln.lower() for tag in ("تحلیل تخصصی nabz arz", "تحلیل تخصصی naba arz", "تحلیل nabz_arz", "تحلیل naba arz", "تحلیل نبض ارز")):
+        if any(
+            tag in ln.lower()
+            for tag in (
+                "تحلیل تخصصی nabz arz",
+                "تحلیل تخصصی naba arz",
+                "تحلیل nabz_arz",
+                "تحلیل naba arz",
+                "تحلیل نبض ارز",
+            )
+        ):
             in_analysis = True
             continue
         if in_analysis:
@@ -399,14 +426,39 @@ def polish_and_format_html(text, news):
         analysis_block = "📊 <b>تحلیل تخصصی NABZ ARZ طبق همین خبر:</b>\n" + "\n".join(analysis_items)
         sections.append(f"{separator}\n{analysis_block}\n{separator}")
 
-    if news.get("link"):
-        link_html = f"🔗 <a href=\"{html.escape(news['link'], quote=True)}\">مطالعه منبع اصلی خبر</a>"
-        sections.append(link_html)
+    article_link = (news.get("link") or "").strip()
+    if article_link:
+        sections.append(f'🔗 <a href="{html.escape(article_link, quote=True)}">مطالعه منبع اصلی خبر</a>')
 
     return "\n\n".join(sections)
 
 
-def _fit_caption_length(html_text, max_len=MAX_PHOTO_CAPTION_LEN):
+def build_fallback_html(news) -> str:
+    title = clean_html_text(news.get("title", "")) or "گزارش خبری بازارهای مالی"
+    summary = clean_html_text(news.get("summary", ""))
+    emoji = pick_topic_emoji(news)
+    separator = "━━━━━━━━━━━━━━━━"
+
+    sections = [f"{emoji} <b>{html.escape(title)}</b>"]
+    if summary:
+        sections.append(html.escape(summary[:550]))
+
+    fallback_analysis = "\n".join([
+        "🥇 <b>طلا:</b> 🟡 نیازمند بررسی واکنش بازده اوراق و شاخص دلار نسبت به این خبر.",
+        "💵 <b>دلار:</b> 🟡 تحت تأثیر انتظارات نرخ بهره و جریان نقدینگی پس از این گزارش.",
+        "💶 <b>یورو:</b> 🟡 متأثر از جهت‌گیری شاخص دلار و داده‌های کلان مرتبط.",
+        "🪙 <b>کریپتو:</b> 🟡 حساس به تغییر فضای ریسک‌پذیری بازارهای مالی در پی این خبر.",
+    ])
+    sections.append(f"{separator}\n📊 <b>تحلیل تخصصی NABZ ARZ طبق همین خبر:</b>\n{fallback_analysis}\n{separator}")
+
+    article_link = (news.get("link") or "").strip()
+    if article_link:
+        sections.append(f'🔗 <a href="{html.escape(article_link, quote=True)}">مطالعه منبع اصلی خبر</a>')
+
+    return "\n\n".join(sections)
+
+
+def _fit_caption_length(html_text: str, max_len: int = MAX_PHOTO_CAPTION_LEN) -> str:
     if len(html_text) <= max_len:
         return html_text
     cut = max_len - 25
@@ -414,7 +466,9 @@ def _fit_caption_length(html_text, max_len=MAX_PHOTO_CAPTION_LEN):
     return f"{trimmed}..."
 
 
-def build_editor_prompt(news):
+def build_editor_prompt(news) -> str:
+    short_summary = clean_html_text(news.get("summary", ""))[:700]
+    short_title = clean_html_text(news.get("title", ""))[:240]
     return f"""به عنوان سردبیر ارشد و تحلیلگر کلان بازارهای مالی، خبر زیر را به فارسی روان، دقیق، جذاب و کاملاً حرفه‌ای (با رعایت کامل نیم‌فاصله و املای صحیح) بنویس.
 
 ساختار خروجی دقیقاً سه بخش باشد:
@@ -432,22 +486,19 @@ def build_editor_prompt(news):
 - تمام این تحلیل صرفاً برای همین خبر است؛ دلیل اثر را مستقیماً به محتوای همین خبر گره بزن و از کلی‌گوییِ جدا از خبر خودداری کن.
 - از هیچ نشانه مارک‌داون مثل ** یا # یا تکرار لینک استفاده نکن.
 - برچسب‌های اضافی مثل «تیتر:» یا «خلاصه:» نیاور (فقط «تحلیل تخصصی NABZ ARZ طبق همین خبر:» در ابتدای بخش سوم باشد).
-- کل متن را کوتاه و منظم بنویس تا زیر ۹۵۰ کاراکتر بماند.
+- کل متن را کوتاه و منظم بنویس تا زیر ۹۰۰ کاراکتر بماند.
 
-تیتر اصلی خبر: {news['title']}
-شرح و خلاصه خبر: {news['summary']}"""
+تیتر اصلی خبر: {short_title}
+شرح و خلاصه خبر: {short_summary}"""
 
 
-def rewrite_with_groq(news, api_key):
-    if not api_key:
-        raise ValueError("GROQ_API_KEY is missing.")
-
+def _call_groq_model(model_name: str, news, api_key: str) -> str:
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
     }
     payload = {
-        "model": GROQ_MODEL,
+        "model": model_name,
         "messages": [
             {
                 "role": "system",
@@ -461,41 +512,49 @@ def rewrite_with_groq(news, api_key):
             {"role": "user", "content": build_editor_prompt(news)},
         ],
         "temperature": 0.25,
-        "max_tokens": 900,
-        "reasoning_effort": "low",
+        "max_tokens": 750,
     }
+    if "gpt-oss" in model_name:
+        payload["reasoning_effort"] = "low"
 
-    resp = requests.post(GROQ_API_URL, headers=headers, json=payload, timeout=45)
+    resp = requests.post(GROQ_API_URL, headers=headers, json=payload, timeout=35)
     if resp.status_code == 429:
-        raise RuntimeError("Groq quota/rate limit reached (HTTP 429).")
+        raise RuntimeError(f"HTTP 429 rate limit on {model_name}")
     resp.raise_for_status()
 
     data = resp.json()
-    message = data["choices"][0]["message"]
+    choices = data.get("choices") or []
+    if not choices:
+        raise ValueError(f"Groq returned no choices for {model_name}.")
+
+    message = choices[0].get("message") or {}
     content = (message.get("content") or "").strip()
     if not content:
-        finish_reason = data["choices"][0].get("finish_reason")
-        raise ValueError(f"Groq returned empty content (finish_reason={finish_reason}).")
+        finish_reason = choices[0].get("finish_reason")
+        raise ValueError(f"Groq returned empty content on {model_name} (finish_reason={finish_reason}).")
+
     return polish_and_format_html(content, news)
 
 
-def analyze_and_rewrite_smart(news, groq_api_key):
-    global groq_disabled_until
-    now = time.time()
+def analyze_and_rewrite_smart(news, groq_api_key: str):
+    if groq_api_key:
+        for idx, model_name in enumerate(GROQ_MODELS):
+            try:
+                print(f"Trying Groq ({model_name})...")
+                formatted = _call_groq_model(model_name, news, groq_api_key)
+                return formatted, f"Groq ({model_name})"
+            except Exception as exc:
+                msg = str(exc)
+                print(f"[GROQ WARNING] {model_name}: {msg}")
+                if "429" in msg and idx < len(GROQ_MODELS) - 1:
+                    time.sleep(2)
+                    continue
 
-    if groq_api_key and now >= groq_disabled_until:
-        try:
-            print(f"Trying Groq ({GROQ_MODEL})...")
-            return rewrite_with_groq(news, groq_api_key), f"Groq ({GROQ_MODEL})"
-        except Exception as e:
-            print(f"[GROQ FALLBACK] {e}")
-            groq_disabled_until = time.time() + GROQ_COOLDOWN_SECONDS
-            print(f"Groq cooldown for {GROQ_COOLDOWN_SECONDS // 60} minutes; skipping local Ollama in cloud.")
-
-    raise RuntimeError("Groq unavailable or in cooldown, and local Ollama is disabled in cloud mode.")
+    print("[FALLBACK] Using clean Persian fallback template.")
+    return build_fallback_html(news), "Fallback (clean Persian)"
 
 
-def build_channel_keyboard(channel_url):
+def build_channel_keyboard(channel_url: str):
     if not channel_url:
         return None
     return InlineKeyboardMarkup(
@@ -503,34 +562,37 @@ def build_channel_keyboard(channel_url):
     )
 
 
-async def send_to_telegram(token, channel_id, html_text, image_url="", article_url="", reply_markup=None):
+async def send_to_telegram(token: str, channel_id: str, html_text: str, image_url: str = "", article_url: str = "", reply_markup=None):
     bot = Bot(token=token)
-    if not image_url and article_url:
-        image_url = fetch_og_image(article_url)
+    resolved_image = (image_url or "").strip()
+    if not resolved_image and article_url:
+        resolved_image = fetch_og_image(article_url)
 
-    if image_url:
+    if resolved_image:
         try:
-            headers = {"User-Agent": "Mozilla/5.0"}
-            img_resp = requests.get(image_url, headers=headers, timeout=15)
+            img_resp = requests.get(resolved_image, headers=HTTP_HEADERS, timeout=15)
             img_resp.raise_for_status()
-            photo_bytes = io.BytesIO(img_resp.content)
-            photo_bytes.name = "news.jpg"
+            content_type = (img_resp.headers.get("Content-Type") or "").lower()
+            if img_resp.content and ("image/" in content_type or not content_type):
+                photo_bytes = io.BytesIO(img_resp.content)
+                photo_bytes.name = "news.jpg"
 
-            caption = _fit_caption_length(html_text)
-            await bot.send_photo(
-                chat_id=channel_id,
-                photo=photo_bytes,
-                caption=caption,
-                parse_mode=ParseMode.HTML,
-                reply_markup=reply_markup,
-            )
-            return
-        except Exception as e:
-            print(f"[PHOTO FALLBACK] Could not send photo ({image_url}): {e}")
+                caption = _fit_caption_length(html_text)
+                await bot.send_photo(
+                    chat_id=channel_id,
+                    photo=photo_bytes,
+                    caption=caption,
+                    parse_mode=ParseMode.HTML,
+                    reply_markup=reply_markup,
+                )
+                return
+        except Exception as exc:
+            print(f"[PHOTO FALLBACK] Could not send photo ({resolved_image}): {exc}")
 
+    text_payload = html_text[:4090] if len(html_text) > 4090 else html_text
     await bot.send_message(
         chat_id=channel_id,
-        text=html_text,
+        text=text_payload,
         parse_mode=ParseMode.HTML,
         disable_web_page_preview=True,
         reply_markup=reply_markup,
@@ -541,8 +603,8 @@ def job():
     print("\n--- Checking for new news ---")
     try:
         token, channel_id, channel_url, groq_api_key = load_tokens()
-    except Exception as e:
-        print(f"[CONFIG ERROR] {e}")
+    except Exception as exc:
+        print(f"[CONFIG ERROR] {exc}", file=sys.stderr)
         return
 
     seen_state = load_seen()
@@ -552,6 +614,7 @@ def job():
         return
 
     keyboard = build_channel_keyboard(channel_url)
+    sent_any = False
 
     for news in news_batch:
         print(f"Found: {news['title']}")
@@ -563,20 +626,23 @@ def job():
 
             asyncio.run(
                 send_to_telegram(
-                    token,
-                    channel_id,
-                    full_message,
+                    token=token,
+                    channel_id=channel_id,
+                    html_text=full_message,
                     image_url=news.get("image_url", ""),
                     article_url=news.get("link", ""),
                     reply_markup=keyboard,
                 )
             )
             mark_news_seen(seen_state, news["link"], news["title"], news["summary"])
-            save_seen(seen_state)
+            sent_any = True
             print("[SUCCESS] Posted to Telegram channel!")
             time.sleep(POST_DELAY_SECONDS)
-        except Exception as e:
-            print(f"[ERROR] {e}")
+        except Exception as exc:
+            print(f"[ERROR] {exc}", file=sys.stderr)
+
+    if sent_any:
+        save_seen(seen_state)
 
 
 def main():
@@ -588,7 +654,7 @@ def main():
         job()
         return
 
-    print(f"NewsBot started (Groq {GROQ_MODEL}, cloud mode without Ollama)")
+    print(f"NewsBot started (models: {', '.join(GROQ_MODELS)})")
     print(f"Schedule: every {CHECK_INTERVAL_MINUTES} minutes (up to {MAX_POSTS_PER_RUN} posts per run).")
     job()
     schedule.every(CHECK_INTERVAL_MINUTES).minutes.do(job)
