@@ -9,7 +9,7 @@ import re
 import sys
 import time
 from difflib import SequenceMatcher
-from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.parse import quote, urljoin, urlsplit, urlunsplit
 
 import feedparser
 import requests
@@ -353,16 +353,7 @@ def _format_asset_line(line: str) -> str:
     return f"{icon} <b>{html.escape(label)}:</b> {trend} {html.escape(desc)}"
 
 
-def polish_and_format_html(text: str, news) -> str:
-    cleaned = re.sub(r"#+\s*", "", text or "")
-    cleaned = cleaned.replace("**", "").replace("__", "").replace("`", "")
-    cleaned = re.sub(
-        r"^\s*(تیتر|خلاصه|تحلیل|متن|سردبیر)\s*[:：]\s*",
-        "",
-        cleaned,
-        flags=re.MULTILINE,
-    )
-
+def _normalize_persian_orthography(text: str) -> str:
     replacements = {
         "تاثیر": "تأثیر",
         "اقتصادهای": "اقتصادها",
@@ -378,10 +369,25 @@ def polish_and_format_html(text: str, news) -> str:
         "به صورت": "به‌صورت",
         "به دلیل": "به‌دلیل",
         "به خاطر": "به‌خاطر",
+        "در بی این خبر": "در پی این خبر",
         "امن تر": "امن‌تر",
     }
+    out = text or ""
     for wrong, right in replacements.items():
-        cleaned = cleaned.replace(wrong, right)
+        out = out.replace(wrong, right)
+    return out
+
+
+def polish_and_format_html(text: str, news) -> str:
+    cleaned = re.sub(r"#+\s*", "", text or "")
+    cleaned = cleaned.replace("**", "").replace("__", "").replace("`", "")
+    cleaned = re.sub(
+        r"^\s*(تیتر|خلاصه|تحلیل|متن|سردبیر)\s*[:：]\s*",
+        "",
+        cleaned,
+        flags=re.MULTILINE,
+    )
+    cleaned = _normalize_persian_orthography(cleaned)
 
     raw_lines = [re.sub(r"\s+", " ", ln).strip() for ln in cleaned.splitlines() if ln.strip()]
     if not raw_lines:
@@ -433,15 +439,55 @@ def polish_and_format_html(text: str, news) -> str:
     return "\n\n".join(sections)
 
 
+def _translate_to_persian_fallback(text: str) -> str:
+    clean_src = clean_html_text(text)[:600].strip()
+    if not clean_src:
+        return ""
+
+    # 1) Google Translate public endpoint
+    try:
+        url = (
+            "https://translate.googleapis.com/translate_a/single"
+            f"?client=gtx&sl=en&tl=fa&dt=t&q={quote(clean_src)}"
+        )
+        resp = requests.get(url, headers=HTTP_HEADERS, timeout=10)
+        if resp.status_code == 200:
+            data = resp.json()
+            if isinstance(data, list) and data and isinstance(data[0], list):
+                translated = "".join(part[0] for part in data[0] if part and part[0]).strip()
+                if translated:
+                    return _normalize_persian_orthography(translated)
+    except Exception:
+        pass
+
+    # 2) MyMemory translation fallback
+    try:
+        url = f"https://api.mymemory.translated.net/get?q={quote(clean_src[:450])}&langpair=en|fa"
+        resp = requests.get(url, headers=HTTP_HEADERS, timeout=10)
+        if resp.status_code == 200:
+            data = resp.json()
+            translated = ((data.get("responseData") or {}).get("translatedText") or "").strip()
+            if translated and "MYMEMORY WARNING" not in translated.upper():
+                return _normalize_persian_orthography(translated)
+    except Exception:
+        pass
+
+    return _normalize_persian_orthography(clean_src)
+
+
 def build_fallback_html(news) -> str:
-    title = clean_html_text(news.get("title", "")) or "گزارش خبری بازارهای مالی"
-    summary = clean_html_text(news.get("summary", ""))
-    emoji = pick_topic_emoji(news)
+    raw_title = clean_html_text(news.get("title", "")) or "گزارش خبری بازارهای مالی"
+    raw_summary = clean_html_text(news.get("summary", ""))
+
+    title_fa = _translate_to_persian_fallback(raw_title) or raw_title
+    summary_fa = _translate_to_persian_fallback(raw_summary[:550]) if raw_summary else ""
+
+    emoji = pick_topic_emoji(news, f"{title_fa} {summary_fa}")
     separator = "━━━━━━━━━━━━━━━━"
 
-    sections = [f"{emoji} <b>{html.escape(title)}</b>"]
-    if summary:
-        sections.append(html.escape(summary[:550]))
+    sections = [f"{emoji} <b>{html.escape(title_fa)}</b>"]
+    if summary_fa:
+        sections.append(html.escape(summary_fa))
 
     fallback_analysis = "\n".join([
         "🥇 <b>طلا:</b> 🟡 نیازمند بررسی واکنش بازده اوراق و شاخص دلار نسبت به این خبر.",
@@ -550,8 +596,8 @@ def analyze_and_rewrite_smart(news, groq_api_key: str):
                     time.sleep(2)
                     continue
 
-    print("[FALLBACK] Using clean Persian fallback template.")
-    return build_fallback_html(news), "Fallback (clean Persian)"
+    print("[FALLBACK] Using translated Persian fallback template.")
+    return build_fallback_html(news), "Fallback (translated Persian)"
 
 
 def build_channel_keyboard(channel_url: str):
