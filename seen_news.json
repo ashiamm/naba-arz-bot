@@ -35,7 +35,9 @@
     "https://www.cnbc.com/2026/12/04/odds-jensen-huang-departs-nvidia-again-rise-after-testimony.html",
     "https://www.cnbc.com/2026/12/03/buffetts-best-advice-for-most-individual-investors.html",
     "https://www.cnbc.com/2026/12/04/junk-bond-ccc-yields-bond-funds.html",
-    "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html"
+    "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
+    "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+    "https://www.cnbc.com/2026/12/17/us-india-eu-trade-deal-modi.html"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -68,7 +70,9 @@
     "cf94e94368572d1c29978da73724b3098f65bd5dfe55919b107a71b8e19a5183",
     "f4627606131cb52685c1ed5d92c40f3693d3098a534704ddfaf2720b8e712937",
     "d062a983757979b4e61f94cdee46139703ff1b2f7ac8ffab496df1e855c687cb",
-    "61ab9ab208754e0cad29d3ce29de27e556fc2b3cb26eb53901e7c7526860162f"
+    "61ab9ab208754e0cad29d3ce29de27e556fc2b3cb26eb53901e7c7526860162f",
+    "234a15ea94bfd4a42a7a9a16147ae3b1b9e8d6bb613329b890fd4df3eced9934",
+    "3102d2b955db16871d80dc9470121b191db5901217f1aed48ed7c7a06c951fce"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -101,6 +105,8 @@
     "odds that jensen huang departs nvidia again rise after congressional testimony",
     "buffett s best advice for most individual investors",
     "junk bond yields top 18 as ccc stress grows what it means for fund investors",
-    "japan raises rates to fresh 31 year high as core inflation surges to highest in a year"
+    "japan raises rates to fresh 31 year high as core inflation surges to highest in a year",
+    "european central bank follows fed with rate hike after surprise uk hold",
+    "modi s mega trade deals could turn india into a 2 trillion export powerhouse"
   ]
 }
