@@ -37,7 +37,11 @@
     "https://www.cnbc.com/2026/12/04/junk-bond-ccc-yields-bond-funds.html",
     "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
     "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
-    "https://www.cnbc.com/2026/12/17/us-india-eu-trade-deal-modi.html"
+    "https://www.cnbc.com/2026/12/17/us-india-eu-trade-deal-modi.html",
+    "https://www.cnbc.com/2026/12/21/capital-one-cars-dot-com-acquisition.html",
+    "https://www.cnbc.com/2026/12/17/singapore-nodx-exports-trade.html",
+    "https://www.cnbc.com/2026/12/21/trader-who-made-300-million-timing-march-low-makes-sp-500-rally-bet.html",
+    "https://www.cnbc.com/2026/12/16/bank-of-england-ecb-interest-rate-decisions-december-2026.html"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -72,7 +76,11 @@
     "d062a983757979b4e61f94cdee46139703ff1b2f7ac8ffab496df1e855c687cb",
     "61ab9ab208754e0cad29d3ce29de27e556fc2b3cb26eb53901e7c7526860162f",
     "234a15ea94bfd4a42a7a9a16147ae3b1b9e8d6bb613329b890fd4df3eced9934",
-    "3102d2b955db16871d80dc9470121b191db5901217f1aed48ed7c7a06c951fce"
+    "3102d2b955db16871d80dc9470121b191db5901217f1aed48ed7c7a06c951fce",
+    "2dd899472f292b541ee742108de722e4463298d74a70432c54d64d7190421c44",
+    "ebc2f19077d44d8ecb288e6290f3cffd840b7d791b8503c2ec5316d3af469c29",
+    "a528e13766e5af23273ee040e8a7c96f08632cb105b06b00259304db0c514a51",
+    "026ff6df1a3feb631ea33ce84daf49b6504f75e408d5838972f60cc8cb1bf4cb"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -107,6 +115,10 @@
     "junk bond yields top 18 as ccc stress grows what it means for fund investors",
     "japan raises rates to fresh 31 year high as core inflation surges to highest in a year",
     "european central bank follows fed with rate hike after surprise uk hold",
-    "modi s mega trade deals could turn india into a 2 trillion export powerhouse"
+    "modi s mega trade deals could turn india into a 2 trillion export powerhouse",
+    "capital one to buy cars com for about 993 million",
+    "singapore non oil exports growth plunges in november missing expectations by a wide margin",
+    "trader who made 300 million timing march low makes new bullish s p 500 bet",
+    "europe s major central banks poised to follow the fed with year end rate hikes"
   ]
 }
