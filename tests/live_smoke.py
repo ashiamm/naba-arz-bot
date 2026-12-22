@@ -1,26 +1,25 @@
-"""Opt-in integration smoke test. Never sends to production chat from default config.
+"""Opt-in live test against a dedicated Telegram TEST bot and private chat.
 
-Required: TEST_TELEGRAM_CHAT_ID, TELEGRAM_BOT_TOKEN, GROQ_API_KEY.
-Optional: TEST_CHANNEL_URL. Test chat must be created separately and bot invited.
+Requires TEST_TELEGRAM_BOT_TOKEN, TEST_TELEGRAM_CHAT_ID and GROQ_API_KEY.
+Does not read production Telegram credentials or chat destination.
 """
 import asyncio
 import os
 import sys
 from telegram import Bot
-
 import bot
 import safe_runner
 
 
 def config():
     chat = os.environ.get('TEST_TELEGRAM_CHAT_ID', '').strip()
-    prod = os.environ.get('TELEGRAM_CHAT_ID', '').strip()
-    token = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
+    token = os.environ.get('TEST_TELEGRAM_BOT_TOKEN', '').strip()
     key = os.environ.get('GROQ_API_KEY', '').strip()
     if not chat or not token or not key:
-        raise RuntimeError('Missing TEST_TELEGRAM_CHAT_ID, TELEGRAM_BOT_TOKEN, or GROQ_API_KEY')
-    if chat == prod or (not prod and os.environ.get('REQUIRE_PRODUCTION_GUARD', 'true').lower() == 'true'):
-        raise RuntimeError('Production channel guard: TELEGRAM_CHAT_ID must be set and differ from TEST_TELEGRAM_CHAT_ID')
+        raise RuntimeError('Missing TEST_TELEGRAM_CHAT_ID, TEST_TELEGRAM_BOT_TOKEN, or GROQ_API_KEY')
+    production_token = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
+    if production_token and token == production_token:
+        raise RuntimeError('Test bot token must differ from production bot token')
     return chat, token, key
 
 
@@ -28,14 +27,14 @@ async def telegram_check(token, chat):
     async with Bot(token=token) as api:
         me = await api.get_me()
         target = await api.get_chat(chat)
-        print('Telegram authentication OK; target type:', target.type, 'bot ID:', me.id)
+        print('Test bot authenticated; target type:', target.type, 'test bot ID:', me.id)
         if target.type not in ('channel', 'supergroup', 'group', 'private'):
             raise RuntimeError('Unsupported test target')
     sample = ('🧪 <b>NABZ ARZ | تست نسخه جدید</b>\n\n'
               'این پیام فقط برای بررسی اتصال و فرمت انتشار در محیط آزمایشی است.\n'
               'ℹ️ این مطلب توصیهٔ سرمایه‌گذاری نیست.')
     await safe_runner.safe_send(token, chat, sample)
-    print('Telegram test message sent successfully')
+    print('Test message sent')
 
 
 def groq_check(key):
