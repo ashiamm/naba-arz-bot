@@ -50,7 +50,9 @@
     "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
     "https://www.cnbc.com/2026/12/15/wholesale-prices-fell-0point1percent-in-november-but-core-excluding-food-and-energy-rose-0point4percent.html",
     "https://www.cnbc.com/2026/12/14/india-inflation-november-food-oil.html",
-    "https://www.cnbc.com/2026/12/14/lisa-cook-kevin-hassett-doj-investigation-fed.html"
+    "https://www.cnbc.com/2026/12/14/lisa-cook-kevin-hassett-doj-investigation-fed.html",
+    "https://www.cnbc.com/2026/12/13/lisa-cook-white-house-hearing-kevin-warsh-fed.html",
+    "https://www.cnbc.com/2026/12/11/government-stock-trading-ban-cnbc-survey.html"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -98,7 +100,9 @@
     "c3b6fe2cc8212526f0a80717ecfb2473d261d11432e2f614f1d20eead84e46fd",
     "4b27299e93428bb53784da2f4f8b8f0088433dbdcb986270d74acfacf35e2bf0",
     "5edd0367f205bfcc0cc50bd867ec9491c673a3408f7482ff9b33eca196dbede0",
-    "78e74111a8c96337f353e6cf1b3450a2ba0c404d82279afbd08eb2573079b250"
+    "78e74111a8c96337f353e6cf1b3450a2ba0c404d82279afbd08eb2573079b250",
+    "70b782ba643abe53fb821d8d78ee72b50bea047e798e3b49f9b83c1b3147c78d",
+    "78fc7c6b5daf08b24e8de2188bbfea01fdea4f50d633b27625ba0bdb47558b88"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -146,6 +150,8 @@
     "china s record low bond yields are stoking worries of a japan style stagnation",
     "wholesale prices fell 0 1 in november but core excluding food and energy rose 0 4",
     "india s retail inflation jumps to 6 17 in november undershooting forecasts",
-    "last minute revelation in lisa cook hearing there s no doj case against her"
+    "last minute revelation in lisa cook hearing there s no doj case against her",
+    "fed s warsh may not be able to avoid the cook case much longer",
+    "government stock trading ban tops voters priorities as corruption concerns grip u s cnbc survey"
   ]
 }
