@@ -5,31 +5,49 @@ on:
     - cron: "*/15 * * * *"
     - cron: "37 4 * * *"  # 08:07 Tehran
   workflow_dispatch:
+  pull_request:
+  push:
+    branches: [growth-v1]
 
 permissions:
   contents: write
 
 concurrency:
-  group: newsbot
+  group: newsbot-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  smoke-tests:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install feedparser requests python-telegram-bot schedule
+      - name: Syntax check
+        run: python -m py_compile bot.py
+      - name: Smoke tests
+        run: python -m unittest discover -s tests -v
+
   run-bot:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
-
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
       - name: Install packages
         run: python -m pip install --upgrade pip && pip install feedparser requests python-telegram-bot schedule
-
       - name: Run bot once
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -37,7 +55,6 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           CHANNEL_URL: ${{ secrets.CHANNEL_URL }}
         run: python bot.py ${{ github.event.schedule == '37 4 * * *' && '--digest' || '--once' }}
-
       - name: Save seen news state
         run: |
           git config user.name "github-actions[bot]"
