@@ -1,133 +1,126 @@
-"""Safety wrapper for NABZ ARZ scheduled and manually dispatched jobs."""
+"""Safer entry point for scheduled NABZ ARZ publishing."""
 import argparse
 import asyncio
-from datetime import datetime
 import html
+import json
 import re
+import time
+from datetime import datetime
 from zoneinfo import ZoneInfo
 
-import requests
+import bot as core
 from telegram import Bot
-from telegram.constants import ParseMode
 
-import bot as newsbot
-
-DIGEST_PREFIX = "__NABZ_DIGEST__"
+_original_send = core.send_to_telegram
 
 
 def plain_text(value):
+    value = re.sub(r"<br\s*/?>", "\n", value, flags=re.I)
+    value = re.sub(r"</(?:p|div)>", "\n", value, flags=re.I)
     return html.unescape(re.sub(r"<[^>]*>", "", value))
 
 
-def pieces(value, limit=3900):
-    """Split exceptionally long posts as safe plain-text chunks, never inside HTML."""
-    value = plain_text(value)
-    chunks = []
-    while value:
-        if len(value) <= limit:
-            chunks.append(value)
-            break
-        pos = value.rfind("\n", 0, limit)
-        if pos < limit // 2:
-            pos = value.rfind(" ", 0, limit)
-        if pos < limit // 2:
-            pos = limit
-        chunks.append(value[:pos].strip())
-        value = value[pos:].strip()
-    return [chunk for chunk in chunks if chunk]
+def chunks(text, size=3500):
+    while text:
+        if len(text) <= size:
+            yield text
+            return
+        cut = text.rfind("\n", 0, size)
+        if cut < size // 3:
+            cut = text.rfind(" ", 0, size)
+        if cut < size // 3:
+            cut = size
+        yield text[:cut].strip()
+        text = text[cut:].strip()
 
 
 async def safe_send(token, channel_id, html_text, image_url="", article_url="", reply_markup=None):
-    """Keep full post, with image when available; never truncate HTML markup."""
-    client = Bot(token=token)
-    visible = plain_text(html_text)
-    image = (image_url or "").strip()
-    if not image and article_url:
-        image = newsbot.fetch_og_image(article_url)
-    image_sent = False
-    if image:
+    text = plain_text(html_text)
+    if len(text) <= 1000:
         try:
-            response = requests.get(image, headers=newsbot.HTTP_HEADERS, timeout=15)
-            response.raise_for_status()
-            if response.content and (response.headers.get("Content-Type", "").lower().startswith("image/") or not response.headers.get("Content-Type")):
-                import io
-                stream = io.BytesIO(response.content)
-                stream.name = "news.jpg"
-                if len(visible) <= 1000:
-                    await client.send_photo(chat_id=channel_id, photo=stream, caption=html_text,
-                                            parse_mode=ParseMode.HTML, reply_markup=reply_markup)
-                    return
-                headline = visible.split("\n", 1)[0][:200]
-                await client.send_photo(chat_id=channel_id, photo=stream, caption=headline)
-                image_sent = True
+            return await _original_send(token, channel_id, html_text, image_url, article_url, reply_markup)
         except Exception as exc:
-            print(f"[PHOTO WARNING] {exc}")
-    if len(visible) <= 3900:
-        await client.send_message(chat_id=channel_id, text=html_text, parse_mode=ParseMode.HTML,
-                                  disable_web_page_preview=True, reply_markup=reply_markup)
-    else:
-        for index, part in enumerate(pieces(html_text)):
-            await client.send_message(chat_id=channel_id, text=part,
-                                      disable_web_page_preview=True,
-                                      reply_markup=reply_markup if index == 0 else None)
+            print(f"[DELIVERY] Rich-text failed; retrying plain text: {exc}")
+    client = Bot(token=token)
+    picture = image_url or (core.fetch_og_image(article_url) if article_url else "")
+    if picture:
+        try:
+            await client.send_photo(chat_id=channel_id, photo=picture,
+                                    caption="📰 NABZ ARZ | متن کامل خبر در پیام بعدی")
+        except Exception as exc:
+            print(f"[DELIVERY] Image unavailable: {exc}")
+    parts = list(chunks(text))
+    for idx, part in enumerate(parts):
+        await client.send_message(chat_id=channel_id, text=part,
+                                  disable_web_page_preview=True,
+                                  reply_markup=reply_markup if idx == len(parts) - 1 else None)
 
 
-def digest_once():
-    from time import time
-    token, chat, url, key = newsbot.load_tokens()
-    state = newsbot.load_seen()
-    today = datetime.now(ZoneInfo("Asia/Tehran")).date().isoformat()
-    marker = DIGEST_PREFIX + today
-    posted = state.get("posted", [])
-    if any(item.get("title") == marker for item in posted if isinstance(item, dict)):
-        print("[DIGEST] Already sent today; skipping.")
+def state_date():
+    return datetime.now(ZoneInfo("Asia/Tehran")).date().isoformat()
+
+
+def digest():
+    token, chat_id, channel_url, groq_key = core.load_tokens()
+    state = core.load_seen()
+    cur_date = state_date()
+    marker_file = "digest_state.json"
+    try:
+        with open(marker_file, encoding="utf-8") as file:
+            last_date = json.load(file).get("last_digest_date")
+    except (OSError, ValueError, AttributeError):
+        last_date = None
+    if last_date == cur_date:
+        print(f"[DIGEST] Already sent on {cur_date} Tehran date")
         return
-    cutoff = time() - 24 * 3600
-    items = [p for p in posted if isinstance(p, dict) and
-             isinstance(p.get("time"), (int, float)) and p["time"] >= cutoff and
-             not str(p.get("title", "")).startswith(DIGEST_PREFIX) and p.get("title")][-30:]
-    if not items:
-        print("[DIGEST] No posted news in the last 24 hours; skipping.")
+    recent = [p for p in state.get("posted", [])
+              if isinstance(p, dict) and p.get("time", 0) >= time.time() - 86400]
+    if not recent:
+        print("[DIGEST] No posted news to summarize")
         return
-    selected = items[-5:]
-    generated = ""
-    if key:
-        prompt = ("از این خبرها حداکثر پنج تیتر کوتاه فارسی بساز؛ فقط بر اساس متن منبع، "
-                  "بدون پیش‌بینی، بدون اعداد ساختگی، هر خط با 🔹 شروع شود:\n" +
-                  "\n".join(f"- {p['title']}: {p.get('summary', '')}" for p in items))
-        for model in newsbot.GROQ_MODELS:
+    body = ""
+    if len(recent) >= 3 and groq_key:
+        from requests import post
+        prompt = ("فقط براساس خبرهای داده‌شده، حداکثر پنج خبر مهم بازار ارز، طلا و رمزارز را "
+                  "به فارسی در خطوط کوتاه با 🔹 خلاصه کن. عدد یا پیش‌بینی تازه نساز:\n" +
+                  "\n".join(f"- {p.get('title','')}: {p.get('summary','')}" for p in recent[-30:]))
+        for model in core.GROQ_MODELS:
             try:
-                result = requests.post(newsbot.GROQ_API_URL,
-                                       headers={"Authorization": f"Bearer {key}"},
-                                       json={"model": model, "messages": [{"role": "user", "content": prompt}],
-                                             "temperature": 0.2, "max_tokens": 1200,
-                                             "reasoning_effort": "low"}, timeout=35)
-                result.raise_for_status()
-                generated = (result.json().get("choices") or [{}])[0].get("message", {}).get("content", "").strip()
-                if generated:
+                response = post(core.GROQ_API_URL,
+                                headers={"Authorization": f"Bearer {groq_key}"},
+                                json={"model": model, "messages": [{"role": "user", "content": prompt}],
+                                      "temperature": 0.2, "max_tokens": 1500,
+                                      "reasoning_effort": "low"}, timeout=35)
+                response.raise_for_status()
+                body = (response.json()["choices"][0]["message"].get("content") or "").strip()
+                if body:
                     break
             except Exception as exc:
-                print(f"[DIGEST MODEL WARNING] {model}: {exc}")
-    if not generated:
-        generated = "\n".join("🔹 " + newsbot._translate_to_persian_fallback(p["title"]) for p in selected)
-    message = "☀️ <b>خلاصهٔ صبحگاهی NABZ ARZ</b>\n\n" + html.escape(generated[:3500]) + "\n\n" + newsbot.DISCLAIMER
-    asyncio.run(safe_send(token, chat, message, reply_markup=newsbot.build_channel_keyboard(url)))
-    state.setdefault("posted", []).append({"time": int(time()), "title": marker, "summary": ""})
-    newsbot.save_seen(state)
-    print("[DIGEST] Published and recorded.")
+                print(f"[DIGEST] {model}: {exc}")
+    if not body:
+        selections = recent[-5:]
+        body = "\n".join("🔹 " + str(p.get("title", "خبر بازار")) for p in selections)
+    msg = ("☀️ <b>خلاصهٔ صبحگاهی NABZ ARZ</b>\n\n" +
+           html.escape(body) + "\n\n" + core.DISCLAIMER)
+    asyncio.run(safe_send(token, chat_id, msg,
+                          reply_markup=core.build_channel_keyboard(channel_url)))
+    with open(marker_file, "w", encoding="utf-8") as file:
+        json.dump({"last_digest_date": cur_date}, file)
+    print(f"[DIGEST] Posted and recorded: {cur_date}")
 
 
 def main():
     parser = argparse.ArgumentParser()
-    action = parser.add_mutually_exclusive_group(required=True)
-    action.add_argument("--once", action="store_true")
-    action.add_argument("--digest", action="store_true")
+    parser.add_argument("--digest", action="store_true")
+    parser.add_argument("--once", action="store_true")
     args = parser.parse_args()
-    newsbot.send_to_telegram = safe_send
+    core.send_to_telegram = safe_send
     if args.digest:
-        digest_once()
+        digest()
+    elif args.once:
+        core.job()
     else:
-        newsbot.job()
+        parser.error("Specify --once or --digest")
 
 
 if __name__ == "__main__":
