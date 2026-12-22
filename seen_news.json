@@ -52,7 +52,10 @@
     "https://www.cnbc.com/2026/12/14/india-inflation-november-food-oil.html",
     "https://www.cnbc.com/2026/12/14/lisa-cook-kevin-hassett-doj-investigation-fed.html",
     "https://www.cnbc.com/2026/12/13/lisa-cook-white-house-hearing-kevin-warsh-fed.html",
-    "https://www.cnbc.com/2026/12/11/government-stock-trading-ban-cnbc-survey.html"
+    "https://www.cnbc.com/2026/12/11/government-stock-trading-ban-cnbc-survey.html",
+    "https://www.cnbc.com/2026/12/22/nvidia-inverse-etf-performance-and-risks.html",
+    "https://www.cnbc.com/2026/12/10/us-budget-deficit-jumped-in-november-now-up-28percent-from-a-year-ago-on-debt-financing-burden.html",
+    "https://www.marketwatch.com/story/nvidia-and-asml-stock-fall-after-congress-passes-the-match-act-why-beijing-may-hold-its-fire-e17ea024"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -102,7 +105,10 @@
     "5edd0367f205bfcc0cc50bd867ec9491c673a3408f7482ff9b33eca196dbede0",
     "78e74111a8c96337f353e6cf1b3450a2ba0c404d82279afbd08eb2573079b250",
     "70b782ba643abe53fb821d8d78ee72b50bea047e798e3b49f9b83c1b3147c78d",
-    "78fc7c6b5daf08b24e8de2188bbfea01fdea4f50d633b27625ba0bdb47558b88"
+    "78fc7c6b5daf08b24e8de2188bbfea01fdea4f50d633b27625ba0bdb47558b88",
+    "a826bef7b946d80d1c4bc213c79372ba0e349a064b1504b9101c2967e03927ac",
+    "c82e63037ab37a3150fe532f5793c292db0c2f4c57215ff486fb384ce356f08a",
+    "327f3c3a8d1934b554bdd0110452ca6bed979271eb9b2631b4e77a09cb20e792"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -152,6 +158,9 @@
     "india s retail inflation jumps to 6 17 in november undershooting forecasts",
     "last minute revelation in lisa cook hearing there s no doj case against her",
     "fed s warsh may not be able to avoid the cook case much longer",
-    "government stock trading ban tops voters priorities as corruption concerns grip u s cnbc survey"
+    "government stock trading ban tops voters priorities as corruption concerns grip u s cnbc survey",
+    "this nvidia etf is up about 40 in the quarter think twice before you hop in",
+    "u s budget deficit jumped in november now up 28 from a year ago on debt financing burden",
+    "nvidia and other chip stocks slide after the match act passes china s next move is the big question"
   ]
 }
