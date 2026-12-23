@@ -17,6 +17,8 @@ import schedule
 from telegram import Bot, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.constants import ParseMode
 
+import dashboard
+
 try:
     from google.colab import userdata
     IN_COLAB = True
@@ -120,7 +122,7 @@ def make_content_fingerprint(title: str, summary: str) -> str:
 
 
 def load_seen():
-    default_state = {"links": [], "fingerprints": [], "titles": [], "daily": {}, "archive": [], "digests": {}}
+    default_state = {"links": [], "fingerprints": [], "titles": [], "daily": {}, "archive": [], "digests": {}, "dash": {}}
     if not os.path.exists(SEEN_FILE):
         return default_state
     try:
@@ -140,6 +142,7 @@ def load_seen():
                 "daily": data.get("daily") or {},
                 "archive": data.get("archive") or [],
                 "digests": data.get("digests") or {},
+                "dash": data.get("dash") or {},
             }
     except Exception as exc:
         print(f"[STATE WARNING] Could not read {SEEN_FILE}: {exc}", file=sys.stderr)
@@ -154,6 +157,7 @@ def save_seen(seen_state):
         "daily": seen_state.get("daily", {}),
         "archive": seen_state.get("archive", [])[-200:],
         "digests": seen_state.get("digests", {}),
+        "dash": seen_state.get("dash", {}),
     }
     with open(SEEN_FILE, "w", encoding="utf-8") as f:
         json.dump(trimmed, f, ensure_ascii=False, indent=2)
@@ -736,6 +740,12 @@ def job():
     seen_state = load_seen()
     keyboard = build_channel_keyboard(channel_url)
     send_due_digests(seen_state, token, channel_id, keyboard)
+    try:
+        dashboard.run(seen_state, token, channel_id)
+    except Exception as exc:
+        # The dashboard must never stop news posting. Do not print the URL: it holds the token.
+        print(f"[DASHBOARD ERROR] {type(exc).__name__}", file=sys.stderr)
+    save_seen(seen_state)
 
     today = time.strftime("%Y-%m-%d", time.gmtime())
     daily = seen_state.get("daily") or {}
@@ -773,6 +783,7 @@ def job():
             )
             mark_news_seen(seen_state, news["link"], news["title"], news["summary"])
             archive_post(seen_state, news, full_message, channel_id, getattr(message, "message_id", None))
+            seen_state["archive"][-1]["ai"] = not engine_used.startswith("Fallback")
             sent_any = True
             posted_today += 1
             seen_state["daily"] = {"date": today, "count": posted_today}
