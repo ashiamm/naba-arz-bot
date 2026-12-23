@@ -56,12 +56,15 @@ def maybe_post(state: dict, send):
     sent = state.setdefault("digests", {})
     if not manual and (not slot or sent.get("prices") == slot):
         return
+    if time.time() - sent.get("prices_at", 0) < 3 * 3600:
+        return
     try:
         text = build_price_post(requests.get(PRICES_URL, timeout=20).json())
         if not text:
             print("[PRICES] data is missing or old; skipped")
             return
         send(text)
+        sent["prices_at"] = int(time.time())
         if slot:
             sent["prices"] = slot
         print("[PRICES] posted")
