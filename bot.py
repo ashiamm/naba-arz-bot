@@ -33,7 +33,8 @@ GROQ_MODELS = (
 
 SEEN_FILE = "seen_news.json"
 CHECK_INTERVAL_MINUTES = 15
-MAX_POSTS_PER_RUN = 2
+MAX_POSTS_PER_RUN = 1
+MAX_POSTS_PER_DAY = 20
 POST_DELAY_SECONDS = 3
 TITLE_SIMILARITY_THRESHOLD = 0.85
 MAX_STORED_TITLES = 500
@@ -119,7 +120,7 @@ def make_content_fingerprint(title: str, summary: str) -> str:
 
 
 def load_seen():
-    default_state = {"links": [], "fingerprints": [], "titles": []}
+    default_state = {"links": [], "fingerprints": [], "titles": [], "daily": {}}
     if not os.path.exists(SEEN_FILE):
         return default_state
     try:
@@ -136,6 +137,7 @@ def load_seen():
                 "links": [normalize_link(x) for x in data.get("links", []) if x],
                 "fingerprints": [str(x) for x in data.get("fingerprints", []) if x],
                 "titles": [str(x) for x in data.get("titles", []) if x],
+                "daily": data.get("daily") or {},
             }
     except Exception as exc:
         print(f"[STATE WARNING] Could not read {SEEN_FILE}: {exc}", file=sys.stderr)
@@ -147,6 +149,7 @@ def save_seen(seen_state):
         "links": list(dict.fromkeys(seen_state.get("links", [])))[-2000:],
         "fingerprints": list(dict.fromkeys(seen_state.get("fingerprints", [])))[-2000:],
         "titles": list(dict.fromkeys(seen_state.get("titles", [])))[-MAX_STORED_TITLES:],
+        "daily": seen_state.get("daily", {}),
     }
     with open(SEEN_FILE, "w", encoding="utf-8") as f:
         json.dump(trimmed, f, ensure_ascii=False, indent=2)
@@ -306,19 +309,26 @@ def get_unseen_news_batch(seen_state, limit: int = MAX_POSTS_PER_RUN):
 
 def pick_topic_emoji(news, rewritten_text: str = "") -> str:
     text = f"{news.get('title', '')} {news.get('summary', '')} {rewritten_text}".lower()
-    if any(k in text for k in ("fraud", "convicted", "court", "lawsuit", "sec", "fine", "تقلب", "دادگاه", "حکم", "جریمه")):
+
+    def has(words):
+        return any(
+            _has_term(text, k) or _has_term(text, k + "s") if k.isascii() else k in text
+            for k in words
+        )
+
+    if has(("fraud", "convicted", "court", "lawsuit", "sec", "fine", "تقلب", "دادگاه", "حکم", "جریمه")):
         return "⚖️"
-    if any(k in text for k in ("bitcoin", "crypto", "ethereum", "token", "رمزارز", "بیت‌کوین", "کریپتو")):
+    if has(("bitcoin", "crypto", "ethereum", "token", "رمزارز", "بیت‌کوین", "کریپتو")):
         return "🪙"
-    if any(k in text for k in ("gold", "silver", "طلا", "نقره", "انس")):
+    if has(("gold", "silver", "طلا", "نقره", "انس")):
         return "🥇"
-    if any(k in text for k in ("oil", "gas", "energy", "crude", "brent", "نفت", "گاز", "انرژی")):
+    if has(("oil", "gas", "energy", "crude", "brent", "نفت", "گاز", "انرژی")):
         return "⚡"
-    if any(k in text for k in ("inflation", "cpi", "rate", "fed", "ecb", "central bank", "dollar", "currency", "تورم", "نرخ بهره", "بانک مرکزی", "دلار", "ارز")):
+    if has(("inflation", "cpi", "rate", "fed", "ecb", "central bank", "dollar", "currency", "تورم", "نرخ بهره", "بانک مرکزی", "دلار", "ارز")):
         return "🏦"
-    if any(k in text for k in ("stock", "market", "rally", "soar", "surge", "gain", "jumps", "rises", "رشد", "صعود", "بورس")):
+    if has(("stock", "market", "rally", "soar", "surge", "gain", "jumps", "rises", "رشد", "صعود", "بورس")):
         return "📈"
-    if any(k in text for k in ("drop", "fall", "slump", "loss", "recession", "tariff", "plunges", "کاهش", "افت", "رکود")):
+    if has(("drop", "fall", "slump", "loss", "recession", "tariff", "plunges", "کاهش", "افت", "رکود")):
         return "📉"
     return "📊"
 
@@ -482,20 +492,13 @@ def build_fallback_html(news) -> str:
     title_fa = _translate_to_persian_fallback(raw_title) or raw_title
     summary_fa = _translate_to_persian_fallback(raw_summary[:550]) if raw_summary else ""
 
-    emoji = pick_topic_emoji(news, f"{title_fa} {summary_fa}")
-    separator = "━━━━━━━━━━━━━━━━"
+    if not re.search(r"[\u0600-\u06FF]", title_fa):
+        raise ValueError("Translation failed; skipping untranslated post.")
 
+    emoji = pick_topic_emoji(news, f"{title_fa} {summary_fa}")
     sections = [f"{emoji} <b>{html.escape(title_fa)}</b>"]
     if summary_fa:
         sections.append(html.escape(summary_fa))
-
-    fallback_analysis = "\n".join([
-        "🥇 <b>طلا:</b> 🟡 نیازمند بررسی واکنش بازده اوراق و شاخص دلار نسبت به این خبر.",
-        "💵 <b>دلار:</b> 🟡 تحت تأثیر انتظارات نرخ بهره و جریان نقدینگی پس از این گزارش.",
-        "💶 <b>یورو:</b> 🟡 متأثر از جهت‌گیری شاخص دلار و داده‌های کلان مرتبط.",
-        "🪙 <b>کریپتو:</b> 🟡 حساس به تغییر فضای ریسک‌پذیری بازارهای مالی در پی این خبر.",
-    ])
-    sections.append(f"{separator}\n📊 <b>تحلیل تخصصی NABZ ARZ طبق همین خبر:</b>\n{fallback_analysis}\n{separator}")
 
     article_link = (news.get("link") or "").strip()
     if article_link:
@@ -654,6 +657,13 @@ def job():
         return
 
     seen_state = load_seen()
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    daily = seen_state.get("daily") or {}
+    posted_today = daily.get("count", 0) if daily.get("date") == today else 0
+    if posted_today >= MAX_POSTS_PER_DAY:
+        print("Daily post limit reached.")
+        return
+
     news_batch = get_unseen_news_batch(seen_state, limit=MAX_POSTS_PER_RUN)
     if not news_batch:
         print("No new financial news found.")
@@ -682,10 +692,16 @@ def job():
             )
             mark_news_seen(seen_state, news["link"], news["title"], news["summary"])
             sent_any = True
+            posted_today += 1
+            seen_state["daily"] = {"date": today, "count": posted_today}
             print("[SUCCESS] Posted to Telegram channel!")
             time.sleep(POST_DELAY_SECONDS)
         except Exception as exc:
             print(f"[ERROR] {exc}", file=sys.stderr)
+            if "Translation failed" in str(exc):
+                # Do not let one untranslatable item block the queue.
+                mark_news_seen(seen_state, news["link"], news["title"], news["summary"])
+                save_seen(seen_state)
 
     if sent_any:
         save_seen(seen_state)
