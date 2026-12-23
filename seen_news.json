@@ -242,6 +242,8 @@
       "ai": true
     }
   ],
-  "digests": {},
+  "digests": {
+    "prices_at": 1798058760
+  },
   "dash": {}
 }
