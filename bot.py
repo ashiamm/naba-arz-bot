@@ -38,6 +38,8 @@ SEEN_FILE = "seen_news.json"
 CHECK_INTERVAL_MINUTES = 15
 MAX_POSTS_PER_RUN = 4
 MAX_NEWS_AGE_HOURS = 24
+SAME_TOPIC_GAP_HOURS = 3
+MIN_SUMMARY_CHARS = 60
 MAX_POSTS_PER_DAY = 20
 POST_DELAY_SECONDS = 3
 TITLE_SIMILARITY_THRESHOLD = 0.85
@@ -51,7 +53,6 @@ RSS_FEEDS = [
     "https://feeds.marketwatch.com/marketwatch/topstories/",
     "https://feeds.marketwatch.com/marketwatch/bulletins/",
     "https://feeds.bbci.co.uk/news/business/rss.xml",
-    "https://news.google.com/rss/search?q=when:24h+(forex+OR+currency+OR+dollar+OR+gold+OR+crude+oil+OR+central+bank+OR+interest+rate+OR+inflation+OR+stock+market+OR+crypto)&hl=en-US&gl=US&ceid=US:en",
 ]
 
 FINANCIAL_EXACT_KEYWORDS = (
@@ -275,6 +276,18 @@ def is_stale(entry, now=None) -> bool:
     return (now or time.time()) - calendar.timegm(stamp) > MAX_NEWS_AGE_HOURS * 3600
 
 
+def has_real_summary(title: str, summary: str) -> bool:
+    if len(summary) < MIN_SUMMARY_CHARS:
+        return False
+    return SequenceMatcher(None, title.lower(), summary.lower()).ratio() < 0.8
+
+
+def topic_posted_recently(seen_state, news, now=None) -> bool:
+    since = (now or time.time()) - SAME_TOPIC_GAP_HOURS * 3600
+    tag = categorize(news)
+    return any(x["tag"] == tag and x["ts"] >= since for x in seen_state.get("archive", []))
+
+
 def get_unseen_news_batch(seen_state, limit: int = MAX_POSTS_PER_RUN):
     found = []
     batch_links = set()
@@ -295,7 +308,7 @@ def get_unseen_news_batch(seen_state, limit: int = MAX_POSTS_PER_RUN):
                 summary = clean_html_text(raw_summary)
                 if not title and not summary:
                     continue
-                if is_stale(entry):
+                if is_stale(entry) or not has_real_summary(title, summary):
                     continue
 
                 fp = make_content_fingerprint(title, summary)
@@ -407,7 +420,7 @@ def polish_and_format_html(text: str, news) -> str:
     why = ""
     for ln in raw_lines[1:]:
         if ln.startswith("چرا مهم است"):
-            why = re.sub(r"^چرا مهم است\s*[:：؟?]?\s*", "", ln)
+            why = re.sub(r"^چرا مهم است\s*[:：؟?]?\s*(زیرا|چون)?\s*", "", ln)
         else:
             body_lines.append(ln)
 
@@ -679,8 +692,12 @@ def archive_post(seen_state, news, message_html: str, channel_id: str, message_i
 
 def build_digest(seen_state, heading: str, hours: int, per_category: int, now=None) -> str:
     since = (now or time.time()) - hours * 3600
-    items = [x for x in seen_state.get("archive", []) if x["ts"] >= since]
-    if len(items) < 3:
+    items = [
+        x for x in seen_state.get("archive", [])
+        if x["ts"] >= since
+        and len(re.findall(r"[\u0600-\u06FF]", x["title"])) > len(re.findall(r"[A-Za-z]", x["title"]))
+    ]
+    if len(items) < 5:
         return ""
     text = f"🗞 <b>{heading}</b>"
     for tag in [c[0] for c in CATEGORIES] + [DEFAULT_CATEGORY]:
@@ -749,14 +766,21 @@ def job():
         print("Daily post limit reached.")
         return
 
-    news_batch = get_unseen_news_batch(seen_state, limit=MAX_POSTS_PER_RUN)
+    news_batch = get_unseen_news_batch(seen_state, limit=30)
     if not news_batch:
         print("No new financial news found.")
         return
 
     sent_any = False
+    sent_now = 0
 
     for news in news_batch:
+        if sent_now >= MAX_POSTS_PER_RUN or posted_today >= MAX_POSTS_PER_DAY:
+            break
+        if topic_posted_recently(seen_state, news):
+            mark_news_seen(seen_state, news["link"], news["title"], news["summary"])
+            save_seen(seen_state)
+            continue
         print(f"Found: {news['title']}")
         start_time = time.time()
         try:
@@ -780,6 +804,7 @@ def job():
             archive_post(seen_state, news, full_message, channel_id, getattr(message, "message_id", None))
             seen_state["archive"][-1]["ai"] = not engine_used.startswith("Fallback")
             sent_any = True
+            sent_now += 1
             posted_today += 1
             seen_state["daily"] = {"date": today, "count": posted_today}
             print("[SUCCESS] Posted to Telegram channel!")
