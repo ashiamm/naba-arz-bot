@@ -86,7 +86,15 @@
     "https://www.bbc.co.uk/news/articles/c6p33w0xkvw1o",
     "https://www.bbc.co.uk/news/articles/cm200p74pq3eo",
     "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo",
-    "https://www.bbc.co.uk/news/articles/cw0740mk59ydo"
+    "https://www.bbc.co.uk/news/articles/cw0740mk59ydo",
+    "https://www.bbc.co.uk/news/articles/c6zxxg4n80wvo",
+    "https://www.bbc.co.uk/news/articles/cqlymmdy7djko",
+    "https://www.bbc.co.uk/news/articles/c8n500k4694wo",
+    "https://www.bbc.co.uk/news/articles/cjlyy6wxwpkxo",
+    "https://www.bbc.co.uk/news/articles/c6y88941pj2vo",
+    "https://www.bbc.co.uk/news/articles/crlyy43184q7o",
+    "https://www.bbc.co.uk/news/articles/cwm22n3r0575o",
+    "https://news.google.com/rss/articles/CBMidEFVX3lxTE1Zb00xZG5fUTNOQjFfRmRQTllJWkI4Y1IyanIwbTBwN05FRmhDLVc2TGJ1UlJtZl9ScFhVT2FadTg4bFlfS0g4QnJvcW4wb3JTNk1SX0FwSXAxV2hiYVFtQnBGaHh6cEM3cVpmQlhTelowZVhL"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -170,7 +178,15 @@
     "62a6f41b0e0af24443b73606d2f72761774adc39bd18840e8332b2d04047ec65",
     "d7ee143f92f9b6618727cda005f710dba74e0e1c8cb8629fa7c7557ead44b6f2",
     "c199c5fb0f2a020bfba1ee497e0e721be9df22c4106201815fee37a6a76736a0",
-    "c69d45dbc03f001e0102760b023575a25b8b2e9e783c531ef558c1d2bbba8f1f"
+    "c69d45dbc03f001e0102760b023575a25b8b2e9e783c531ef558c1d2bbba8f1f",
+    "399739979acb87548689eec16d256aa2d1720c7e604c36d661b8d7f2dec5fe81",
+    "bb0d5222e2faa28a82df75ef6e97943c5ef381981e8b83fa0737c1791fe64b63",
+    "3ea53b1780d26b222aa3397a38b6ec42dc882bfd752ad0c5387b58c5759ce6c7",
+    "5a351ba988e09b1486f1d50c44dacee8522381c71589e6610a1d07c3cea4d4f9",
+    "62adcc2c31270e811092a34e5cbf6d06b4662291e39a7e93b6f40111fe648e73",
+    "640c1667289e8260888c1ec314c89b7dd338f9f428f0cf96392eb5d82fbfc3d2",
+    "510ab0f2d03daa8b8769b848ea3a858e67e1d9e0121474ba72830c1b250370b2",
+    "3802207c8b0e6e2664d04b59d005b52ee36d1213f1f136aecf3255b2bb671067"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -254,11 +270,19 @@
     "pet owners given more information on vet costs as reforms kick in",
     "why new us chip controls will be all but impossible to enforce",
     "anthropic s internal ai agents could cheat safety controls report says",
-    "why tv prices are beating inflation"
+    "why tv prices are beating inflation",
+    "roblox sued for empty promises over child safety",
+    "they could end up being your boss the risks and rewards of workplace romances",
+    "i even got into his van how i spotted the signs of a scam before handing over any cash",
+    "hmrc denies covering up hack stealing 8 5 million people s data",
+    "us passes bill to ban prediction market bets on death and war",
+    "trump accounts elon musk s spacex gives millions of shares to kids",
+    "microsoft boss calls out ever increasing tax created by new ai models",
+    "what to expect from gold in 2027 morningstar"
   ],
   "daily": {
     "date": "2026-12-23",
-    "count": 3
+    "count": 4
   },
   "archive": [
     {
@@ -281,12 +305,23 @@
       "tag": "#بانک_مرکزی",
       "link": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss",
       "ai": true
+    },
+    {
+      "ts": 1798059612,
+      "title": "پیش‌بینی طلای ۲۰۲۷ توسط Morningstar",
+      "tag": "#طلا",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1Zb00xZG5fUTNOQjFfRmRQTllJWkI4Y1IyanIwbTBwN05FRmhDLVc2TGJ1UlJtZl9ScFhVT2FadTg4bFlfS0g4QnJvcW4wb3JTNk1SX0FwSXAxV2hiYVFtQnBGaHh6cEM3cVpmQlhTelowZVhL?oc=5",
+      "ai": true
     }
   ],
   "digests": {
-    "prices_at": 1798058760
+    "prices_at": 1798058760,
+    "daily": "2026-12-23"
   },
   "dash": {
-    "offset": 658490265
+    "offset": 658490268,
+    "members": {
+      "2026-12-24": 32
+    }
   }
 }
