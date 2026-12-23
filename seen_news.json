@@ -81,7 +81,12 @@
     "https://www.marketwatch.com/story/scams-are-still-big-business-how-to-prevent-fraud-and-put-a-wall-around-your-assets-c70cafbb",
     "https://www.marketwatch.com/story/im-no-warren-buffett-i-just-sold-a-property-for-2-5-million-how-do-i-replace-the-150-000-a-year-rental-income-490148c3",
     "https://www.marketwatch.com/story/anthropics-stock-jumps-10-as-analysts-chart-a-path-to-more-gains-in-2027-5713d15e",
-    "https://www.marketwatch.com/story/as-trump-signs-farm-bill-into-law-theres-a-boost-in-it-for-grocery-stocks-f131e2ac"
+    "https://www.marketwatch.com/story/as-trump-signs-farm-bill-into-law-theres-a-boost-in-it-for-grocery-stocks-f131e2ac",
+    "https://www.marketwatch.com/story/it-pays-to-book-your-spring-break-flight-now-yes-during-the-holidays-if-you-use-this-travel-hack-b4ee5961",
+    "https://www.bbc.co.uk/news/articles/c6p33w0xkvw1o",
+    "https://www.bbc.co.uk/news/articles/cm200p74pq3eo",
+    "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo",
+    "https://www.bbc.co.uk/news/articles/cw0740mk59ydo"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -160,7 +165,12 @@
     "3d17c0625a3cedcb34af9697d40aa93885336b4ba8bc2e2214886fc6a49ac600",
     "f500f84647928e8e9f5fa69fadfb718e18bee19fe5087f8f5e8deb7c1d972ba3",
     "6fda5b0f596d23aea5f404cd766fb32ef0767181006b81bf000b10962e149114",
-    "ac17b3d67bf6e5197c21264575b941d6460835cc25a4582bbcf159070869dfa5"
+    "ac17b3d67bf6e5197c21264575b941d6460835cc25a4582bbcf159070869dfa5",
+    "ac6dbb98b439bb79cc1f748bab45042764a618de01629db7a16c273bdfcef499",
+    "62a6f41b0e0af24443b73606d2f72761774adc39bd18840e8332b2d04047ec65",
+    "d7ee143f92f9b6618727cda005f710dba74e0e1c8cb8629fa7c7557ead44b6f2",
+    "c199c5fb0f2a020bfba1ee497e0e721be9df22c4106201815fee37a6a76736a0",
+    "c69d45dbc03f001e0102760b023575a25b8b2e9e783c531ef558c1d2bbba8f1f"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -239,11 +249,16 @@
     "scams are still big business how to prevent fraud and put a wall around your assets",
     "i m no warren buffett i just sold a property for 2 5 million how do i replace the 150 000 a year rental income",
     "anthropic s stock jumps 10 as analysts chart a path to more gains in 2027",
-    "as trump signs farm bill into law there s a boost in it for grocery stocks"
+    "as trump signs farm bill into law there s a boost in it for grocery stocks",
+    "it pays to book your spring break flight now yes during the holidays if you use this travel hack",
+    "pet owners given more information on vet costs as reforms kick in",
+    "why new us chip controls will be all but impossible to enforce",
+    "anthropic s internal ai agents could cheat safety controls report says",
+    "why tv prices are beating inflation"
   ],
   "daily": {
     "date": "2026-12-23",
-    "count": 2
+    "count": 3
   },
   "archive": [
     {
@@ -259,10 +274,19 @@
       "tag": "#بورس",
       "link": "https://www.marketwatch.com/story/as-trump-signs-farm-bill-into-law-theres-a-boost-in-it-for-grocery-stocks-f131e2ac?mod=mw_rss_topstories",
       "ai": true
+    },
+    {
+      "ts": 1798059389,
+      "title": "قیمت تلویزیون‌ها زیر تورم می‌ماند",
+      "tag": "#بانک_مرکزی",
+      "link": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss",
+      "ai": true
     }
   ],
   "digests": {
     "prices_at": 1798058760
   },
-  "dash": {}
+  "dash": {
+    "offset": 658490265
+  }
 }
