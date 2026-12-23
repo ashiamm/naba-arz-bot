@@ -29,8 +29,6 @@ except ImportError:
 
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODELS = (
-    "llama-3.1-8b-instant",
-    "llama-3.3-70b-versatile",
     "openai/gpt-oss-20b",
 )
 
@@ -517,11 +515,18 @@ def build_fallback_html(news) -> str:
 
 
 def _fit_caption_length(html_text: str, max_len: int = MAX_PHOTO_CAPTION_LEN) -> str:
-    if len(html_text) <= max_len:
+    """Shorten the longest plain-text line, so that no HTML tag is ever cut."""
+    excess = len(html_text) - max_len
+    if excess <= 0:
         return html_text
-    cut = max_len - 25
-    trimmed = html_text[:cut].rsplit(" ", 1)[0]
-    return f"{trimmed}..."
+    lines = html_text.split("\n")
+    plain = [i for i, line in enumerate(lines) if "<" not in line]
+    if plain:
+        longest = max(plain, key=lambda i: len(lines[i]))
+        keep = len(lines[longest]) - excess - 3
+        if keep > 0:
+            lines[longest] = lines[longest][:keep].rsplit(" ", 1)[0] + "..."
+    return "\n".join(lines)
 
 
 def build_editor_prompt(news) -> str:
