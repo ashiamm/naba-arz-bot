@@ -26,8 +26,7 @@ except ImportError:
 
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODELS = (
-    "llama-3.1-8b-instant",
-    "llama-3.3-70b-versatile",
+    "openai/gpt-oss-120b",
     "openai/gpt-oss-20b",
 )
 
@@ -37,7 +36,8 @@ MAX_POSTS_PER_RUN = 2
 POST_DELAY_SECONDS = 3
 TITLE_SIMILARITY_THRESHOLD = 0.85
 MAX_STORED_TITLES = 500
-MAX_PHOTO_CAPTION_LEN = 1000
+MAX_PHOTO_CAPTION_LEN = 1024
+DISCLAIMER = "ℹ️ این مطلب توصیهٔ سرمایه‌گذاری نیست."
 
 RSS_FEEDS = [
     "https://www.cnbc.com/id/10000664/device/rss/rss.html",
@@ -119,7 +119,7 @@ def make_content_fingerprint(title: str, summary: str) -> str:
 
 
 def load_seen():
-    default_state = {"links": [], "fingerprints": [], "titles": []}
+    default_state = {"links": [], "fingerprints": [], "titles": [], "posted": []}
     if not os.path.exists(SEEN_FILE):
         return default_state
     try:
@@ -136,6 +136,7 @@ def load_seen():
                 "links": [normalize_link(x) for x in data.get("links", []) if x],
                 "fingerprints": [str(x) for x in data.get("fingerprints", []) if x],
                 "titles": [str(x) for x in data.get("titles", []) if x],
+                "posted": list(data.get("posted", [])),
             }
     except Exception as exc:
         print(f"[STATE WARNING] Could not read {SEEN_FILE}: {exc}", file=sys.stderr)
@@ -147,6 +148,7 @@ def save_seen(seen_state):
         "links": list(dict.fromkeys(seen_state.get("links", [])))[-2000:],
         "fingerprints": list(dict.fromkeys(seen_state.get("fingerprints", [])))[-2000:],
         "titles": list(dict.fromkeys(seen_state.get("titles", [])))[-MAX_STORED_TITLES:],
+        "posted": seen_state.get("posted", [])[-100:],
     }
     with open(SEEN_FILE, "w", encoding="utf-8") as f:
         json.dump(trimmed, f, ensure_ascii=False, indent=2)
@@ -306,19 +308,25 @@ def get_unseen_news_batch(seen_state, limit: int = MAX_POSTS_PER_RUN):
 
 def pick_topic_emoji(news, rewritten_text: str = "") -> str:
     text = f"{news.get('title', '')} {news.get('summary', '')} {rewritten_text}".lower()
-    if any(k in text for k in ("fraud", "convicted", "court", "lawsuit", "sec", "fine", "تقلب", "دادگاه", "حکم", "جریمه")):
+    def has(keys):
+        return any(
+            re.search(rf"(?<!\w){k}(?:s|es)?(?!\w)", text) if k.isascii() else k in text
+            for k in keys
+        )
+
+    if has(("fraud", "convicted", "court", "lawsuit", "sec", "fine", "تقلب", "دادگاه", "حکم", "جریمه")):
         return "⚖️"
-    if any(k in text for k in ("bitcoin", "crypto", "ethereum", "token", "رمزارز", "بیت‌کوین", "کریپتو")):
+    if has(("bitcoin", "crypto", "ethereum", "token", "رمزارز", "بیت‌کوین", "کریپتو")):
         return "🪙"
-    if any(k in text for k in ("gold", "silver", "طلا", "نقره", "انس")):
+    if has(("gold", "silver", "طلا", "نقره", "انس")):
         return "🥇"
-    if any(k in text for k in ("oil", "gas", "energy", "crude", "brent", "نفت", "گاز", "انرژی")):
+    if has(("oil", "gas", "energy", "crude", "brent", "نفت", "گاز", "انرژی")):
         return "⚡"
-    if any(k in text for k in ("inflation", "cpi", "rate", "fed", "ecb", "central bank", "dollar", "currency", "تورم", "نرخ بهره", "بانک مرکزی", "دلار", "ارز")):
+    if has(("inflation", "cpi", "rate", "fed", "ecb", "central bank", "dollar", "currency", "تورم", "نرخ بهره", "بانک مرکزی", "دلار", "ارز")):
         return "🏦"
-    if any(k in text for k in ("stock", "market", "rally", "soar", "surge", "gain", "jumps", "rises", "رشد", "صعود", "بورس")):
+    if has(("stock", "market", "rally", "soar", "surge", "gain", "jumps", "rises", "رشد", "صعود", "بورس")):
         return "📈"
-    if any(k in text for k in ("drop", "fall", "slump", "loss", "recession", "tariff", "plunges", "کاهش", "افت", "رکود")):
+    if has(("drop", "fall", "slump", "loss", "recession", "tariff", "plunges", "کاهش", "افت", "رکود")):
         return "📉"
     return "📊"
 
@@ -429,7 +437,7 @@ def polish_and_format_html(text: str, news) -> str:
         sections.append(body_html)
 
     if analysis_items:
-        analysis_block = "📊 <b>تحلیل تخصصی NABZ ARZ طبق همین خبر:</b>\n" + "\n".join(analysis_items)
+        analysis_block = "📊 <b>تحلیل تخصصی NABZ ARZ طبق همین خبر:</b>\n" + "\n".join(analysis_items) + "\n\n" + DISCLAIMER
         sections.append(f"{separator}\n{analysis_block}\n{separator}")
 
     article_link = (news.get("link") or "").strip()
@@ -483,33 +491,15 @@ def build_fallback_html(news) -> str:
     summary_fa = _translate_to_persian_fallback(raw_summary[:550]) if raw_summary else ""
 
     emoji = pick_topic_emoji(news, f"{title_fa} {summary_fa}")
-    separator = "━━━━━━━━━━━━━━━━"
-
     sections = [f"{emoji} <b>{html.escape(title_fa)}</b>"]
     if summary_fa:
         sections.append(html.escape(summary_fa))
-
-    fallback_analysis = "\n".join([
-        "🥇 <b>طلا:</b> 🟡 نیازمند بررسی واکنش بازده اوراق و شاخص دلار نسبت به این خبر.",
-        "💵 <b>دلار:</b> 🟡 تحت تأثیر انتظارات نرخ بهره و جریان نقدینگی پس از این گزارش.",
-        "💶 <b>یورو:</b> 🟡 متأثر از جهت‌گیری شاخص دلار و داده‌های کلان مرتبط.",
-        "🪙 <b>کریپتو:</b> 🟡 حساس به تغییر فضای ریسک‌پذیری بازارهای مالی در پی این خبر.",
-    ])
-    sections.append(f"{separator}\n📊 <b>تحلیل تخصصی NABZ ARZ طبق همین خبر:</b>\n{fallback_analysis}\n{separator}")
 
     article_link = (news.get("link") or "").strip()
     if article_link:
         sections.append(f'🔗 <a href="{html.escape(article_link, quote=True)}">مطالعه منبع اصلی خبر</a>')
 
     return "\n\n".join(sections)
-
-
-def _fit_caption_length(html_text: str, max_len: int = MAX_PHOTO_CAPTION_LEN) -> str:
-    if len(html_text) <= max_len:
-        return html_text
-    cut = max_len - 25
-    trimmed = html_text[:cut].rsplit(" ", 1)[0]
-    return f"{trimmed}..."
 
 
 def build_editor_prompt(news) -> str:
@@ -558,7 +548,7 @@ def _call_groq_model(model_name: str, news, api_key: str) -> str:
             {"role": "user", "content": build_editor_prompt(news)},
         ],
         "temperature": 0.25,
-        "max_tokens": 750,
+        "max_tokens": 1500,
     }
     if "gpt-oss" in model_name:
         payload["reasoning_effort"] = "low"
@@ -614,7 +604,8 @@ async def send_to_telegram(token: str, channel_id: str, html_text: str, image_ur
     if not resolved_image and article_url:
         resolved_image = fetch_og_image(article_url)
 
-    if resolved_image:
+    visible_len = len(html.unescape(re.sub(r"<[^>]+>", "", html_text)).encode("utf-16-le")) // 2
+    if resolved_image and visible_len <= MAX_PHOTO_CAPTION_LEN:
         try:
             img_resp = requests.get(resolved_image, headers=HTTP_HEADERS, timeout=15)
             img_resp.raise_for_status()
@@ -623,11 +614,10 @@ async def send_to_telegram(token: str, channel_id: str, html_text: str, image_ur
                 photo_bytes = io.BytesIO(img_resp.content)
                 photo_bytes.name = "news.jpg"
 
-                caption = _fit_caption_length(html_text)
                 await bot.send_photo(
                     chat_id=channel_id,
                     photo=photo_bytes,
-                    caption=caption,
+                    caption=html_text,
                     parse_mode=ParseMode.HTML,
                     reply_markup=reply_markup,
                 )
@@ -682,6 +672,9 @@ def job():
             )
             mark_news_seen(seen_state, news["link"], news["title"], news["summary"])
             sent_any = True
+            seen_state.setdefault("posted", []).append(
+                {"time": int(time.time()), "title": news["title"], "summary": news["summary"][:200]}
+            )
             print("[SUCCESS] Posted to Telegram channel!")
             time.sleep(POST_DELAY_SECONDS)
         except Exception as exc:
@@ -691,10 +684,57 @@ def job():
         save_seen(seen_state)
 
 
+def digest_job():
+    """Post one morning summary of the last 24 hours."""
+    token, channel_id, channel_url, groq_api_key = load_tokens()
+    since = time.time() - 24 * 3600
+    items = [p for p in load_seen().get("posted", []) if p.get("time", 0) >= since][-30:]
+    if len(items) < 3 or not groq_api_key:
+        print("[DIGEST] Skipped: not enough news or no Groq key.")
+        return
+
+    news_list = "\n".join(f"- {p['title']}: {p['summary']}" for p in items)
+    prompt = (
+        "از میان خبرهای زیر، مهم‌ترین‌ها (حداکثر ۵ مورد) را برای بازار دلار، طلا و کریپتو "
+        "به فارسی روان خلاصه کن. هر مورد یک خط کوتاه که با 🔹 شروع شود. "
+        "فقط از همین خبرها استفاده کن و عدد یا پیش‌بینی تازه نساز. بدون مارک‌داون.\n\n" + news_list
+    )
+    for model_name in GROQ_MODELS:
+        try:
+            resp = requests.post(
+                GROQ_API_URL,
+                headers={"Authorization": f"Bearer {groq_api_key}"},
+                json={
+                    "model": model_name,
+                    "messages": [{"role": "user", "content": prompt}],
+                    "temperature": 0.2,
+                    "max_tokens": 1500,
+                    "reasoning_effort": "low",
+                },
+                timeout=35,
+            )
+            resp.raise_for_status()
+            body = resp.json()["choices"][0]["message"]["content"].strip()
+            if not body:
+                raise ValueError("empty content")
+            message = f"☀️ <b>خلاصهٔ صبحگاهی NABZ ARZ</b>\n\n{html.escape(body[:3500])}\n\n{DISCLAIMER}"
+            asyncio.run(send_to_telegram(token, channel_id, message, reply_markup=build_channel_keyboard(channel_url)))
+            print("[DIGEST] Posted.")
+            return
+        except Exception as exc:
+            print(f"[DIGEST WARNING] {model_name}: {exc}", file=sys.stderr)
+    raise RuntimeError("Digest failed on all models.")
+
+
 def main():
     parser = argparse.ArgumentParser(description="NABZ ARZ News Bot")
     parser.add_argument("--once", action="store_true", help="Run a single check-and-post cycle")
+    parser.add_argument("--digest", action="store_true", help="Post the morning summary")
     args = parser.parse_args()
+
+    if args.digest:
+        digest_job()
+        return
 
     if args.once:
         job()

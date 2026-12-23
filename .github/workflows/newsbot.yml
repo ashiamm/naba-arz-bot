@@ -3,10 +3,15 @@ name: NABZ ARZ Bot
 on:
   schedule:
     - cron: "*/15 * * * *"
+    - cron: "37 4 * * *"  # 08:07 Tehran
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: newsbot
+  cancel-in-progress: false
 
 jobs:
   run-bot:
@@ -14,26 +19,26 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
+        with:
+          ref: ${{ github.ref_name }}
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
       - name: Install packages
         run: python -m pip install --upgrade pip && pip install feedparser requests python-telegram-bot schedule
-
+      - name: Compile-check Python
+        run: python -m py_compile bot.py safe_runner.py
       - name: Run bot once
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           CHANNEL_URL: ${{ secrets.CHANNEL_URL }}
-        run: python bot.py --once
-
-      - name: Save seen news state
+        run: python safe_runner.py ${{ github.event.schedule == '37 4 * * *' && '--digest' || '--once' }}
+      - name: Save news and digest state
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add seen_news.json || true
-          git diff --staged --quiet || (git commit -m "Update seen_news.json" && git push)
+          git add seen_news.json digest_state.json
+          git diff --staged --quiet || (git commit -m "Update news and digest state" && git pull --rebase && git push)
