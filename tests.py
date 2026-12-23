@@ -26,6 +26,16 @@ class BotTests(unittest.TestCase):
         self.assertLessEqual(len(short), bot.MAX_PHOTO_CAPTION_LEN)
         self.assertIn("src</a>", short)
 
+    def test_headline_only_entries_are_skipped(self):
+        title = "Gold price forecast for 2027 - Morningstar"
+        self.assertFalse(bot.has_real_summary(title, title))
+        self.assertTrue(bot.has_real_summary(title, "Analysts expect central bank buying to slow next year as yields rise."))
+
+    def test_same_topic_is_spaced_out(self):
+        state = {"archive": [{"tag": "#طلا", "ts": 1000}]}
+        self.assertTrue(bot.topic_posted_recently(state, {"title": "Gold falls"}, now=2000))
+        self.assertFalse(bot.topic_posted_recently(state, {"title": "Gold falls"}, now=20000))
+
 
 if __name__ == "__main__":
     unittest.main()
