@@ -18,6 +18,7 @@ from telegram import Bot, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.constants import ParseMode
 
 import dashboard
+import prices
 
 try:
     from google.colab import userdata
@@ -706,12 +707,12 @@ def build_digest(seen_state, heading: str, hours: int, per_category: int, now=No
 
 
 def send_due_digests(seen_state, token: str, channel_id: str, keyboard):
-    local = time.gmtime(time.time() + TEHRAN_OFFSET)
+    local = time.gmtime(time.time() + TEHRAN_OFFSET - 6 * 3600)
     today = time.strftime("%Y-%m-%d", local)
     due = []
-    if local.tm_hour >= 21:
+    if local.tm_hour >= 15:
         due.append(("daily", "خلاصه اخبار امروز", 24, 6))
-    if local.tm_wday == 4 and local.tm_hour >= 22:
+    if local.tm_wday == 4 and local.tm_hour >= 16:
         due.append(("weekly", "مرور اخبار هفته", 168, 5))
 
     for name, heading, hours, per_category in due:
@@ -740,6 +741,10 @@ def job():
     seen_state = load_seen()
     keyboard = build_channel_keyboard(channel_url)
     send_due_digests(seen_state, token, channel_id, keyboard)
+    prices.maybe_post(
+        seen_state,
+        lambda text: asyncio.run(send_to_telegram(token, channel_id, text, reply_markup=keyboard)),
+    )
     try:
         dashboard.run(seen_state, token, channel_id)
     except Exception as exc:
