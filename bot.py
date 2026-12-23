@@ -29,6 +29,7 @@ except ImportError:
 
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODELS = (
+    "openai/gpt-oss-120b",
     "openai/gpt-oss-20b",
 )
 
@@ -65,6 +66,7 @@ FINANCIAL_EXACT_KEYWORDS = (
 NON_FINANCIAL_NOISE = (
     "gen z", "millennials", "boomers", "adulthood", "turning 30", "dating",
     "relationship", "celebrity", "movie", "tv show", "fashion", "recipe", "horoscope",
+    "top picks", "tech picks", "stock picks", "options trade", "cramer", "poll",
     "sports", "football", "basketball", "tennis", "wedding",
 )
 
@@ -259,7 +261,7 @@ def is_financial_news(title: str, summary: str, link: str) -> bool:
     haystack = f"{title} {summary} {link}".lower()
     if any(_has_term(haystack, noise) for noise in NON_FINANCIAL_NOISE):
         return False
-    return any(_has_term(haystack, kw) for kw in FINANCIAL_EXACT_KEYWORDS)
+    return any(_has_term(title.lower(), kw) for kw in FINANCIAL_EXACT_KEYWORDS)
 
 
 def get_unseen_news_batch(seen_state, limit: int = MAX_POSTS_PER_RUN):
@@ -340,36 +342,6 @@ def pick_topic_emoji(news, rewritten_text: str = "") -> str:
     return "📊"
 
 
-def _format_asset_line(line: str) -> str:
-    clean = re.sub(r"^[🟢🔴🟡🥇💵💶🪙🔸•\-*]+\s*", "", line).strip()
-    if ":" in clean:
-        label, desc = clean.split(":", 1)
-    elif "：" in clean:
-        label, desc = clean.split("：", 1)
-    else:
-        return html.escape(clean)
-
-    label, desc = label.strip(), desc.strip()
-    icon = "🔸"
-    if "طلا" in label:
-        icon = "🥇"
-    elif "دلار" in label:
-        icon = "💵"
-    elif "یورو" in label:
-        icon = "💶"
-    elif any(k in label for k in ("کریپتو", "بیت", "رمزارز")):
-        icon = "🪙"
-
-    if any(w in desc for w in ("نزولی", "کاهش", "افت", "تضعیف", "تحت‌فشار", "فشار فروش", "منفی", "پایین")):
-        trend = "🔴"
-    elif any(w in desc for w in ("صعودی", "رشد", "افزایش", "تقویت", "مثبت", "بالا")):
-        trend = "🟢"
-    else:
-        trend = "🟡"
-
-    return f"{icon} <b>{html.escape(label)}:</b> {trend} {html.escape(desc)}"
-
-
 def _normalize_persian_orthography(text: str) -> str:
     replacements = {
         "تاثیر": "تأثیر",
@@ -414,40 +386,23 @@ def polish_and_format_html(text: str, news) -> str:
     first_line = re.sub(r"^[^\w\u0600-\u06FF]+\s*", "", raw_lines[0]).strip()
     headline_html = f"{emoji} <b>{html.escape(first_line)}</b>"
 
-    body_lines = []
-    analysis_items = []
-    in_analysis = False
+    persian = len(re.findall(r"[\u0600-\u06FF]", first_line))
+    if persian <= len(re.findall(r"[A-Za-z]", first_line)):
+        raise ValueError("Headline is not in Persian.")
 
+    body_lines = []
+    why = ""
     for ln in raw_lines[1:]:
-        if any(
-            tag in ln.lower()
-            for tag in (
-                "تحلیل تخصصی nabz arz",
-                "تحلیل تخصصی naba arz",
-                "تحلیل nabz_arz",
-                "تحلیل naba arz",
-                "تحلیل نبض ارز",
-            )
-        ):
-            in_analysis = True
-            continue
-        if in_analysis:
-            if any(k in ln for k in ("طلا", "دلار", "یورو", "کریپتو", "بیت‌کوین", "بیت کوین", "رمزارز")):
-                analysis_items.append(_format_asset_line(ln))
+        if ln.startswith("چرا مهم است"):
+            why = re.sub(r"^چرا مهم است\s*[:：؟?]?\s*", "", ln)
         else:
             body_lines.append(ln)
 
-    body_text = " ".join(body_lines).strip()
-    body_html = html.escape(body_text) if body_text else ""
-    separator = "━━━━━━━━━━━━━━━━"
-
     sections = [headline_html]
-    if body_html:
-        sections.append(body_html)
-
-    if analysis_items:
-        analysis_block = "📊 <b>تحلیل تخصصی NABZ ARZ طبق همین خبر:</b>\n" + "\n".join(analysis_items)
-        sections.append(f"{separator}\n{analysis_block}\n{separator}")
+    if body_lines:
+        sections.append(html.escape(" ".join(body_lines)))
+    if why:
+        sections.append(f"📌 <b>چرا مهم است:</b> {html.escape(why)}")
 
     article_link = (news.get("link") or "").strip()
     if article_link:
@@ -532,27 +487,20 @@ def _fit_caption_length(html_text: str, max_len: int = MAX_PHOTO_CAPTION_LEN) ->
 def build_editor_prompt(news) -> str:
     short_summary = clean_html_text(news.get("summary", ""))[:700]
     short_title = clean_html_text(news.get("title", ""))[:240]
-    return f"""به عنوان سردبیر ارشد و تحلیلگر کلان بازارهای مالی، خبر زیر را به فارسی روان، دقیق، جذاب و کاملاً حرفه‌ای (با رعایت کامل نیم‌فاصله و املای صحیح) بنویس.
+    return f"""خبر زیر را به فارسی روان و دقیق برای کانال تلگرام بنویس.
 
-ساختار خروجی دقیقاً سه بخش باشد:
-۱. خط اول: یک تیتر خبری کوتاه و دقیق (حداکثر ۱۰ تا ۱۲ کلمه).
-۲. پاراگراف دوم (پس از یک خط خالی): یک شرح کامل و منسجم (۲ جمله بدون بریدگی) درباره همین خبر، آمار یا رویداد اصلی آن و اهمیتش برای بازار.
-۳. پاراگراف سوم (پس از یک خط خالی): دقیقاً با این عنوان شروع شود:
-تحلیل تخصصی NABZ ARZ طبق همین خبر:
-و بلافاصله در ۴ خط مجزا، تحلیلِ اختصاصاً وابسته به همین خبر منتشرشده را (نه تحلیل عمومی یا جدا از خبر) بنویسد:
-طلا: [جهت + توضیح کوتاهِ دقیقاً مبتنی بر همین خبر]
-دلار: [جهت + توضیح کوتاهِ دقیقاً مبتنی بر همین خبر]
-یورو: [جهت + توضیح کوتاهِ دقیقاً مبتنی بر همین خبر]
-کریپتو: [جهت + توضیح کوتاهِ دقیقاً مبتنی بر همین خبر]
+خروجی دقیقاً سه خط باشد:
+۱. تیتر فارسی کوتاه (حداکثر ۱۲ کلمه).
+۲. خلاصه‌ی خبر در حداکثر دو جمله.
+۳. با «چرا مهم است:» شروع شود و در یک جمله اهمیت خبر را بگوید.
 
 قوانین قطعی:
-- تمام این تحلیل صرفاً برای همین خبر است؛ دلیل اثر را مستقیماً به محتوای همین خبر گره بزن و از کلی‌گوییِ جدا از خبر خودداری کن.
-- از هیچ نشانه مارک‌داون مثل ** یا # یا تکرار لینک استفاده نکن.
-- برچسب‌های اضافی مثل «تیتر:» یا «خلاصه:» نیاور (فقط «تحلیل تخصصی NABZ ARZ طبق همین خبر:» در ابتدای بخش سوم باشد).
-- کل متن را کوتاه و منظم بنویس تا زیر ۹۰۰ کاراکتر بماند.
+- فقط از اطلاعات متن زیر استفاده کن. هیچ عدد، قیمت، نام یا رویدادی اضافه نکن.
+- قیمت هیچ دارایی را پیش‌بینی نکن و سیگنال خرید یا فروش نده.
+- از مارک‌داون و برچسب‌هایی مثل «تیتر:» استفاده نکن.
 
 تیتر اصلی خبر: {short_title}
-شرح و خلاصه خبر: {short_summary}"""
+شرح خبر: {short_summary}"""
 
 
 def _call_groq_model(model_name: str, news, api_key: str) -> str:
@@ -565,12 +513,7 @@ def _call_groq_model(model_name: str, news, api_key: str) -> str:
         "messages": [
             {
                 "role": "system",
-                "content": (
-                    "You are an elite Persian financial news editor and macro strategist. "
-                    "Write crisp, engaging, grammatically flawless Persian posts with accurate half-spaces (ZWNJ), "
-                    "a sharp headline, a complete summary of this exact news item, and a 4-line news-specific impact analysis "
-                    "for Gold, Dollar, Euro, and Crypto under 'تحلیل تخصصی NABZ ARZ طبق همین خبر:'."
-                ),
+                "content": "You are a careful Persian financial news editor. Report only facts found in the source.",
             },
             {"role": "user", "content": build_editor_prompt(news)},
         ],
