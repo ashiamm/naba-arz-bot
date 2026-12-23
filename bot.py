@@ -1,5 +1,6 @@
 import argparse
 import asyncio
+import calendar
 import hashlib
 import html
 import io
@@ -35,7 +36,8 @@ GROQ_MODELS = (
 
 SEEN_FILE = "seen_news.json"
 CHECK_INTERVAL_MINUTES = 15
-MAX_POSTS_PER_RUN = 1
+MAX_POSTS_PER_RUN = 4
+MAX_NEWS_AGE_HOURS = 24
 MAX_POSTS_PER_DAY = 20
 POST_DELAY_SECONDS = 3
 TITLE_SIMILARITY_THRESHOLD = 0.85
@@ -261,7 +263,16 @@ def is_financial_news(title: str, summary: str, link: str) -> bool:
     haystack = f"{title} {summary} {link}".lower()
     if any(_has_term(haystack, noise) for noise in NON_FINANCIAL_NOISE):
         return False
-    return any(_has_term(title.lower(), kw) for kw in FINANCIAL_EXACT_KEYWORDS)
+    if any(_has_term(title.lower(), kw) for kw in FINANCIAL_EXACT_KEYWORDS):
+        return True
+    return sum(_has_term(summary.lower(), kw) for kw in FINANCIAL_EXACT_KEYWORDS) >= 2
+
+
+def is_stale(entry, now=None) -> bool:
+    stamp = entry.get("published_parsed") or entry.get("updated_parsed")
+    if not stamp:
+        return False
+    return (now or time.time()) - calendar.timegm(stamp) > MAX_NEWS_AGE_HOURS * 3600
 
 
 def get_unseen_news_batch(seen_state, limit: int = MAX_POSTS_PER_RUN):
@@ -283,6 +294,8 @@ def get_unseen_news_batch(seen_state, limit: int = MAX_POSTS_PER_RUN):
                 raw_summary = entry.get("summary", entry.get("description", ""))
                 summary = clean_html_text(raw_summary)
                 if not title and not summary:
+                    continue
+                if is_stale(entry):
                     continue
 
                 fp = make_content_fingerprint(title, summary)
@@ -503,6 +516,32 @@ def build_editor_prompt(news) -> str:
 شرح خبر: {short_summary}"""
 
 
+def verify_facts(news, text: str, model_name: str, api_key: str) -> bool:
+    source = f"{clean_html_text(news.get('title', ''))}\n{clean_html_text(news.get('summary', ''))[:700]}"
+    resp = requests.post(
+        GROQ_API_URL,
+        headers={"Authorization": f"Bearer {api_key}"},
+        json={
+            "model": model_name,
+            "messages": [
+                {
+                    "role": "user",
+                    "content": "Compare the Persian post with the English source. Answer NO if the post adds or changes "
+                    "a number, name, event or tense, or contradicts itself. A general sentence on why it matters is "
+                    f"allowed. Answer only YES or NO.\n\nSOURCE:\n{source}\n\nPOST:\n{text}",
+                }
+            ],
+            "temperature": 0,
+            "max_tokens": 600,
+            "reasoning_effort": "low",
+        },
+        timeout=35,
+    )
+    resp.raise_for_status()
+    answer = (resp.json()["choices"][0]["message"].get("content") or "").strip().upper()
+    return answer.startswith("YES")
+
+
 def _call_groq_model(model_name: str, news, api_key: str) -> str:
     headers = {
         "Authorization": f"Bearer {api_key}",
@@ -538,6 +577,9 @@ def _call_groq_model(model_name: str, news, api_key: str) -> str:
     if not content:
         finish_reason = choices[0].get("finish_reason")
         raise ValueError(f"Groq returned empty content on {model_name} (finish_reason={finish_reason}).")
+
+    if not verify_facts(news, content, model_name, api_key):
+        raise ValueError(f"Fact check failed on {model_name}.")
 
     return polish_and_format_html(content, news)
 
