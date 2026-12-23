@@ -17,6 +17,9 @@ import schedule
 from telegram import Bot, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.constants import ParseMode
 
+import dashboard
+import prices
+
 try:
     from google.colab import userdata
     IN_COLAB = True
@@ -33,7 +36,8 @@ GROQ_MODELS = (
 
 SEEN_FILE = "seen_news.json"
 CHECK_INTERVAL_MINUTES = 15
-MAX_POSTS_PER_RUN = 2
+MAX_POSTS_PER_RUN = 1
+MAX_POSTS_PER_DAY = 20
 POST_DELAY_SECONDS = 3
 TITLE_SIMILARITY_THRESHOLD = 0.85
 MAX_STORED_TITLES = 500
@@ -119,7 +123,7 @@ def make_content_fingerprint(title: str, summary: str) -> str:
 
 
 def load_seen():
-    default_state = {"links": [], "fingerprints": [], "titles": []}
+    default_state = {"links": [], "fingerprints": [], "titles": [], "daily": {}, "archive": [], "digests": {}, "dash": {}}
     if not os.path.exists(SEEN_FILE):
         return default_state
     try:
@@ -136,6 +140,10 @@ def load_seen():
                 "links": [normalize_link(x) for x in data.get("links", []) if x],
                 "fingerprints": [str(x) for x in data.get("fingerprints", []) if x],
                 "titles": [str(x) for x in data.get("titles", []) if x],
+                "daily": data.get("daily") or {},
+                "archive": data.get("archive") or [],
+                "digests": data.get("digests") or {},
+                "dash": data.get("dash") or {},
             }
     except Exception as exc:
         print(f"[STATE WARNING] Could not read {SEEN_FILE}: {exc}", file=sys.stderr)
@@ -147,6 +155,10 @@ def save_seen(seen_state):
         "links": list(dict.fromkeys(seen_state.get("links", [])))[-2000:],
         "fingerprints": list(dict.fromkeys(seen_state.get("fingerprints", [])))[-2000:],
         "titles": list(dict.fromkeys(seen_state.get("titles", [])))[-MAX_STORED_TITLES:],
+        "daily": seen_state.get("daily", {}),
+        "archive": seen_state.get("archive", [])[-200:],
+        "digests": seen_state.get("digests", {}),
+        "dash": seen_state.get("dash", {}),
     }
     with open(SEEN_FILE, "w", encoding="utf-8") as f:
         json.dump(trimmed, f, ensure_ascii=False, indent=2)
@@ -306,19 +318,26 @@ def get_unseen_news_batch(seen_state, limit: int = MAX_POSTS_PER_RUN):
 
 def pick_topic_emoji(news, rewritten_text: str = "") -> str:
     text = f"{news.get('title', '')} {news.get('summary', '')} {rewritten_text}".lower()
-    if any(k in text for k in ("fraud", "convicted", "court", "lawsuit", "sec", "fine", "تقلب", "دادگاه", "حکم", "جریمه")):
+
+    def has(words):
+        return any(
+            _has_term(text, k) or _has_term(text, k + "s") if k.isascii() else k in text
+            for k in words
+        )
+
+    if has(("fraud", "convicted", "court", "lawsuit", "sec", "fine", "تقلب", "دادگاه", "حکم", "جریمه")):
         return "⚖️"
-    if any(k in text for k in ("bitcoin", "crypto", "ethereum", "token", "رمزارز", "بیت‌کوین", "کریپتو")):
+    if has(("bitcoin", "crypto", "ethereum", "token", "رمزارز", "بیت‌کوین", "کریپتو")):
         return "🪙"
-    if any(k in text for k in ("gold", "silver", "طلا", "نقره", "انس")):
+    if has(("gold", "silver", "طلا", "نقره", "انس")):
         return "🥇"
-    if any(k in text for k in ("oil", "gas", "energy", "crude", "brent", "نفت", "گاز", "انرژی")):
+    if has(("oil", "gas", "energy", "crude", "brent", "نفت", "گاز", "انرژی")):
         return "⚡"
-    if any(k in text for k in ("inflation", "cpi", "rate", "fed", "ecb", "central bank", "dollar", "currency", "تورم", "نرخ بهره", "بانک مرکزی", "دلار", "ارز")):
+    if has(("inflation", "cpi", "rate", "fed", "ecb", "central bank", "dollar", "currency", "تورم", "نرخ بهره", "بانک مرکزی", "دلار", "ارز")):
         return "🏦"
-    if any(k in text for k in ("stock", "market", "rally", "soar", "surge", "gain", "jumps", "rises", "رشد", "صعود", "بورس")):
+    if has(("stock", "market", "rally", "soar", "surge", "gain", "jumps", "rises", "رشد", "صعود", "بورس")):
         return "📈"
-    if any(k in text for k in ("drop", "fall", "slump", "loss", "recession", "tariff", "plunges", "کاهش", "افت", "رکود")):
+    if has(("drop", "fall", "slump", "loss", "recession", "tariff", "plunges", "کاهش", "افت", "رکود")):
         return "📉"
     return "📊"
 
@@ -482,20 +501,13 @@ def build_fallback_html(news) -> str:
     title_fa = _translate_to_persian_fallback(raw_title) or raw_title
     summary_fa = _translate_to_persian_fallback(raw_summary[:550]) if raw_summary else ""
 
-    emoji = pick_topic_emoji(news, f"{title_fa} {summary_fa}")
-    separator = "━━━━━━━━━━━━━━━━"
+    if not re.search(r"[\u0600-\u06FF]", title_fa):
+        raise ValueError("Translation failed; skipping untranslated post.")
 
+    emoji = pick_topic_emoji(news, f"{title_fa} {summary_fa}")
     sections = [f"{emoji} <b>{html.escape(title_fa)}</b>"]
     if summary_fa:
         sections.append(html.escape(summary_fa))
-
-    fallback_analysis = "\n".join([
-        "🥇 <b>طلا:</b> 🟡 نیازمند بررسی واکنش بازده اوراق و شاخص دلار نسبت به این خبر.",
-        "💵 <b>دلار:</b> 🟡 تحت تأثیر انتظارات نرخ بهره و جریان نقدینگی پس از این گزارش.",
-        "💶 <b>یورو:</b> 🟡 متأثر از جهت‌گیری شاخص دلار و داده‌های کلان مرتبط.",
-        "🪙 <b>کریپتو:</b> 🟡 حساس به تغییر فضای ریسک‌پذیری بازارهای مالی در پی این خبر.",
-    ])
-    sections.append(f"{separator}\n📊 <b>تحلیل تخصصی NABZ ARZ طبق همین خبر:</b>\n{fallback_analysis}\n{separator}")
 
     article_link = (news.get("link") or "").strip()
     if article_link:
@@ -624,25 +636,98 @@ async def send_to_telegram(token: str, channel_id: str, html_text: str, image_ur
                 photo_bytes.name = "news.jpg"
 
                 caption = _fit_caption_length(html_text)
-                await bot.send_photo(
+                return await bot.send_photo(
                     chat_id=channel_id,
                     photo=photo_bytes,
                     caption=caption,
                     parse_mode=ParseMode.HTML,
                     reply_markup=reply_markup,
                 )
-                return
         except Exception as exc:
             print(f"[PHOTO FALLBACK] Could not send photo ({resolved_image}): {exc}")
 
     text_payload = html_text[:4090] if len(html_text) > 4090 else html_text
-    await bot.send_message(
+    return await bot.send_message(
         chat_id=channel_id,
         text=text_payload,
         parse_mode=ParseMode.HTML,
         disable_web_page_preview=True,
         reply_markup=reply_markup,
     )
+
+
+CATEGORIES = (
+    ("#کریپتو", ("bitcoin", "crypto", "ethereum")),
+    ("#طلا", ("gold", "silver")),
+    ("#نفت_و_انرژی", ("oil", "crude", "brent", "opec", "natural gas")),
+    ("#بانک_مرکزی", ("fed", "federal reserve", "ecb", "boe", "boj", "central bank", "interest rate", "inflation", "cpi")),
+    ("#ارز", ("forex", "dollar", "euro", "yen", "yuan", "currency", "currencies")),
+    ("#بورس", ("stocks", "stock market", "wall street", "nasdaq", "dow", "s&p", "earnings", "ipo")),
+)
+DEFAULT_CATEGORY = "#اقتصاد"
+TEHRAN_OFFSET = 3 * 3600 + 30 * 60
+
+
+def categorize(news) -> str:
+    text = f"{news.get('title', '')} {news.get('summary', '')}".lower()
+    for tag, words in CATEGORIES:
+        if any(_has_term(text, word) for word in words):
+            return tag
+    return DEFAULT_CATEGORY
+
+
+def archive_post(seen_state, news, message_html: str, channel_id: str, message_id):
+    headline = html.unescape(re.sub(r"<[^>]+>", "", message_html.split("\n")[0]))
+    headline = re.sub(r"^[^\w\u0600-\u06FF]+", "", headline).strip()
+    link = news.get("link", "")
+    if channel_id.startswith("@") and message_id:
+        link = f"https://t.me/{channel_id[1:]}/{message_id}"
+    seen_state.setdefault("archive", []).append(
+        {"ts": int(time.time()), "title": headline, "tag": categorize(news), "link": link}
+    )
+
+
+def build_digest(seen_state, heading: str, hours: int, per_category: int, now=None) -> str:
+    since = (now or time.time()) - hours * 3600
+    items = [x for x in seen_state.get("archive", []) if x["ts"] >= since]
+    if len(items) < 3:
+        return ""
+    text = f"🗞 <b>{heading}</b>"
+    for tag in [c[0] for c in CATEGORIES] + [DEFAULT_CATEGORY]:
+        group = [x for x in items if x["tag"] == tag][-per_category:]
+        if not group:
+            continue
+        block = f"\n\n<b>{tag}</b>"
+        for x in group:
+            block += f'\n▫️ <a href="{html.escape(x["link"], quote=True)}">{html.escape(x["title"])}</a>'
+        if len(text) + len(block) > 3900:
+            break
+        text += block
+    return text
+
+
+def send_due_digests(seen_state, token: str, channel_id: str, keyboard):
+    local = time.gmtime(time.time() + TEHRAN_OFFSET - 6 * 3600)
+    today = time.strftime("%Y-%m-%d", local)
+    due = []
+    if local.tm_hour >= 15:
+        due.append(("daily", "خلاصه اخبار امروز", 24, 6))
+    if local.tm_wday == 4 and local.tm_hour >= 16:
+        due.append(("weekly", "مرور اخبار هفته", 168, 5))
+
+    for name, heading, hours, per_category in due:
+        sent = seen_state.setdefault("digests", {})
+        if sent.get(name) == today:
+            continue
+        text = build_digest(seen_state, heading, hours, per_category)
+        if not text:
+            continue
+        try:
+            asyncio.run(send_to_telegram(token, channel_id, text, reply_markup=keyboard))
+            sent[name] = today
+            save_seen(seen_state)
+        except Exception as exc:
+            print(f"[DIGEST ERROR] {exc}", file=sys.stderr)
 
 
 def job():
@@ -654,12 +739,31 @@ def job():
         return
 
     seen_state = load_seen()
+    keyboard = build_channel_keyboard(channel_url)
+    send_due_digests(seen_state, token, channel_id, keyboard)
+    prices.maybe_post(
+        seen_state,
+        lambda text: asyncio.run(send_to_telegram(token, channel_id, text, reply_markup=keyboard)),
+    )
+    try:
+        dashboard.run(seen_state, token, channel_id)
+    except Exception as exc:
+        # The dashboard must never stop news posting. Do not print the URL: it holds the token.
+        print(f"[DASHBOARD ERROR] {type(exc).__name__}", file=sys.stderr)
+    save_seen(seen_state)
+
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    daily = seen_state.get("daily") or {}
+    posted_today = daily.get("count", 0) if daily.get("date") == today else 0
+    if posted_today >= MAX_POSTS_PER_DAY:
+        print("Daily post limit reached.")
+        return
+
     news_batch = get_unseen_news_batch(seen_state, limit=MAX_POSTS_PER_RUN)
     if not news_batch:
         print("No new financial news found.")
         return
 
-    keyboard = build_channel_keyboard(channel_url)
     sent_any = False
 
     for news in news_batch:
@@ -670,7 +774,9 @@ def job():
             elapsed = round(time.time() - start_time, 1)
             print(f"Done via {engine_used} in {elapsed}s. Sending to Telegram...")
 
-            asyncio.run(
+            full_message += f"\n\n{categorize(news)}"
+
+            message = asyncio.run(
                 send_to_telegram(
                     token=token,
                     channel_id=channel_id,
@@ -681,11 +787,19 @@ def job():
                 )
             )
             mark_news_seen(seen_state, news["link"], news["title"], news["summary"])
+            archive_post(seen_state, news, full_message, channel_id, getattr(message, "message_id", None))
+            seen_state["archive"][-1]["ai"] = not engine_used.startswith("Fallback")
             sent_any = True
+            posted_today += 1
+            seen_state["daily"] = {"date": today, "count": posted_today}
             print("[SUCCESS] Posted to Telegram channel!")
             time.sleep(POST_DELAY_SECONDS)
         except Exception as exc:
             print(f"[ERROR] {exc}", file=sys.stderr)
+            if "Translation failed" in str(exc):
+                # Do not let one untranslatable item block the queue.
+                mark_news_seen(seen_state, news["link"], news["title"], news["summary"])
+                save_seen(seen_state)
 
     if sent_any:
         save_seen(seen_state)
