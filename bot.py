@@ -20,6 +20,7 @@ from telegram import Bot, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.constants import ParseMode
 
 import dashboard
+import engage
 import prices
 
 try:
@@ -39,7 +40,7 @@ SEEN_FILE = "seen_news.json"
 CHECK_INTERVAL_MINUTES = 15
 MAX_POSTS_PER_RUN = 2
 MIN_NEWS_GAP_MINUTES = 90
-MIN_IMPORTANCE = 7
+MIN_IMPORTANCE = 6
 MAX_NEWS_AGE_HOURS = 24
 SAME_TOPIC_GAP_HOURS = 3
 MIN_SUMMARY_CHARS = 60
@@ -50,6 +51,9 @@ MAX_STORED_TITLES = 500
 MAX_PHOTO_CAPTION_LEN = 1000
 
 RSS_FEEDS = [
+    "https://www.federalreserve.gov/feeds/press_all.xml",
+    "https://oilprice.com/rss/main",
+    "https://cointelegraph.com/rss",
     "https://www.cnbc.com/id/10000664/device/rss/rss.html",
     "https://www.cnbc.com/id/15839069/device/rss/rss.html",
     "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258",
@@ -878,6 +882,8 @@ def job():
     seen_state = load_seen()
     keyboard = build_channel_keyboard(channel_url)
     send_due_digests(seen_state, token, channel_id, keyboard)
+    engage.run(seen_state, token, channel_id)
+    save_seen(seen_state)
     prices.maybe_post(
         seen_state,
         lambda text: asyncio.run(send_to_telegram(token, channel_id, text, reply_markup=keyboard)),
