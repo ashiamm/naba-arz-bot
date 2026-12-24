@@ -14,7 +14,7 @@ def main():
     chosen = bot.pick_important(candidates, state, os.environ.get("GROQ_API_KEY", "").strip())
     for news in chosen[:3]:
         try:
-            text, engine = bot.analyze_and_rewrite_smart(news)
+            text, engine = bot.analyze_and_rewrite_smart(news, os.environ.get("GROQ_API_KEY", "").strip())
             text += f"\n{bot.source_line(news)}\n\n{bot.categorize(news)}"
             print(f"--- PREVIEW ({engine}) | {news['title']}\n{news['summary'][:300]}\n>>>\n{text}")
             asyncio.run(bot.send_to_telegram(token, admin, "🧪 پیش‌نمایش\n\n" + text, news.get("image_url")))
