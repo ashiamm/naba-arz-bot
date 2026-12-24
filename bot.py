@@ -38,7 +38,7 @@ GROQ_MODELS = (
 
 SEEN_FILE = "seen_news.json"
 CHECK_INTERVAL_MINUTES = 15
-MAX_POSTS_PER_RUN = 2
+MAX_POSTS_PER_RUN = 1
 MIN_NEWS_GAP_MINUTES = 90
 MIN_IMPORTANCE = 6
 MAX_NEWS_AGE_HOURS = 24
@@ -79,6 +79,8 @@ NON_FINANCIAL_NOISE = (
     "relationship", "celebrity", "movie", "tv show", "fashion", "recipe", "horoscope",
     "top picks", "tech picks", "stock picks", "options trade", "cramer", "poll",
     "sports", "football", "basketball", "tennis", "wedding",
+    "television", "tv prices", "consumer electronics", "farm bill", "agriculture bill",
+    "spacex", "space x", "rocket launch", "space exploration",
 )
 
 HTTP_HEADERS = {
@@ -405,6 +407,12 @@ def has_real_summary(title: str, summary: str) -> bool:
     if len(summary) < MIN_SUMMARY_CHARS:
         return False
     return SequenceMatcher(None, title.lower(), summary.lower()).ratio() < 0.8
+
+
+def is_news_gap_open(last_news_ts: float, now=None) -> bool:
+    """Return True only when the configured interval has elapsed since the last news post."""
+    current = time.time() if now is None else now
+    return current - float(last_news_ts or 0) >= MIN_NEWS_GAP_MINUTES * 60
 
 
 def topic_posted_recently(seen_state, news, now=None) -> bool:
@@ -918,7 +926,7 @@ def job():
         return
 
     last_news = max((x["ts"] for x in seen_state.get("archive", [])), default=0)
-    if time.time() - last_news < MIN_NEWS_GAP_MINUTES * 60:
+    if not is_news_gap_open(last_news):
         print("Too soon after the last news post.")
         return
 
@@ -934,6 +942,11 @@ def job():
 
     for news in news_batch:
         if sent_now >= MAX_POSTS_PER_RUN or posted_today >= MAX_POSTS_PER_DAY:
+            break
+        # Re-check inside the loop: a second candidate must never bypass the gap
+        # after the first candidate has just been published.
+        if not is_news_gap_open(last_news):
+            print("Minimum interval between news posts has not elapsed.")
             break
         if topic_posted_recently(seen_state, news):
             mark_news_seen(seen_state, news["link"], news["title"], news["summary"])
@@ -963,6 +976,7 @@ def job():
             seen_state["archive"][-1]["ai"] = not engine_used.startswith("Fallback")
             sent_any = True
             sent_now += 1
+            last_news = seen_state["archive"][-1]["ts"]
             posted_today += 1
             seen_state["daily"] = {"date": today, "count": posted_today}
             print("[SUCCESS] Posted to Telegram channel!")

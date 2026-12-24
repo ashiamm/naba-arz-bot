@@ -50,6 +50,16 @@ class BotTests(unittest.TestCase):
             state = {"links": [], "fingerprints": [], "titles": []}
             self.assertEqual(bot.pick_important(news, state, "key"), [news[0]])
 
+    def test_consumer_and_off_topic_stories_are_excluded(self):
+        self.assertFalse(bot.is_financial_news("TV prices stay below inflation", "", ""))
+        self.assertFalse(bot.is_financial_news("Trump signs farm bill", "Markets react to policy", ""))
+        self.assertFalse(bot.is_financial_news("SpaceX rocket launch succeeds", "Investors watch markets", ""))
+
+    def test_news_gap_is_enforced(self):
+        gap = bot.MIN_NEWS_GAP_MINUTES * 60
+        self.assertFalse(bot.is_news_gap_open(1000, now=1000 + gap - 1))
+        self.assertTrue(bot.is_news_gap_open(1000, now=1000 + gap))
+
     def test_war_news_is_excluded(self):
         self.assertFalse(bot.is_financial_news("Iran's oil blockade could reignite the war", "", ""))
         self.assertTrue(bot.is_financial_news("US and China trade war hits stocks", "", ""))
