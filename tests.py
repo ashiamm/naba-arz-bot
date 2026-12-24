@@ -50,6 +50,11 @@ class BotTests(unittest.TestCase):
             state = {"links": [], "fingerprints": [], "titles": []}
             self.assertEqual(bot.pick_important(news, state, "key"), [news[0]])
 
+    def test_war_news_is_excluded(self):
+        self.assertFalse(bot.is_financial_news("Iran's oil blockade could reignite the war", "", ""))
+        self.assertTrue(bot.is_financial_news("US and China trade war hits stocks", "", ""))
+        self.assertFalse(bot.is_war_news("Software company earnings rise"))
+
 
 if __name__ == "__main__":
     unittest.main()
