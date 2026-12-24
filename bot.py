@@ -60,6 +60,10 @@ RSS_FEEDS = [
     "https://feeds.marketwatch.com/marketwatch/topstories/",
     "https://feeds.marketwatch.com/marketwatch/bulletins/",
     "https://feeds.bbci.co.uk/news/business/rss.xml",
+    # Google News topic feeds broaden coverage when individual publishers are quiet.
+    "https://news.google.com/rss/search?q=gold+OR+oil+OR+bitcoin+OR+forex+OR+stocks+OR+Federal+Reserve+OR+inflation+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=Iran+economy+OR+Iran+oil+OR+OPEC+OR+sanctions+OR+currency+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=central+bank+OR+interest+rates+OR+treasury+yields+OR+CPI+OR+GDP+when%3A1d&hl=en-US&gl=US&ceid=US:en",
 ]
 
 FINANCIAL_EXACT_KEYWORDS = (
@@ -290,7 +294,9 @@ def is_financial_news(title: str, summary: str, link: str) -> bool:
         return False
     if any(_has_term(title.lower(), kw) for kw in FINANCIAL_EXACT_KEYWORDS):
         return True
-    return sum(_has_term(summary.lower(), kw) for kw in FINANCIAL_EXACT_KEYWORDS) >= 2
+    # RSS summaries often mention only one concrete market term; the AI editor
+    # performs the stricter importance and duplicate checks before publication.
+    return any(_has_term(summary.lower(), kw) for kw in FINANCIAL_EXACT_KEYWORDS)
 
 
 def pick_important(candidates, seen_state, api_key: str):
@@ -433,7 +439,9 @@ def get_unseen_news_batch(seen_state, limit: int = MAX_POSTS_PER_RUN):
                 print(f"[RSS WARNING] Invalid or unreachable feed: {url}")
                 continue
 
-            for entry in (getattr(feed, "entries", None) or [])[:15]:
+            entries = getattr(feed, "entries", None) or []
+            print(f"[RSS] {url.split('/')[2]}: {len(entries)} entries")
+            for entry in entries[:25]:
                 raw_link = (entry.get("link") or "").strip()
                 norm_link = normalize_link(raw_link)
                 title = clean_html_text(entry.get("title", ""))
