@@ -57,8 +57,10 @@ class BotTests(unittest.TestCase):
         self.assertFalse(bot.is_financial_news("SpaceX rocket launch succeeds", "Investors watch markets", ""))
 
     def test_publishing_cadence_configuration(self):
-        self.assertEqual(bot.MIN_NEWS_GAP_MINUTES, 60)
-        self.assertEqual(bot.MAX_POSTS_PER_DAY, 8)
+        self.assertEqual(bot.MIN_NEWS_GAP_MINUTES, 30)
+        self.assertEqual(bot.MAX_POSTS_PER_DAY, 16)
+        self.assertEqual(bot.MAX_POSTS_PER_RUN, 2)
+        self.assertEqual(bot.MAX_NEWS_AGE_HOURS, 36)
 
     def test_news_gap_is_enforced(self):
         gap = bot.MIN_NEWS_GAP_MINUTES * 60
