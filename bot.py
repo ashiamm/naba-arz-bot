@@ -59,6 +59,7 @@ RSS_FEEDS = [
 ]
 
 FINANCIAL_EXACT_KEYWORDS = (
+    "tariff", "tariffs", "trade truce", "trade war", "trade deal", "sanctions", "opec", "iran",
     "economy", "economic", "inflation", "cpi", "ppi", "gdp", "recession",
     "fed", "federal reserve", "ecb", "boe", "boj", "pboc",
     "interest rate", "rate cut", "rate hike", "monetary policy", "fiscal",
