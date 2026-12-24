@@ -103,7 +103,12 @@
     "https://www.marketwatch.com/story/rare-earth-stocks-surge-as-china-weighs-banning-critical-mineral-exports-threatening-new-u-s-trade-war-fe6a5c3f",
     "https://www.marketwatch.com/story/does-the-stock-market-close-early-tomorrow-for-christmas-eve-whats-open-on-christmas-day-cb31faa4",
     "https://www.marketwatch.com/story/ai-is-getting-smarter-than-people-sam-altman-warns-as-he-pitches-new-federal-guardrails-7d327936",
-    "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o"
+    "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o",
+    "https://www.cnbc.com/2026/12/24/south-korea-ai-boom-2026.html",
+    "https://www.marketwatch.com/story/hockey-star-artemi-panarin-sells-6-8-million-mansion-in-connecticut-83310604",
+    "https://www.marketwatch.com/story/kourtney-kardashian-and-travis-barkers-43-million-property-portfolio-2f63f125",
+    "https://www.bbc.co.uk/news/articles/cmn44v8jndqvo",
+    "https://www.marketwatch.com/story/this-bullish-set-up-for-gold-and-silver-has-only-occurred-twice-in-27-years-heres-what-could-trigger-it-349e1d49"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -204,7 +209,12 @@
     "09143d22c3aa3df27d85e7a12bedbc7574ab0c4b3252f451c10782b510901f72",
     "677e21abfe493d1cd1f4f948558b3d7f0b5cf8c3b01aa7f65842c62a5ab227ba",
     "e4f6e4bfe1ca1a22cb386ae357d3159f74d19af2fa89fd940fa7b05e467b33cb",
-    "b435b7ba2911e1a8000c8c27f55471f6079ba682410f0c56524a8cf1d41d1560"
+    "b435b7ba2911e1a8000c8c27f55471f6079ba682410f0c56524a8cf1d41d1560",
+    "024c371c2623ce3064025957ac18f49e3df4f0033f781e4aa87abe345cac4a4c",
+    "3b372587f6b7f01ac76377abf772758363b36f88ac7b0cf0d0e6e4dd07f12788",
+    "2a1281988ebd5332cfdbbcc3644348043e0e3197366cc1223fb8d363aba93385",
+    "ed447dbb38b1354f7b9e282662bb5448ab643c575c05fc6604e178c046c5b50c",
+    "2053092a5af73c4464ad48263bc3af045fcd0cfa1a08804dad158093ed4c56d0"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -305,11 +315,16 @@
     "u s and china extend trade truce by six months as tensions mount over chip export bill",
     "does the stock market close early tomorrow for christmas eve what s open on christmas day",
     "ai is getting smarter than people sam altman warns as he pitches new federal guardrails",
-    "us and china agree to extend trade truce by six months"
+    "us and china agree to extend trade truce by six months",
+    "from a kospi boom to k pop ai how the technology reshaped south korea in 2026",
+    "hockey star artemi panarin sells 6 8 million mansion in connecticut",
+    "kourtney kardashian and travis barker s 43 million property portfolio",
+    "south korea s divorce of the century closes as court confirms 700m settlement",
+    "this bullish set up for gold and silver has only occurred twice in 27 years here s what could trigger it"
   ],
   "daily": {
-    "date": "2026-12-23",
-    "count": 8
+    "date": "2026-12-24",
+    "count": 1
   },
   "archive": [
     {
@@ -367,16 +382,25 @@
       "tag": "#طلا",
       "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxQeVB1SzNKZkhBMjlfYUhJb3YwdExkWmZYTGZrSkZsLUx4QlV1cm5EaXpreHFaVVdKNE1lVzFUb1dqNFFvMmFZNWJDOUZVNEw4UkVQRlpZSExwdDJKQ053M25wSy14SHFTU0xvMDdnRVRSZUtGcnVQeTFIenRfQzFWTC1kYkk2Vl9STlRRaXhZdzE0VVV1Z1lIeW1vY1VObTA0YkVFLVNTZ203enloaVJHMUpZeEl1bHVjMlJ0bTlNOG1TNHR6RWl3X3RvMER4YW5saE4xWndlQWpfNmt1ZklBRjNlRjlZZUZBS1pDZ1NnZWd5Y1Ztck91ODhPb3FTZ3d6bmV4SWdUMzJDMHQ5UTVVcXI2NNIBmAJBVV95cUxQOUdlX0FONUtfRDBCYVFMb3VYYWdiS0tIU2E0ZzBZZkRURzk1Vkpha2J6emxSZHFrNVpSWE9rM2N2VDVnSEhXVVpUMkhKdUx4TVliWmdQVmxwLWpfSnFzYVY4MHhfeFFjS0g4M1Y2OWZyS05tWjVHY00wV21LSFBiejZuUzFQdW04X2RkZkk3Zk96VUVOUlhQeUFkMTN3QU1vczJZcGFjWnJURllnMEFrTVptd2hBZzRQcnEyTWVhREZoT0llT0tudzZsR1RvSWpPUTBJZGVucUhyYl9CY1hQSjJhbW45TGMzVVdjVmhMNzJ5bm9xWGtXTDVGRFdnUXptR0tNdl85blQ1SnRMdE1sYmFKZ1FrNG9k?oc=5",
       "ai": true
+    },
+    {
+      "ts": 1798109785,
+      "title": "تقویت صعودی طلا و نقره در سال‌های اخیر نادر است",
+      "tag": "#طلا",
+      "link": "https://www.marketwatch.com/story/this-bullish-set-up-for-gold-and-silver-has-only-occurred-twice-in-27-years-heres-what-could-trigger-it-349e1d49?mod=mw_rss_topstories",
+      "ai": true
     }
   ],
   "digests": {
-    "prices_at": 1798058760,
-    "daily": "2026-12-23"
+    "prices_at": 1798109781,
+    "daily": "2026-12-23",
+    "prices": "2026-12-24-am"
   },
   "dash": {
     "offset": 658490268,
     "members": {
       "2026-12-24": 32
-    }
+    },
+    "reported": "2026-12-24"
   }
 }
