@@ -10,6 +10,7 @@ import re
 import sys
 import time
 from difflib import SequenceMatcher
+from urllib.parse import urlsplit
 from urllib.parse import quote, urljoin, urlsplit, urlunsplit
 
 import feedparser
@@ -36,11 +37,13 @@ GROQ_MODELS = (
 
 SEEN_FILE = "seen_news.json"
 CHECK_INTERVAL_MINUTES = 15
-MAX_POSTS_PER_RUN = 4
+MAX_POSTS_PER_RUN = 2
+MIN_NEWS_GAP_MINUTES = 90
+MIN_IMPORTANCE = 7
 MAX_NEWS_AGE_HOURS = 24
 SAME_TOPIC_GAP_HOURS = 3
 MIN_SUMMARY_CHARS = 60
-MAX_POSTS_PER_DAY = 20
+MAX_POSTS_PER_DAY = 5
 POST_DELAY_SECONDS = 3
 TITLE_SIMILARITY_THRESHOLD = 0.85
 MAX_STORED_TITLES = 500
@@ -269,6 +272,108 @@ def is_financial_news(title: str, summary: str, link: str) -> bool:
     return sum(_has_term(summary.lower(), kw) for kw in FINANCIAL_EXACT_KEYWORDS) >= 2
 
 
+def pick_important(candidates, seen_state, api_key: str):
+    """Keep only important news about events not posted before, best first."""
+    recent = [x.get("src_title") or x["title"] for x in seen_state.get("archive", [])[-40:]]
+    listing = "\n".join(f"{i}. {n['title'][:160]} | {n['summary'][:200]}" for i, n in enumerate(candidates))
+    prompt = (
+        "You are the editor of a financial markets channel read by Iranians. Score each candidate from 1 to 10 for "
+        "market importance (central banks, inflation, major moves in gold, oil, currencies, crypto or stock indexes, "
+        "sanctions and Iran-related economy score high; opinion, stock tips, single small companies and lifestyle "
+        "score low). Set duplicate to true if it reports the same event as a posted headline or as an earlier "
+        'candidate. Reply with JSON only: [{"i":0,"score":8,"duplicate":false}]\n\n'
+        "POSTED:\n" + "\n".join(recent) + "\n\nCANDIDATES:\n" + listing
+    )
+    for model_name in GROQ_MODELS:
+        try:
+            resp = requests.post(
+                GROQ_API_URL,
+                headers={"Authorization": f"Bearer {api_key}"},
+                json={"model": model_name, "messages": [{"role": "user", "content": prompt}],
+                      "temperature": 0, "max_tokens": 3000, "reasoning_effort": "low"},
+                timeout=60,
+            )
+            resp.raise_for_status()
+            content = resp.json()["choices"][0]["message"]["content"]
+            scores = json.loads(re.search(r"\[.*\]", content, re.S).group(0))
+            break
+        except Exception as exc:
+            print(f"[SELECT ERROR] {model_name}: {type(exc).__name__}", file=sys.stderr)
+    else:
+        return []  # Better to post nothing than to post unfiltered news.
+
+    chosen, judged = [], set()
+    for row in scores:
+        i = row.get("i")
+        if not isinstance(i, int) or not 0 <= i < len(candidates):
+            continue
+        judged.add(i)
+        if row.get("score", 0) >= MIN_IMPORTANCE and not row.get("duplicate"):
+            chosen.append((row["score"], i))
+    for i in judged - {i for _, i in chosen}:
+        n = candidates[i]
+        mark_news_seen(seen_state, n["link"], n["title"], n["summary"])
+    save_seen(seen_state)
+    print(f"[SELECT] {len(chosen)} of {len(candidates)} passed")
+    return [candidates[i] for _, i in sorted(chosen, key=lambda c: -c[0])]
+
+
+def to_jalali(gy: int, gm: int, gd: int):
+    month_days = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
+    gy2 = gy + 1 if gm > 2 else gy
+    days = 355666 + 365 * gy + (gy2 + 3) // 4 - (gy2 + 99) // 100 + (gy2 + 399) // 400 + gd + month_days[gm - 1]
+    jy = -1595 + 33 * (days // 12053)
+    days %= 12053
+    jy += 4 * (days // 1461)
+    days %= 1461
+    if days > 365:
+        jy += (days - 1) // 365
+        days = (days - 1) % 365
+    if days < 186:
+        return jy, 1 + days // 31, 1 + days % 31
+    return jy, 7 + (days - 186) // 30, 1 + (days - 186) % 30
+
+
+def source_line(news) -> str:
+    host = urlsplit(news.get("link", "")).netloc.replace("www.", "")
+    stamp = news.get("published")
+    if not stamp:
+        return f"🗞 {html.escape(host)}"
+    local = time.gmtime(stamp + TEHRAN_OFFSET)
+    jy, jm, jd = to_jalali(local.tm_year, local.tm_mon, local.tm_mday)
+    return f"🕒 {jy}/{jm:02d}/{jd:02d} ساعت {local.tm_hour:02d}:{local.tm_min:02d} تهران | {html.escape(host)}"
+
+
+def daily_overview(items, api_key: str) -> str:
+    if not api_key:
+        return ""
+    headlines = "\n".join(f"- {x['title']}" for x in items)
+    prompt = (
+        "بر اساس فقط این تیترهای امروز، در حداکثر سه خط کوتاه فارسی بنویس. خط اول با «تصویر امروز:»، خط دوم با "
+        "«چرا مهم است:» و خط سوم با «زیر نظر داشته باشید:» شروع شود. عدد یا رویداد تازه اضافه نکن، پیش‌بینی قیمت "
+        "و سیگنال خرید و فروش نده و از مارک‌داون استفاده نکن.\n\n" + headlines
+    )
+    for model_name in GROQ_MODELS:
+        try:
+            resp = requests.post(
+                GROQ_API_URL,
+                headers={"Authorization": f"Bearer {api_key}"},
+                json={"model": model_name, "messages": [{"role": "user", "content": prompt}],
+                      "temperature": 0.2, "max_tokens": 900, "reasoning_effort": "low"},
+                timeout=40,
+            )
+            resp.raise_for_status()
+            return resp.json()["choices"][0]["message"]["content"].strip()[:700]
+        except Exception as exc:
+            print(f"[OVERVIEW ERROR] {model_name}: {type(exc).__name__}", file=sys.stderr)
+    return ""
+
+
+def _published_ts(entry):
+    stamp = entry.get("published_parsed") or entry.get("updated_parsed")
+    return calendar.timegm(stamp) if stamp else None
+
+
 def is_stale(entry, now=None) -> bool:
     stamp = entry.get("published_parsed") or entry.get("updated_parsed")
     if not stamp:
@@ -326,6 +431,7 @@ def get_unseen_news_batch(seen_state, limit: int = MAX_POSTS_PER_RUN):
                 image_url = extract_image_url(entry, base_link=raw_link)
                 found.append({
                     "link": raw_link,
+                    "published": _published_ts(entry),
                     "title": title,
                     "summary": summary,
                     "image_url": image_url,
@@ -686,7 +792,15 @@ def archive_post(seen_state, news, message_html: str, channel_id: str, message_i
     if channel_id.startswith("@") and message_id:
         link = f"https://t.me/{channel_id[1:]}/{message_id}"
     seen_state.setdefault("archive", []).append(
-        {"ts": int(time.time()), "title": headline, "tag": categorize(news), "link": link}
+        {
+            "ts": int(time.time()),
+            "title": headline,
+            "tag": categorize(news),
+            "link": link,
+            "src_title": news.get("title", ""),
+            "source": news.get("link", ""),
+            "published": news.get("published"),
+        }
     )
 
 
@@ -697,7 +811,7 @@ def build_digest(seen_state, heading: str, hours: int, per_category: int, now=No
         if x["ts"] >= since
         and len(re.findall(r"[\u0600-\u06FF]", x["title"])) > len(re.findall(r"[A-Za-z]", x["title"]))
     ]
-    if len(items) < 5:
+    if len(items) < 3:
         return ""
     text = f"🗞 <b>{heading}</b>"
     for tag in [c[0] for c in CATEGORIES] + [DEFAULT_CATEGORY]:
@@ -718,7 +832,7 @@ def send_due_digests(seen_state, token: str, channel_id: str, keyboard):
     today = time.strftime("%Y-%m-%d", local)
     due = []
     if local.tm_hour >= 15:
-        due.append(("daily", "خلاصه اخبار امروز", 24, 6))
+        due.append(("daily", "جمع‌بندی امروز بازار", 24, 6))
     if local.tm_wday == 4 and local.tm_hour >= 16:
         due.append(("weekly", "مرور اخبار هفته", 168, 5))
 
@@ -729,6 +843,12 @@ def send_due_digests(seen_state, token: str, channel_id: str, keyboard):
         text = build_digest(seen_state, heading, hours, per_category)
         if not text:
             continue
+        if name == "daily":
+            today_items = [x for x in seen_state.get("archive", []) if x["ts"] >= time.time() - 86400]
+            overview = daily_overview(today_items, os.environ.get("GROQ_API_KEY", "").strip())
+            if overview and len(text) + len(overview) < 4000:
+                first, _, rest = text.partition("\n\n")
+                text = f"{first}\n\n{html.escape(overview)}\n\n{rest}"
         try:
             asyncio.run(send_to_telegram(token, channel_id, text, reply_markup=keyboard))
             sent[name] = today
@@ -766,7 +886,14 @@ def job():
         print("Daily post limit reached.")
         return
 
+    last_news = max((x["ts"] for x in seen_state.get("archive", [])), default=0)
+    if time.time() - last_news < MIN_NEWS_GAP_MINUTES * 60:
+        print("Too soon after the last news post.")
+        return
+
     news_batch = get_unseen_news_batch(seen_state, limit=30)
+    if news_batch:
+        news_batch = pick_important(news_batch, seen_state, os.environ.get("GROQ_API_KEY", "").strip())
     if not news_batch:
         print("No new financial news found.")
         return
@@ -788,7 +915,7 @@ def job():
             elapsed = round(time.time() - start_time, 1)
             print(f"Done via {engine_used} in {elapsed}s. Sending to Telegram...")
 
-            full_message += f"\n\n{categorize(news)}"
+            full_message += f"\n{source_line(news)}\n\n{categorize(news)}"
 
             message = asyncio.run(
                 send_to_telegram(
