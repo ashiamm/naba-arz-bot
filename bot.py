@@ -629,6 +629,8 @@ def build_editor_prompt(news) -> str:
 قوانین قطعی:
 - فقط از اطلاعات متن زیر استفاده کن. هیچ عدد، قیمت، نام یا رویدادی اضافه نکن.
 - قیمت هیچ دارایی را پیش‌بینی نکن و سیگنال خرید یا فروش نده.
+- تیتر و خلاصه باید دقیقاً یک چیز را بگویند و زمان فعل‌هایشان یکی باشد.
+- فارسی طبیعی و روزمره بنویس، نه ترجمه‌ی کلمه‌به‌کلمه.
 - از مارک‌داون و برچسب‌هایی مثل «تیتر:» استفاده نکن.
 
 تیتر اصلی خبر: {short_title}
@@ -778,9 +780,14 @@ TEHRAN_OFFSET = 3 * 3600 + 30 * 60
 
 
 def categorize(news) -> str:
-    text = f"{news.get('title', '')} {news.get('summary', '')}".lower()
+    """The headline decides. The summary counts only when two of its terms agree."""
+    title = news.get("title", "").lower()
+    summary = news.get("summary", "").lower()
     for tag, words in CATEGORIES:
-        if any(_has_term(text, word) for word in words):
+        if any(_has_term(title, word) for word in words):
+            return tag
+    for tag, words in CATEGORIES:
+        if sum(_has_term(summary, word) for word in words) >= 2:
             return tag
     return DEFAULT_CATEGORY
 
