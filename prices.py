@@ -1,7 +1,6 @@
-"""Toman price board: twice a day, and on every manual workflow run."""
+"""Toman price board: twice a day."""
 import datetime
 import html
-import os
 import sys
 import time
 
@@ -51,10 +50,9 @@ def due_slot(now=None):
 
 
 def maybe_post(state: dict, send):
-    manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
     slot = due_slot()
     sent = state.setdefault("digests", {})
-    if not manual and (not slot or sent.get("prices") == slot):
+    if (not slot or sent.get("prices") == slot):
         return
     if time.time() - sent.get("prices_at", 0) < 3 * 3600:
         return
