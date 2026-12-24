@@ -155,7 +155,8 @@
     "https://www.marketwatch.com/story/ready-to-retire-answer-these-5-questions-to-make-sure-your-life-after-work-is-a-happy-one-ad372f87",
     "https://www.cnbc.com/2026/12/12/pimcos-playbook-for-fighting-market-volatility-includes-bond-etfs.html",
     "https://oilprice.com/Geopolitics/Middle-East/Syrias-Energy-Comeback-Threatens-Russias-Middle-Eastern-Ambitions.html",
-    "https://www.marketwatch.com/story/the-house-feels-hostile-as-we-age-we-spent-35-000-making-our-forever-home-safe-for-our-retirement-dc9fb13f"
+    "https://www.marketwatch.com/story/the-house-feels-hostile-as-we-age-we-spent-35-000-making-our-forever-home-safe-for-our-retirement-dc9fb13f",
+    "https://www.marketwatch.com/story/gifting-19-000-tax-free-sounds-simple-until-family-expectations-and-strings-attached-get-in-the-way-fc0ad235"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -308,7 +309,8 @@
     "13b66348cadd9946c2ba37091c051e355da3178299e1f1f9e449bb5f5be52bd2",
     "dd045701b1c183de78c67a5f4060a6ab5bf2143f9992c073e3111dddd172ba73",
     "8a84862f95de0048ea09ed67bb1ccbaccf11b7c158f408f845e427518881cca3",
-    "d308d542d1577e84790a9d322a900192054defc31105936c42f10ed8c64b47ed"
+    "d308d542d1577e84790a9d322a900192054defc31105936c42f10ed8c64b47ed",
+    "0047c69dadc476df0548936a30ffe86f54ecceb53b7f62d223099c6c7ad54540"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -461,7 +463,8 @@
     "ready to retire answer these 5 questions to make sure your life after work is a happy one",
     "not a glass half empty market pimco sees fixed income etfs as key tool for fighting volatility",
     "syria s energy comeback threatens russia s middle eastern ambitions",
-    "the house feels hostile as we age we spent 35 000 making our forever home safe for our retirement"
+    "the house feels hostile as we age we spent 35 000 making our forever home safe for our retirement",
+    "gifting 19 000 tax free sounds simple until family expectations and strings attached get in the way"
   ],
   "daily": {
     "date": "2026-12-24",
@@ -562,7 +565,7 @@
   "dash": {
     "offset": 658490268,
     "members": {
-      "2026-12-24": 95
+      "2026-12-24": 93
     },
     "reported": "2026-12-24"
   }
