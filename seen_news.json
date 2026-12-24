@@ -168,7 +168,10 @@
     "https://cointelegraph.com/markets/bitcoin-pares-rallying-49k-anthropic-quantum-review",
     "https://cointelegraph.com/news/china-hardware-sales-crypto-mining-ban",
     "https://www.bbc.co.uk/news/articles/crz66w6djndjo",
-    "https://cointelegraph.com/markets/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks"
+    "https://cointelegraph.com/markets/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks",
+    "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
+    "https://www.marketwatch.com/story/an-inside-look-at-openais-viral-wedding-of-ai-agents-these-are-alien-minds-453683f1",
+    "https://www.marketwatch.com/story/cyberattacks-are-driving-the-next-big-ai-trade-c839e3c0"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -334,7 +337,10 @@
     "9a050022a49a088e187df0e6453d5bd937559ded418a86b39f4272b8e6cfb093",
     "79b98abc23241f8505512ea1558051784aa5b3fb4f4a2ca7a7b4da22e52cffff",
     "190411b2307bc714553cee6132dcf95edf22fe7ff75572baa5413418266d5f25",
-    "a128d36f31078e5724e1f9a256668c52746023a7f7b8792341c0429704fc58dd"
+    "a128d36f31078e5724e1f9a256668c52746023a7f7b8792341c0429704fc58dd",
+    "340281c2cfca00a999ee237302a9056a1630bd02380bce22676da8af1a0580f1",
+    "78be208cfa542195221a3bf315b3423bb9938cd73c30561f393de9900968699b",
+    "4da2d87efdabff0bba0f1728988f40cb943dea19da28bf2c38f248079282183b"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -500,7 +506,10 @@
     "bitcoin pares gains after rallying to 49k on anthropic quantum review",
     "china takes another swing at bitcoin mining this time targets rig production",
     "chris mason how a chart about disposable income helps explain politics now",
-    "bitcoin nears 50k as global tensions ease but christmas rally faces risks"
+    "bitcoin nears 50k as global tensions ease but christmas rally faces risks",
+    "weaponized ai makes cybersecurity my top play in 2027 says early airbnb investor rick heitzmann",
+    "an inside look at openai s viral wedding of ai agents these are alien minds",
+    "cyberattacks are driving the next big ai trade"
   ],
   "daily": {
     "date": "2026-12-24",
@@ -601,7 +610,7 @@
   "dash": {
     "offset": 658490268,
     "members": {
-      "2026-12-24": 92
+      "2026-12-24": 91
     },
     "reported": "2026-12-24"
   }
