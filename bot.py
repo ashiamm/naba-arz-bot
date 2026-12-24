@@ -268,7 +268,21 @@ def _has_term(text: str, term: str) -> bool:
     return re.search(pattern, text) is not None
 
 
+WAR_PATTERN = re.compile(
+    r"\b(wars?|warfare|military|missiles?|drones?|air ?strikes?|troops|army|navy|bomb\w*|blockade|invasion|"
+    r"attacks?|ceasefire|nuclear|weapons?)\b"
+)
+
+
+def is_war_news(title: str) -> bool:
+    """The channel covers finance, not war. A trade or price war is an economic story."""
+    text = re.sub(r"\b(trade|price|currency|tariff) wars?\b|\bcyber ?attacks?\b", "", title.lower())
+    return bool(WAR_PATTERN.search(text))
+
+
 def is_financial_news(title: str, summary: str, link: str) -> bool:
+    if is_war_news(title):
+        return False
     haystack = f"{title} {summary} {link}".lower()
     if any(_has_term(haystack, noise) for noise in NON_FINANCIAL_NOISE):
         return False
@@ -285,7 +299,8 @@ def pick_important(candidates, seen_state, api_key: str):
         "You are the editor of a financial markets channel read by Iranians. Score each candidate from 1 to 10 for "
         "market importance (central banks, inflation, major moves in gold, oil, currencies, crypto or stock indexes, "
         "sanctions and Iran-related economy score high; opinion, stock tips, single small companies and lifestyle "
-        "score low). Set duplicate to true if it reports the same event as a posted headline or as an earlier "
+        "score low). Score 1 for anything mainly about war, military action or armed conflict, even if it moves "
+        "markets: this channel covers finance only. Set duplicate to true if it reports the same event as a posted headline or as an earlier "
         'candidate. Reply with JSON only: [{"i":0,"score":8,"duplicate":false}]\n\n'
         "POSTED:\n" + "\n".join(recent) + "\n\nCANDIDATES:\n" + listing
     )
