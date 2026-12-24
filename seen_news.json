@@ -141,7 +141,13 @@
     "https://cointelegraph.com/news/crypto-wallet-cielo-shut-down-months-after-trading-bot-acquisition",
     "https://cointelegraph.com/news/zelenskyy-signs-ukraines-crypto-regulation-taxation-bill-law",
     "https://oilprice.com/Latest-Energy-News/World-News/Irans-Oil-Blockade-Could-Reignite-the-War-DBS-Warns.html",
-    "https://cointelegraph.com/markets/bitcoin-holds-gains-us-core-us-inflation-rises"
+    "https://cointelegraph.com/markets/bitcoin-holds-gains-us-core-us-inflation-rises",
+    "https://oilprice.com/Energy/Natural-Gas/Gas-Demand-After-2027-Depends-on-Whether-Will-AI-Pay-for-Itself.html",
+    "https://www.marketwatch.com/story/im-the-secret-santa-for-an-unpopular-coworker-do-i-buy-him-a-25-copy-of-how-to-win-friends-and-influence-people-dfbb0625",
+    "https://www.marketwatch.com/story/how-nvidia-tumbled-from-its-perch-as-americas-most-valuable-company-in-one-chart-b2a3c8ad",
+    "https://www.bbc.co.uk/news/articles/cqdrrd642v36o",
+    "https://www.bbc.co.uk/news/articles/c5n442ll0mgmo",
+    "https://www.marketwatch.com/story/the-stock-market-hasnt-bottomed-yet-heres-why-im-buying-anyway-aa98ac39"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -280,7 +286,13 @@
     "7a64bf073d77772cc35801a7a20dea7fdddd1c15bc70d806792d68dac2e60f37",
     "735d6f2cca2a9f2c6db5cbd7f96f3d520aac9f96a5d7bfcb4a408f106a97cf2f",
     "31f96df61f0ee555a6adaf83c8322f63afd816c65036a3d1e951c20cff5d6599",
-    "e94c0b4de3d65292ce706dd00a5ff62e3d31aa053e302cd128d356bd410f3efb"
+    "e94c0b4de3d65292ce706dd00a5ff62e3d31aa053e302cd128d356bd410f3efb",
+    "fa53e43d90d1e82c227d9332dbaf5d5e6b2c38be404087b0e668698cbcf39379",
+    "752bb9779cfe6e1b1050e4c83e94beb9eb78ec3417d367a4bae4caf664fbdf44",
+    "fb5df52dad4b075c3cc237b233467791e76b74260df5936c6f92081d0dc64a9d",
+    "abeb049b1d8a5c5f0bcb36dc3b1928b6def96d978bedf0200c1e32d26d87400c",
+    "8de502b1b867940c976322e3ba5d22b2b71ff41428eda823e2db9f8da3b0a93d",
+    "6e3b0d33bd6620df528c90a1226829cb58fffad81b6d51d81fbcaf79a2cb8821"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -419,7 +431,13 @@
     "crypto wallet tracker cielo to shut down five months after trading bot acquisition",
     "zelenskyy signs law regulating ukraine s crypto market taxing profits",
     "iran s oil blockade could reignite the war dbs warns",
-    "bitcoin trades near 47k as us inflation fuels rate hike expectations"
+    "bitcoin trades near 47k as us inflation fuels rate hike expectations",
+    "gas demand after 2027 depends on whether will ai pay for itself",
+    "i m the secret santa for an unpopular co worker do i buy him a 25 copy of how to win friends and influence people",
+    "how nvidia tumbled from its perch as the world s most valuable company in one chart",
+    "sale of meta smart glasses banned in netherlands",
+    "giant airship company goes into administration",
+    "the stock market hasn t bottomed yet here s why i m buying anyway"
   ],
   "daily": {
     "date": "2026-12-24",
@@ -511,10 +529,11 @@
     }
   ],
   "digests": {
-    "prices_at": 1798109781,
+    "prices_at": 1798122911,
     "daily": "2026-12-23",
-    "prices": "2026-12-24-am",
-    "welcome": 827
+    "prices": "2026-12-24-pm",
+    "welcome": 827,
+    "poll": "2026-12-24"
   },
   "dash": {
     "offset": 658490268,
