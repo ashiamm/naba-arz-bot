@@ -38,13 +38,13 @@ GROQ_MODELS = (
 
 SEEN_FILE = "seen_news.json"
 CHECK_INTERVAL_MINUTES = 15
-MAX_POSTS_PER_RUN = 1
+MAX_POSTS_PER_RUN = 2
 MIN_NEWS_GAP_MINUTES = 30
 MIN_IMPORTANCE = 6
-MAX_NEWS_AGE_HOURS = 24
+MAX_NEWS_AGE_HOURS = 36
 SAME_TOPIC_GAP_HOURS = 2
 MIN_SUMMARY_CHARS = 60
-MAX_POSTS_PER_DAY = 12
+MAX_POSTS_PER_DAY = 16
 POST_DELAY_SECONDS = 3
 TITLE_SIMILARITY_THRESHOLD = 0.85
 MAX_STORED_TITLES = 500
@@ -441,7 +441,7 @@ def get_unseen_news_batch(seen_state, limit: int = MAX_POSTS_PER_RUN):
 
             entries = getattr(feed, "entries", None) or []
             print(f"[RSS] {url.split('/')[2]}: {len(entries)} entries")
-            for entry in entries[:25]:
+            for entry in entries[:50]:
                 raw_link = (entry.get("link") or "").strip()
                 norm_link = normalize_link(raw_link)
                 title = clean_html_text(entry.get("title", ""))
@@ -950,11 +950,6 @@ def job():
 
     for news in news_batch:
         if sent_now >= MAX_POSTS_PER_RUN or posted_today >= MAX_POSTS_PER_DAY:
-            break
-        # Re-check inside the loop: a second candidate must never bypass the gap
-        # after the first candidate has just been published.
-        if not is_news_gap_open(last_news):
-            print("Minimum interval between news posts has not elapsed.")
             break
         if topic_posted_recently(seen_state, news):
             mark_news_seen(seen_state, news["link"], news["title"], news["summary"])
