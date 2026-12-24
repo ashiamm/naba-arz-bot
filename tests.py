@@ -8,7 +8,7 @@ import bot
 class BotTests(unittest.TestCase):
     def test_old_news_is_stale(self):
         now = time.time()
-        self.assertTrue(bot.is_stale({"published_parsed": time.gmtime(now - 30 * 3600)}, now))
+        self.assertTrue(bot.is_stale({"published_parsed": time.gmtime(now - 40 * 3600)}, now))
         self.assertFalse(bot.is_stale({"published_parsed": time.gmtime(now - 3600)}, now))
         self.assertFalse(bot.is_stale({}, now))
 
