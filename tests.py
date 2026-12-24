@@ -15,6 +15,7 @@ class BotTests(unittest.TestCase):
     def test_relevance(self):
         self.assertTrue(bot.is_financial_news("Gold hits record", "", ""))
         self.assertTrue(bot.is_financial_news("Markets today", "Inflation and the dollar rose", ""))
+        self.assertTrue(bot.is_financial_news("Markets mixed", "Bitcoin and oil prices moved during the session.", ""))
         self.assertFalse(bot.is_financial_news("A new movie", "gold dollar", ""))
 
     def test_english_headline_is_rejected(self):
