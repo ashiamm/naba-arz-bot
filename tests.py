@@ -1,5 +1,6 @@
 import time
 import unittest
+from unittest import mock
 
 import bot
 
@@ -35,6 +36,19 @@ class BotTests(unittest.TestCase):
         state = {"archive": [{"tag": "#طلا", "ts": 1000}]}
         self.assertTrue(bot.topic_posted_recently(state, {"title": "Gold falls"}, now=2000))
         self.assertFalse(bot.topic_posted_recently(state, {"title": "Gold falls"}, now=20000))
+
+    def test_jalali_date(self):
+        self.assertEqual(bot.to_jalali(2026, 12, 24), (1405, 10, 3))
+        self.assertEqual(bot.to_jalali(2026, 3, 21), (1405, 1, 1))
+
+    def test_only_important_new_events_are_kept(self):
+        news = [{"link": f"https://e.com/{i}", "title": f"t{i}", "summary": "s"} for i in range(3)]
+        answer = '[{"i":0,"score":9,"duplicate":false},{"i":1,"score":9,"duplicate":true},{"i":2,"score":3}]'
+        reply = mock.Mock()
+        reply.json.return_value = {"choices": [{"message": {"content": answer}}]}
+        with mock.patch.object(bot.requests, "post", return_value=reply), mock.patch.object(bot, "save_seen"):
+            state = {"links": [], "fingerprints": [], "titles": []}
+            self.assertEqual(bot.pick_important(news, state, "key"), [news[0]])
 
 
 if __name__ == "__main__":
