@@ -187,7 +187,8 @@
     "https://www.bbc.co.uk/news/articles/cqn447klkwgdo",
     "https://cointelegraph.com/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses",
     "https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds",
-    "https://www.marketwatch.com/story/johnny-depps-property-portfolio-from-l-a-and-the-bahamas-to-a-french-estate-21fa2581"
+    "https://www.marketwatch.com/story/johnny-depps-property-portfolio-from-l-a-and-the-bahamas-to-a-french-estate-21fa2581",
+    "https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -372,7 +373,8 @@
     "e2ccdf275c652f582e315adb5846bd2f8182e7c183ead2bc513a4dac97cc57e8",
     "e07fb13b17299310d346c42dee2910e2069161c6591038d7bed76521890e269b",
     "04a7b074f40042e387f4e147733f5dec0118aa6eae8c56c19027ac77cfdebe91",
-    "193355b8589ee329b3eca44b7c76f2379c6961dea477b1bc111e77990ebbae65"
+    "193355b8589ee329b3eca44b7c76f2379c6961dea477b1bc111e77990ebbae65",
+    "d91293cc58ae224fa9bad5ae8e7705603172195bc0823b4cb5555fae6095805a"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -557,7 +559,8 @@
     "christmas shows our fears can be met with hope beyond measure",
     "bitcoin etfs draw 282m on christmas eve reversing weekly outflows",
     "bitcoin taps 50k for first time in two weeks as santa rally holds",
-    "johnny depp s property portfolio from l a and the bahamas to a french estate"
+    "johnny depp s property portfolio from l a and the bahamas to a french estate",
+    "coinbase confirms exploit on christmas says user funds safe"
   ],
   "daily": {
     "date": "2026-12-25",
