@@ -191,7 +191,8 @@
     "https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe",
     "https://cointelegraph.com/markets/bitcoin-taps-50k-glassnode-warns-market-bottom-may-not-be-in",
     "https://cointelegraph.com/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary",
-    "https://oilprice.com/Energy/Energy-General/Can-Nigeria-Become-an-Oil-Powerhouse-and-a-Clean-Energy-Leader.html"
+    "https://oilprice.com/Energy/Energy-General/Can-Nigeria-Become-an-Oil-Powerhouse-and-a-Clean-Energy-Leader.html",
+    "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -380,7 +381,8 @@
     "d91293cc58ae224fa9bad5ae8e7705603172195bc0823b4cb5555fae6095805a",
     "8c72b2b1be003c74770f33f4b3eb2bf64ab68ca9c08986452fca27805a90fc9d",
     "f9af391ee59af8723e0fe16bd849142ef1c3bfe64ed4d25d72c8cc1fc1222ea3",
-    "a02c9c61d0c4c61dca1b8e1c67379c4ef23edc9d63a71c880766fcd2c00b33f0"
+    "a02c9c61d0c4c61dca1b8e1c67379c4ef23edc9d63a71c880766fcd2c00b33f0",
+    "83b5df0631d39f20a84db53995997c52648fa248f510898546bde524bf51736e"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -569,11 +571,12 @@
     "coinbase confirms exploit on christmas says user funds safe",
     "bitcoin taps 50k but glassnode warns the market bottom may not be in",
     "bitcoin went mainstream but can it stay revolutionary",
-    "can nigeria become an oil powerhouse and a clean energy leader"
+    "can nigeria become an oil powerhouse and a clean energy leader",
+    "china warns of global economic chaos over us chip law"
   ],
   "daily": {
     "date": "2026-12-25",
-    "count": 2
+    "count": 3
   },
   "archive": [
     {
@@ -688,6 +691,16 @@
       "source": "https://cointelegraph.com/markets/bitcoin-taps-50k-glassnode-warns-market-bottom-may-not-be-in?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "published": 1798214698,
       "ai": false
+    },
+    {
+      "ts": 1798234234,
+      "title": "چین از آشوب اقتصادی جهانی به‌دلیل قانون تراشه آمریکا هشدار داد",
+      "tag": "#اقتصاد",
+      "link": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+      "src_title": "China warns of global economic chaos over US chip law",
+      "source": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+      "published": 1798207280,
+      "ai": true
     }
   ],
   "digests": {
