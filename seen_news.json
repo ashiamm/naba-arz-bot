@@ -204,7 +204,8 @@
     "https://www.bbc.co.uk/news/articles/cvy00939y8ydo",
     "https://oilprice.com/Metals/Commodities/7-Commodities-That-Could-Choke-the-Clean-Energy-Boom.html",
     "https://www.bbc.co.uk/news/videos/c39wwl2kqvyqo",
-    "https://www.marketwatch.com/story/3-reasons-why-this-is-a-great-time-to-buy-stocks-and-3-stocks-that-insiders-love-e597b053"
+    "https://www.marketwatch.com/story/3-reasons-why-this-is-a-great-time-to-buy-stocks-and-3-stocks-that-insiders-love-e597b053",
+    "https://cointelegraph.com/magazine/us-crypto-regulation-2026-review-whats-stake-2027"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -406,7 +407,8 @@
     "1e7d1358a5c7f7fcee98778145ba67c8e5d06d08da12862aeee801b5ba63a7b0",
     "b766848fb8c15fff5501a9441d93d51d7451965118b429158fa8ec3002e271ab",
     "710d782f704a99a19080306be6b41fa127a7090a8ef727a42b35d159798bb555",
-    "b9009e1fade1b0fe746fa9d8579e0a045299dfaecdfc998070f27b5b08d3798d"
+    "b9009e1fade1b0fe746fa9d8579e0a045299dfaecdfc998070f27b5b08d3798d",
+    "d98c9922d86f56cfac3b9401abb54cc963864395e412a69bed0162738c806152"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -608,11 +610,12 @@
     "boxing day sales off to steady start early data suggests",
     "7 commodities that could choke the clean energy boom",
     "watch are boxing day sales as popular as they used to be",
-    "3 reasons this is a great time to buy stocks and 3 stocks that insiders love"
+    "3 reasons this is a great time to buy stocks and 3 stocks that insiders love",
+    "us crypto regulation the year in review and what s at stake in 2027"
   ],
   "daily": {
     "date": "2026-12-26",
-    "count": 2
+    "count": 3
   },
   "archive": [
     {
@@ -756,6 +759,16 @@
       "src_title": "The S&P 500’s earnings growth runs through Nvidia and Micron — for now",
       "source": "https://www.marketwatch.com/story/the-s-p-500s-earnings-growth-runs-through-nvidia-and-micron-for-now-4d483bc0?mod=mw_rss_topstories",
       "published": 1798290060,
+      "ai": true
+    },
+    {
+      "ts": 1798308931,
+      "title": "قوانین جدید رمزارزها در آمریکا پیشرفت کرد",
+      "tag": "#کریپتو",
+      "link": "https://cointelegraph.com/magazine/us-crypto-regulation-2026-review-whats-stake-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "src_title": "US crypto regulation: The year in review and what’s at stake in 2027",
+      "source": "https://cointelegraph.com/magazine/us-crypto-regulation-2026-review-whats-stake-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": 1798308000,
       "ai": true
     }
   ],
