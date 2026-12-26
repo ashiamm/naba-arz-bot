@@ -198,7 +198,8 @@
     "https://www.bbc.co.uk/news/articles/c6n9rnnzx3eeo",
     "https://www.bbc.co.uk/news/articles/c35y19vlx8vpo",
     "https://cointelegraph.com/magazine/eu-mica-register-cracks-two-years-rollout",
-    "https://www.marketwatch.com/story/these-two-professors-say-the-unlikely-solutions-to-americas-affordability-crisis-may-come-from-the-worlds-poorest-countries-effb44cb"
+    "https://www.marketwatch.com/story/these-two-professors-say-the-unlikely-solutions-to-americas-affordability-crisis-may-come-from-the-worlds-poorest-countries-effb44cb",
+    "https://www.marketwatch.com/story/the-s-p-500s-earnings-growth-runs-through-nvidia-and-micron-for-now-4d483bc0"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -394,7 +395,8 @@
     "fc9fa8cbcf907facbf487032d41bb6b601470657ee41449a5313241a96048563",
     "350d02308f768fdee21f5805f0b014aa698ed7de80aa9df4dd80e9eb5eba450e",
     "03e82c7c163e176cd9f822fbddeb45f3d04ce378687aa8160ec052927238cf77",
-    "4721a9e9860e8ab5bccccb932c8644aec836c3143d609ee7a237961ab17fac66"
+    "4721a9e9860e8ab5bccccb932c8644aec836c3143d609ee7a237961ab17fac66",
+    "11d440e0272e6355d82d4b4f986b5011809d5868976ba11081eaf86be2791a2b"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -590,11 +592,12 @@
     "are influencers changing the way we see car boot sales",
     "keep the labels and sell it straight away how to make money from unwanted christmas presents",
     "eu s mica crypto register shows cracks 2 years after rollout",
-    "these two professors say the unlikely solutions to america s affordability crisis may come from the world s poorest countries"
+    "these two professors say the unlikely solutions to america s affordability crisis may come from the world s poorest countries",
+    "the s p 500 s earnings growth runs through nvidia and micron for now"
   ],
   "daily": {
     "date": "2026-12-26",
-    "count": 1
+    "count": 2
   },
   "archive": [
     {
@@ -728,6 +731,16 @@
       "src_title": "EU’s MiCA crypto register shows cracks 2 years after rollout",
       "source": "https://cointelegraph.com/magazine/eu-mica-register-cracks-two-years-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "published": 1798286400,
+      "ai": true
+    },
+    {
+      "ts": 1798290934,
+      "title": "نوییدیا و میکرون رشد سود S&P 500 را ادامه می‌دهند",
+      "tag": "#بورس",
+      "link": "https://www.marketwatch.com/story/the-s-p-500s-earnings-growth-runs-through-nvidia-and-micron-for-now-4d483bc0?mod=mw_rss_topstories",
+      "src_title": "The S&P 500’s earnings growth runs through Nvidia and Micron — for now",
+      "source": "https://www.marketwatch.com/story/the-s-p-500s-earnings-growth-runs-through-nvidia-and-micron-for-now-4d483bc0?mod=mw_rss_topstories",
+      "published": 1798290060,
       "ai": true
     }
   ],
