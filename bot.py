@@ -771,6 +771,7 @@ def build_channel_keyboard(channel_url: str):
 
 async def send_to_telegram(token: str, channel_id: str, html_text: str, image_url: str = "", article_url: str = "", reply_markup=None):
     bot = Bot(token=token)
+    html_text = with_channel_footer(html_text, channel_id)
     resolved_image = (image_url or "").strip()
     if not resolved_image and article_url:
         resolved_image = fetch_og_image(article_url)
@@ -808,7 +809,7 @@ async def send_to_telegram(token: str, channel_id: str, html_text: str, image_ur
 CATEGORIES = (
     ("#کریپتو", ("bitcoin", "crypto", "ethereum")),
     ("#طلا", ("gold", "silver")),
-    ("#نفت_و_انرژی", ("oil", "crude", "brent", "opec", "natural gas")),
+    ("#نفت_و_انرژی", ("diesel", "gasoline", "oil", "crude", "brent", "opec", "natural gas")),
     ("#بانک_مرکزی", ("fed", "federal reserve", "ecb", "boe", "boj", "central bank", "interest rate", "inflation", "cpi")),
     ("#ارز", ("forex", "dollar", "euro", "yen", "yuan", "currency", "currencies")),
     ("#بورس", ("stocks", "stock market", "wall street", "nasdaq", "dow", "s&p", "earnings", "ipo")),
@@ -872,11 +873,34 @@ def build_digest(seen_state, heading: str, hours: int, per_category: int, now=No
     return text
 
 
+QUIET_START_HOUR, QUIET_END_HOUR = 23, 8
+MAX_CRYPTO_PER_DAY = 2
+
+
+def is_quiet_time(now=None) -> bool:
+    hour = time.gmtime((now or time.time()) + TEHRAN_OFFSET).tm_hour
+    return hour >= QUIET_START_HOUR or hour < QUIET_END_HOUR
+
+
+def crypto_limit_reached(seen_state, news, now=None) -> bool:
+    if categorize(news) != "#کریپتو":
+        return False
+    since = (now or time.time()) - 86400
+    posted = sum(x["tag"] == "#کریپتو" and x["ts"] >= since for x in seen_state.get("archive", []))
+    return posted >= MAX_CRYPTO_PER_DAY
+
+
+def with_channel_footer(text: str, channel_id: str) -> str:
+    if not channel_id.startswith("@"):
+        return text
+    return f"{text}\n\n📲 نبض ارز | {channel_id}"
+
+
 def send_due_digests(seen_state, token: str, channel_id: str, keyboard):
     local = time.gmtime(time.time() + TEHRAN_OFFSET - 6 * 3600)
     today = time.strftime("%Y-%m-%d", local)
     due = []
-    if local.tm_hour >= 15:
+    if local.tm_hour >= 15 and local.tm_wday != 4:  # Friday has the weekly review
         due.append(("daily", "جمع‌بندی امروز بازار", 24, 6))
     if local.tm_wday == 4 and local.tm_hour >= 16:
         due.append(("weekly", "مرور اخبار هفته", 168, 5))
@@ -894,6 +918,11 @@ def send_due_digests(seen_state, token: str, channel_id: str, keyboard):
             if overview and len(text) + len(overview) < 4000:
                 first, _, rest = text.partition("\n\n")
                 text = f"{first}\n\n{html.escape(overview)}\n\n{rest}"
+        if name == "daily":
+            market = prices.market_snapshot()
+            if market and len(text) + len(market) < 4000:
+                first, _, rest = text.partition("\n\n")
+                text = f"{first}\n\n{market}\n\n{rest}"
         try:
             asyncio.run(send_to_telegram(token, channel_id, text, reply_markup=keyboard))
             sent[name] = today
@@ -933,6 +962,10 @@ def job():
         print("Daily post limit reached.")
         return
 
+    if is_quiet_time():
+        print("Quiet hours: no news.")
+        return
+
     last_news = max((x["ts"] for x in seen_state.get("archive", [])), default=0)
     if not is_news_gap_open(last_news):
         print("Too soon after the last news post.")
@@ -951,7 +984,7 @@ def job():
     for news in news_batch:
         if sent_now >= MAX_POSTS_PER_RUN or posted_today >= MAX_POSTS_PER_DAY:
             break
-        if topic_posted_recently(seen_state, news):
+        if crypto_limit_reached(seen_state, news) or topic_posted_recently(seen_state, news):
             mark_news_seen(seen_state, news["link"], news["title"], news["summary"])
             save_seen(seen_state)
             continue
