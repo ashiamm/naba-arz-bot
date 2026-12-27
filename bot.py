@@ -878,7 +878,7 @@ MAX_CRYPTO_PER_DAY = 2
 
 
 def is_quiet_time(now=None) -> bool:
-    hour = time.gmtime((now or time.time()) + TEHRAN_OFFSET).tm_hour
+    hour = time.gmtime((time.time() if now is None else now) + TEHRAN_OFFSET).tm_hour
     return hour >= QUIET_START_HOUR or hour < QUIET_END_HOUR
 
 
