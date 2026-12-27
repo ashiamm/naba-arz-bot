@@ -206,7 +206,8 @@
     "https://www.bbc.co.uk/news/videos/c39wwl2kqvyqo",
     "https://www.marketwatch.com/story/3-reasons-why-this-is-a-great-time-to-buy-stocks-and-3-stocks-that-insiders-love-e597b053",
     "https://cointelegraph.com/magazine/us-crypto-regulation-2026-review-whats-stake-2027",
-    "https://oilprice.com/Alternative-Energy/Nuclear-Power/The-Hidden-Cost-of-the-Worlds-Nuclear-Revival.html"
+    "https://oilprice.com/Alternative-Energy/Nuclear-Power/The-Hidden-Cost-of-the-Worlds-Nuclear-Revival.html",
+    "https://oilprice.com/Energy/Crude-Oil/Inside-The-US-Oil-Play-Unlocking-Iraqs-12-Million-Bpd-Megafield-Reset.html"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -410,7 +411,8 @@
     "710d782f704a99a19080306be6b41fa127a7090a8ef727a42b35d159798bb555",
     "b9009e1fade1b0fe746fa9d8579e0a045299dfaecdfc998070f27b5b08d3798d",
     "d98c9922d86f56cfac3b9401abb54cc963864395e412a69bed0162738c806152",
-    "d21b7486c060a2943e620249d7382899cc7c83d69db9126a816605feb58f9688"
+    "d21b7486c060a2943e620249d7382899cc7c83d69db9126a816605feb58f9688",
+    "bbdf77c51e67f5939028ce7a6f0e2cd237b9c5c71c31765e11690ec8a78b1d7f"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -614,11 +616,12 @@
     "watch are boxing day sales as popular as they used to be",
     "3 reasons this is a great time to buy stocks and 3 stocks that insiders love",
     "us crypto regulation the year in review and what s at stake in 2027",
-    "the hidden cost of the world s nuclear revival"
+    "the hidden cost of the world s nuclear revival",
+    "inside the u s oil play unlocking iraq s 12 million bpd megafield reset"
   ],
   "daily": {
-    "date": "2026-12-26",
-    "count": 3
+    "date": "2026-12-27",
+    "count": 1
   },
   "archive": [
     {
@@ -772,6 +775,16 @@
       "src_title": "US crypto regulation: The year in review and what’s at stake in 2027",
       "source": "https://cointelegraph.com/magazine/us-crypto-regulation-2026-review-whats-stake-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "published": 1798308000,
+      "ai": true
+    },
+    {
+      "ts": 1798329637,
+      "title": "ایالات متحده و عراق قراردادهای توسعه میدانی مَجنون و وست‌قورنا۲ را امضا کردند",
+      "tag": "#نفت_و_انرژی",
+      "link": "https://oilprice.com/Energy/Crude-Oil/Inside-The-US-Oil-Play-Unlocking-Iraqs-12-Million-Bpd-Megafield-Reset.html",
+      "src_title": "Inside The U.S. Oil Play Unlocking Iraq’s 12 Million Bpd Megafield Reset",
+      "source": "https://oilprice.com/Energy/Crude-Oil/Inside-The-US-Oil-Play-Unlocking-Iraqs-12-Million-Bpd-Megafield-Reset.html",
+      "published": 1798329600,
       "ai": true
     }
   ],
