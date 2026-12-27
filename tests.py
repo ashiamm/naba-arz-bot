@@ -72,6 +72,15 @@ class BotTests(unittest.TestCase):
         self.assertTrue(bot.is_financial_news("US and China trade war hits stocks", "", ""))
         self.assertFalse(bot.is_war_news("Software company earnings rise"))
 
+    def test_quiet_hours(self):
+        self.assertTrue(bot.is_quiet_time(0))  # 03:30 Tehran
+        self.assertFalse(bot.is_quiet_time(8 * 3600))  # 11:30 Tehran
+
+    def test_crypto_limit(self):
+        state = {"archive": [{"tag": "#کریپتو", "ts": 90000}, {"tag": "#کریپتو", "ts": 95000}]}
+        self.assertTrue(bot.crypto_limit_reached(state, {"title": "Bitcoin jumps"}, now=100000))
+        self.assertFalse(bot.crypto_limit_reached(state, {"title": "Gold jumps"}, now=100000))
+
 
 if __name__ == "__main__":
     unittest.main()
