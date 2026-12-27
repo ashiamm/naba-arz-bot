@@ -40,6 +40,27 @@ def build_price_post(payload: dict, now=None) -> str:
     )
 
 
+def market_snapshot() -> str:
+    """Three headline prices for the nightly round-up; empty if the data is old or unreachable."""
+    try:
+        payload = requests.get(PRICES_URL, timeout=20).json()
+        if not build_price_post(payload):
+            return ""
+        items = {x["symbol"]: x for x in payload["data"]}
+        lines = []
+        for symbol, label in (ROWS[0], ROWS[4], ROWS[5]):
+            item = items.get(symbol)
+            if not item or item.get("stale") or not item.get("price"):
+                continue
+            change = item.get("change_pct") or 0
+            trend = "🟢" if change > 0 else "🔴" if change < 0 else "⚪️"
+            lines.append(f"{label}: <b>{item['price']:,.0f}</b> تومان {trend} {abs(change):.2f}٪")
+        return "\n".join(lines)
+    except Exception as exc:
+        print(f"[PRICES ERROR] {type(exc).__name__}", file=sys.stderr)
+        return ""
+
+
 def due_slot(now=None):
     local = time.gmtime((now or time.time()) + TEHRAN_OFFSET)
     if 9 <= local.tm_hour < 15:
