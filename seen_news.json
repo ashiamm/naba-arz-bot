@@ -232,7 +232,9 @@
     "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Hold-Steady-as-US-Pushes-for-Direct-Talks-With-Iran.html",
     "https://oilprice.com/Latest-Energy-News/World-News/Indias-LPG-Imports-Could-Surge-30-by-2030.html",
     "https://cointelegraph.com/news/china-ai-malware-mine-30-cryptocurrencies",
-    "https://oilprice.com/Latest-Energy-News/World-News/Iraq-Shifts-the-Risks-of-Hormuz-Oil-Shipments-to-Buyers.html"
+    "https://oilprice.com/Latest-Energy-News/World-News/Iraq-Shifts-the-Risks-of-Hormuz-Oil-Shipments-to-Buyers.html",
+    "https://www.marketwatch.com/story/singer-james-taylor-reveals-likely-cause-of-fire-that-destroyed-his-massachusetts-home-6188b72b",
+    "https://oilprice.com/Latest-Energy-News/World-News/80-Oil-Could-Be-the-New-Normal-in-2027.html"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -462,7 +464,9 @@
     "b13cb3f96590974f620dc118cea96c7e1c2092583d0f56145b722dd01848945f",
     "ad7e13c53624a885795064e84c7d99e676f068fdd3396832c64f6503abee2b96",
     "20dfa78f8637aff2a9f2b2a9145774b7d5bc92524a261c8181490745fa915339",
-    "a6f74eb75cca7ebbdf6a61b2eb3e23426edd0aa27013d42b617ae13c07b55e1c"
+    "a6f74eb75cca7ebbdf6a61b2eb3e23426edd0aa27013d42b617ae13c07b55e1c",
+    "067489b5ff24fd0d5f96ce8286b81f8d24f87f6d6783925489df0833210c55a0",
+    "1109cbd7f1654ddbc511f4563646e4abae405f30af0e9962bc2f42cfc5d9ec3a"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -692,7 +696,9 @@
     "oil prices hold steady as us pushes for direct talks with iran",
     "india s lpg imports could surge 30 by 2030",
     "china warns of crypto mining malware targeting ai developers",
-    "iraq shifts the risks of hormuz oil shipments to buyers"
+    "iraq shifts the risks of hormuz oil shipments to buyers",
+    "singer james taylor reveals likely cause of fire that destroyed his massachusetts home",
+    "80 oil could be the new normal in 2027"
   ],
   "daily": {
     "date": "2026-12-28",
