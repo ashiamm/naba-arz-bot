@@ -253,7 +253,9 @@
     "https://oilprice.com/Latest-Energy-News/World-News/Asia-Bargains-for-Better-Term-Oil-Supply-Deals-for-2027.html",
     "https://cointelegraph.com/news/vietnam-first-crypto-exchange-license-scex",
     "https://cointelegraph.com/news/strategy-skips-bitcoin-buy-243m-strc-repurchase",
-    "https://oilprice.com/Energy/Energy-General/The-10-Biggest-Energy-Stories-of-2026.html"
+    "https://oilprice.com/Energy/Energy-General/The-10-Biggest-Energy-Stories-of-2026.html",
+    "https://www.marketwatch.com/story/here-are-the-painful-amounts-you-need-to-save-in-2027-if-you-really-want-to-be-wealthy-15-wont-cut-it-ba1ab0f4",
+    "https://www.marketwatch.com/story/two-fed-hikes-then-a-surprise-cut-heres-goldman-sachss-new-2027-playbook-06ca0f1c"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -504,7 +506,9 @@
     "64bbe2f8e219f1f48ebb2429b68e65168f6bee7f9270362f2725309e10a7c7b9",
     "ff8ebccd7dc238ae3b15df014f56ac490c474d61a02c43e7ece360f0fee6dadf",
     "4650915a743b8a509e46af89c3462d88e692f8a5855ae9e998b2a582b73f9edb",
-    "ac553b2e350ad29a79af22e0e8951187c7cd789f0ab63170b1473f0698325fc0"
+    "ac553b2e350ad29a79af22e0e8951187c7cd789f0ab63170b1473f0698325fc0",
+    "3045e4d3a8c87a3c731f0fe83859a40a3ca053128fd1cf09d5881c9bd4fa24b4",
+    "4e7ad27ffeda0a9d08774bc9d82783439853305f5c0d1f82a14415583507595e"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -755,11 +759,13 @@
     "asia bargains for better term oil supply deals for 2027",
     "vietnam grants first crypto exchange license to scex",
     "strategy pauses bitcoin purchases buys back 243m in strc shares",
-    "the 10 biggest energy stories of 2026"
+    "the 10 biggest energy stories of 2026",
+    "here are the painful amounts you need to save in 2027 if you really want to be wealthy 15 won t cut it",
+    "two fed hikes then a surprise cut here s goldman sachs s new 2027 playbook"
   ],
   "daily": {
     "date": "2026-12-28",
-    "count": 4
+    "count": 5
   },
   "archive": [
     {
@@ -973,6 +979,16 @@
       "src_title": "From AI bets to oil shocks: turbulent 2026 in six charts",
       "source": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
       "published": 1798464598,
+      "ai": true
+    },
+    {
+      "ts": 1798470933,
+      "title": "گلدمن ساکس پیش‌بینی می‌کند فدرال رزرو تا پایان ۲۰۲۷ نرخ بهره را کاهش دهد.",
+      "tag": "#بانک_مرکزی",
+      "link": "https://www.marketwatch.com/story/two-fed-hikes-then-a-surprise-cut-heres-goldman-sachss-new-2027-playbook-06ca0f1c?mod=mw_rss_topstories",
+      "src_title": "Two Fed hikes, then a surprise cut? Here’s Goldman Sachs’s new 2027 playbook.",
+      "source": "https://www.marketwatch.com/story/two-fed-hikes-then-a-surprise-cut-heres-goldman-sachss-new-2027-playbook-06ca0f1c?mod=mw_rss_topstories",
+      "published": 1798470060,
       "ai": true
     }
   ],
