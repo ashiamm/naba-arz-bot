@@ -263,7 +263,8 @@
     "https://oilprice.com/Geopolitics/Asia/War-and-Sanctions-Are-Driving-Iran-Into-the-Arms-of-the-Taliban.html",
     "https://www.marketwatch.com/story/the-retirement-cost-families-arent-talking-about-c7625d53",
     "https://cointelegraph.com/markets/bitcoin-holds-48k-us-strikes-cuba-weigh-stocks",
-    "https://www.marketwatch.com/story/social-securitys-new-name-for-age-62-comes-with-a-warning-a-minimum-claim-could-now-lock-in-a-45-cut-for-life-2e40860f"
+    "https://www.marketwatch.com/story/social-securitys-new-name-for-age-62-comes-with-a-warning-a-minimum-claim-could-now-lock-in-a-45-cut-for-life-2e40860f",
+    "https://oilprice.com/Latest-Energy-News/World-News/Grid-Constraints-Threaten-UK-Truck-and-Bus-Electrification-Goals.html"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -524,7 +525,8 @@
     "810e94651ea0fd65382a22f9bf7c97ad7e36ad9d68b1807b35ac2a2db78b59ed",
     "29552834386808f0bbb1e67721afc8c6d39e467252333b87f527b87614e0041f",
     "b0d8197b8b77f412df6b177c36663bf78d74b013f96dc52ce4ff22ff1024aa06",
-    "07c34e24ad1621f8daf5112b9c95cf35d58fcb04e6e2a4938f87601284fcbc6e"
+    "07c34e24ad1621f8daf5112b9c95cf35d58fcb04e6e2a4938f87601284fcbc6e",
+    "796cf2df7647daac74aff965908aef953bdf2dec527acf8c7a0a155e9e9dd26f"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -785,7 +787,8 @@
     "war and sanctions are driving iran into the arms of the taliban",
     "the retirement cost families aren t talking about",
     "bitcoin holds near 48 5k as us strikes on cuba weigh on stocks",
-    "social security s new name for age 62 comes with a warning a minimum claim could now lock in a 45 cut for life"
+    "social security s new name for age 62 comes with a warning a minimum claim could now lock in a 45 cut for life",
+    "grid constraints threaten uk truck and bus electrification goals"
   ],
   "daily": {
     "date": "2026-12-28",
@@ -1018,7 +1021,7 @@
   ],
   "digests": {
     "prices_at": 1798464635,
-    "daily": "2026-12-26",
+    "daily": "2026-12-28",
     "prices": "2026-12-28-pm",
     "welcome": 827,
     "poll": "2026-12-28",
