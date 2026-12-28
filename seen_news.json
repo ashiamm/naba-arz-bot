@@ -248,7 +248,10 @@
     "https://cointelegraph.com/news/ecash-warns-malicious-wallet-exposed-users-seed-phrases",
     "https://www.marketwatch.com/story/u-s-strikes-cuba-why-tech-stocks-were-already-falling-04261818",
     "https://cointelegraph.com/news/south-korea-quantum-risk-checks-crypto-listings-2027",
-    "https://www.marketwatch.com/story/what-student-loan-borrowers-should-be-watching-in-2027-9d47f35c"
+    "https://www.marketwatch.com/story/what-student-loan-borrowers-should-be-watching-in-2027-9d47f35c",
+    "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
+    "https://oilprice.com/Latest-Energy-News/World-News/Asia-Bargains-for-Better-Term-Oil-Supply-Deals-for-2027.html",
+    "https://cointelegraph.com/news/vietnam-first-crypto-exchange-license-scex"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -494,7 +497,10 @@
     "072e3e62146c77f2ff29bd0945f65d365c5a670b5459e6382ecd8e0d815bc41f",
     "c3ba5fcaef992294454940c36c635d178860b84465106cb6ca3bbf4dab70c947",
     "b69d4063dbe637f86e12b40881d5c5a0cc9d4a41c84468ecd8ac02fcbff88ce3",
-    "fc3c3427d5096f3db21038c9dcf56ea4715c05cfccbf00fd7ef2eaea77fe5f41"
+    "fc3c3427d5096f3db21038c9dcf56ea4715c05cfccbf00fd7ef2eaea77fe5f41",
+    "e4d6e7faa20c529c8a02c72d76ed15b9fcdd2efa1635c8bd56822c395af43c92",
+    "64bbe2f8e219f1f48ebb2429b68e65168f6bee7f9270362f2725309e10a7c7b9",
+    "ff8ebccd7dc238ae3b15df014f56ac490c474d61a02c43e7ece360f0fee6dadf"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -740,11 +746,14 @@
     "ecash warns cashtab breach may have exposed users seed phrases",
     "u s strikes cuba why tech stocks were already falling",
     "south korea plans quantum risk checks for crypto listings in h2 2027",
-    "what student loan borrowers should be watching in 2027"
+    "what student loan borrowers should be watching in 2027",
+    "from ai bets to oil shocks turbulent 2026 in six charts",
+    "asia bargains for better term oil supply deals for 2027",
+    "vietnam grants first crypto exchange license to scex"
   ],
   "daily": {
     "date": "2026-12-28",
-    "count": 3
+    "count": 4
   },
   "archive": [
     {
@@ -948,6 +957,16 @@
       "src_title": "Iraq Shifts the Risks of Hormuz Oil Shipments to Buyers",
       "source": "https://oilprice.com/Latest-Energy-News/World-News/Iraq-Shifts-the-Risks-of-Hormuz-Oil-Shipments-to-Buyers.html",
       "published": 1798447825,
+      "ai": true
+    },
+    {
+      "ts": 1798466446,
+      "title": "سال ۲۰۲۶ با نوسانات هوش مصنوعی و نفت",
+      "tag": "#نفت_و_انرژی",
+      "link": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
+      "src_title": "From AI bets to oil shocks: turbulent 2026 in six charts",
+      "source": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
+      "published": 1798464598,
       "ai": true
     }
   ],
