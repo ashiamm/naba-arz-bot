@@ -230,7 +230,8 @@
     "https://cointelegraph.com/markets/bitcoin-slips-to-485k-as-christmas-rally-loses-steam",
     "https://cointelegraph.com/news/no-merry-christmas-for-crypto-as-holiday-hacks-hit-record-high",
     "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Hold-Steady-as-US-Pushes-for-Direct-Talks-With-Iran.html",
-    "https://oilprice.com/Latest-Energy-News/World-News/Indias-LPG-Imports-Could-Surge-30-by-2030.html"
+    "https://oilprice.com/Latest-Energy-News/World-News/Indias-LPG-Imports-Could-Surge-30-by-2030.html",
+    "https://cointelegraph.com/news/china-ai-malware-mine-30-cryptocurrencies"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -458,7 +459,8 @@
     "9777f35ce175d3a92391616ae7a56595005f59629c311b47985e9f7867d19863",
     "d7a7eb132080a86699de1463d5a646136d2397718a763408d5bbd598aefe820f",
     "b13cb3f96590974f620dc118cea96c7e1c2092583d0f56145b722dd01848945f",
-    "ad7e13c53624a885795064e84c7d99e676f068fdd3396832c64f6503abee2b96"
+    "ad7e13c53624a885795064e84c7d99e676f068fdd3396832c64f6503abee2b96",
+    "20dfa78f8637aff2a9f2b2a9145774b7d5bc92524a261c8181490745fa915339"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -686,7 +688,8 @@
     "bitcoin slips to 48 5k as christmas rally loses steam again",
     "no merry christmas for crypto as holiday hacks hit record high",
     "oil prices hold steady as us pushes for direct talks with iran",
-    "india s lpg imports could surge 30 by 2030"
+    "india s lpg imports could surge 30 by 2030",
+    "china warns of crypto mining malware targeting ai developers"
   ],
   "daily": {
     "date": "2026-12-28",
