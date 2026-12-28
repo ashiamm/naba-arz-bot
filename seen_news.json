@@ -231,7 +231,8 @@
     "https://cointelegraph.com/news/no-merry-christmas-for-crypto-as-holiday-hacks-hit-record-high",
     "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Hold-Steady-as-US-Pushes-for-Direct-Talks-With-Iran.html",
     "https://oilprice.com/Latest-Energy-News/World-News/Indias-LPG-Imports-Could-Surge-30-by-2030.html",
-    "https://cointelegraph.com/news/china-ai-malware-mine-30-cryptocurrencies"
+    "https://cointelegraph.com/news/china-ai-malware-mine-30-cryptocurrencies",
+    "https://oilprice.com/Latest-Energy-News/World-News/Iraq-Shifts-the-Risks-of-Hormuz-Oil-Shipments-to-Buyers.html"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -460,7 +461,8 @@
     "d7a7eb132080a86699de1463d5a646136d2397718a763408d5bbd598aefe820f",
     "b13cb3f96590974f620dc118cea96c7e1c2092583d0f56145b722dd01848945f",
     "ad7e13c53624a885795064e84c7d99e676f068fdd3396832c64f6503abee2b96",
-    "20dfa78f8637aff2a9f2b2a9145774b7d5bc92524a261c8181490745fa915339"
+    "20dfa78f8637aff2a9f2b2a9145774b7d5bc92524a261c8181490745fa915339",
+    "a6f74eb75cca7ebbdf6a61b2eb3e23426edd0aa27013d42b617ae13c07b55e1c"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -689,11 +691,12 @@
     "no merry christmas for crypto as holiday hacks hit record high",
     "oil prices hold steady as us pushes for direct talks with iran",
     "india s lpg imports could surge 30 by 2030",
-    "china warns of crypto mining malware targeting ai developers"
+    "china warns of crypto mining malware targeting ai developers",
+    "iraq shifts the risks of hormuz oil shipments to buyers"
   ],
   "daily": {
     "date": "2026-12-28",
-    "count": 2
+    "count": 3
   },
   "archive": [
     {
@@ -887,6 +890,16 @@
       "src_title": "Oil Prices Hold Steady as US Pushes for Direct Talks With Iran",
       "source": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Hold-Steady-as-US-Pushes-for-Direct-Talks-With-Iran.html",
       "published": 1798437300,
+      "ai": true
+    },
+    {
+      "ts": 1798448439,
+      "title": "تحول شیوه فروش نفت عراق به خریداران",
+      "tag": "#نفت_و_انرژی",
+      "link": "https://oilprice.com/Latest-Energy-News/World-News/Iraq-Shifts-the-Risks-of-Hormuz-Oil-Shipments-to-Buyers.html",
+      "src_title": "Iraq Shifts the Risks of Hormuz Oil Shipments to Buyers",
+      "source": "https://oilprice.com/Latest-Energy-News/World-News/Iraq-Shifts-the-Risks-of-Hormuz-Oil-Shipments-to-Buyers.html",
+      "published": 1798447825,
       "ai": true
     }
   ],
