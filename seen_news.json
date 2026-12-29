@@ -295,7 +295,9 @@
     "https://www.marketwatch.com/story/taylor-swifts-former-beverly-hills-estate-where-she-wrote-1989-sells-for-6-9-million-6523fbca",
     "https://www.marketwatch.com/story/singer-brns-sells-charming-l-a-bungalow-for-1-3-million-just-2-years-after-buying-it-7125ca41",
     "https://cointelegraph.com/news/putin-law-require-exchanges-withhold-taxes",
-    "https://oilprice.com/Latest-Energy-News/World-News/Tanker-Giants-Rake-In-27-Billion-as-Hormuz-Crisis-Sends-Rates-Soaring.html"
+    "https://oilprice.com/Latest-Energy-News/World-News/Tanker-Giants-Rake-In-27-Billion-as-Hormuz-Crisis-Sends-Rates-Soaring.html",
+    "https://cointelegraph.com/magazine/cryptos-biggest-market-winners-losers-2026",
+    "https://cointelegraph.com/markets/bitcoin-record-capital-outflows-continue-realized-cap-contracts"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -588,7 +590,9 @@
     "c1b0dd2199dfcffc84b52cfc6274e75aeb10462519141de89f19a3ef13027717",
     "31af95dda23aad77979f747251b499718be721784c25f0bbb3bc66473a4a0760",
     "c48f2f3b0319717ca16beded985e3507db4aa33ea31f55689605fcf5be5d06c5",
-    "6bc2ac22af1ff98e143160e224d1cbe24c837e967ec863ccd5cecb3c967a5c0d"
+    "6bc2ac22af1ff98e143160e224d1cbe24c837e967ec863ccd5cecb3c967a5c0d",
+    "c1b295aeac8a8ab7b0c580491b6d6838b4599b8f44844c3328fdfeb10ab76565",
+    "980677ea7990e7754562274d52dcdf0fafa737cf52a69c5b3873da280c6d27c1"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -881,11 +885,13 @@
     "taylor swift s former beverly hills estate where she wrote 1989 sells for 6 9 million",
     "singer børns sells charming l a bungalow for 1 3 million just 2 years after buying it",
     "putin signs law requiring crypto exchanges to withhold investor taxes",
-    "tanker giants rake in 27 billion as hormuz crisis sends rates soaring"
+    "tanker giants rake in 27 billion as hormuz crisis sends rates soaring",
+    "crypto s biggest market winners and losers of 2026",
+    "bitcoin capital outflows hit record pace as realized cap falls 6 6"
   ],
   "daily": {
     "date": "2026-12-29",
-    "count": 4
+    "count": 5
   },
   "archive": [
     {
@@ -1159,6 +1165,16 @@
       "src_title": "Tanker Giants Rake In $27 Billion as Hormuz Crisis Sends Rates Soaring",
       "source": "https://oilprice.com/Latest-Energy-News/World-News/Tanker-Giants-Rake-In-27-Billion-as-Hormuz-Crisis-Sends-Rates-Soaring.html",
       "published": 1798542000,
+      "ai": true
+    },
+    {
+      "ts": 1798542930,
+      "title": "جریان خروج سرمایه بیت‌کوین به سرعت رکوردشکنی رسید",
+      "tag": "#کریپتو",
+      "link": "https://cointelegraph.com/markets/bitcoin-record-capital-outflows-continue-realized-cap-contracts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "src_title": "Bitcoin capital outflows hit ‘record’ pace as realized cap falls 6.6%",
+      "source": "https://cointelegraph.com/markets/bitcoin-record-capital-outflows-continue-realized-cap-contracts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": 1798542020,
       "ai": true
     }
   ],
