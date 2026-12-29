@@ -328,7 +328,8 @@
     "https://www.marketwatch.com/story/want-to-work-less-but-not-ready-to-retire-heres-how-to-make-the-shift-0001cdf7",
     "https://oilprice.com/Energy/Energy-General/The-Trillion-Dollar-Race-to-Fix-the-Worlds-Power-Grids.html",
     "https://cointelegraph.com/news/crypto-exchange-brasil-bitcoin-halts-operations-after-suspected-67m-hack",
-    "https://www.marketwatch.com/story/what-if-theres-no-santa-claus-rally-again-this-year-why-investors-shouldnt-panic-about-2027-1f10b623"
+    "https://www.marketwatch.com/story/what-if-theres-no-santa-claus-rally-again-this-year-why-investors-shouldnt-panic-about-2027-1f10b623",
+    "https://www.marketwatch.com/story/net-zero-economy-gdp-could-show-no-growth-at-the-end-of-2026-but-dont-be-fooled-19fd449b"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -654,7 +655,8 @@
     "17dcb8b50f10e776bf44bc646841c69d0369666c20291454e27243ede40575ef",
     "bcd6c54909deda4ef9064c82041f5e9d50902bc78f6b10c35730ddd50ed53d00",
     "cf5455b785f1adc6e1b43668e9ae7b5aebbdda1fb21914aa142e5ae11bd44a18",
-    "ac3bb48d4f42a5cd3b4f05ff0e592b2415f66798c752631fc7dd24eae44b96b3"
+    "ac3bb48d4f42a5cd3b4f05ff0e592b2415f66798c752631fc7dd24eae44b96b3",
+    "17c618ae7ebe8cf3f1e7623f882febfb96a280e91b0ace594a5e1c45c033375a"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -980,11 +982,12 @@
     "want to work less but not ready to retire here s how to make the shift",
     "the trillion dollar race to fix the world s power grids",
     "crypto exchange brasil bitcoin halts operations after suspected 6 7m hack",
-    "what if there s no santa claus rally again this year why investors shouldn t panic about 2027"
+    "what if there s no santa claus rally again this year why investors shouldn t panic about 2027",
+    "net zero economy gdp could show no growth at the end of 2026 but don t be fooled"
   ],
   "daily": {
     "date": "2026-12-29",
-    "count": 10
+    "count": 11
   },
   "archive": [
     {
@@ -1318,6 +1321,16 @@
       "src_title": "Brent Near $90, Russian Oil Below $50 as Discounts Hit Records",
       "source": "https://oilprice.com/Latest-Energy-News/World-News/Brent-Near-90-Russian-Oil-Below-50-as-Discounts-Hit-Records.html",
       "published": 1798565400,
+      "ai": true
+    },
+    {
+      "ts": 1798569930,
+      "title": "اقتصاد خنثی‌کربن؟ احتمال عدم رشد تولید ناخالص داخلی تا پایان ۲۰۲۶",
+      "tag": "#اقتصاد",
+      "link": "https://www.marketwatch.com/story/net-zero-economy-gdp-could-show-no-growth-at-the-end-of-2026-but-dont-be-fooled-19fd449b?mod=mw_rss_topstories",
+      "src_title": "Net-zero economy? GDP could show no growth at the end of 2026 — but don’t be fooled.",
+      "source": "https://www.marketwatch.com/story/net-zero-economy-gdp-could-show-no-growth-at-the-end-of-2026-but-dont-be-fooled-19fd449b?mod=mw_rss_topstories",
+      "published": 1798569780,
       "ai": true
     }
   ],
