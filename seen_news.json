@@ -303,7 +303,9 @@
     "https://www.marketwatch.com/story/the-race-to-build-self-improving-ai-has-an-unconventional-contender-85829861",
     "https://oilprice.com/Latest-Energy-News/World-News/Iraq-Trucks-Crude-to-Syria-as-Hormuz-Attacks-Mount.html",
     "https://www.marketwatch.com/story/wall-street-took-the-cuba-strikes-in-stride-what-would-it-take-for-a-market-shock-to-tip-the-u-s-into-recession-1e13546a",
-    "https://cointelegraph.com/news/kazakhstan-mined-bitcoin-state-crypto-reserve"
+    "https://cointelegraph.com/news/kazakhstan-mined-bitcoin-state-crypto-reserve",
+    "https://www.marketwatch.com/story/openai-may-lead-the-next-big-wave-of-ipos-after-a-historic-2026-on-wall-street-f078a2d0",
+    "https://www.marketwatch.com/story/how-weak-u-s-treasury-auctions-are-leading-global-bond-markets-lower-7288639a"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -604,7 +606,9 @@
     "ea6a2c711ad9ddc696f253b365425366bb09342e311b65e69eb4bb438954e6c6",
     "8af1d6bc6c6768d36520cba0ad529bb286607d92a52f480177e44768009670b3",
     "f2bec6e9aa9b44b3fc8d68f92d0f6b17a2aa15a946f4ee1401e338cd17ce601b",
-    "d1362421ba54643317c24bf1c588663ade91e99812afd37940d57814119bc031"
+    "d1362421ba54643317c24bf1c588663ade91e99812afd37940d57814119bc031",
+    "55a071edeb867c47c7fb4b5f929a4519bdeda83a89d84aecd681e582b5a17b84",
+    "788f5a3540100a680a236c1b1aaeba58723e9d374cca19703a670c649f6785e7"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -905,11 +909,13 @@
     "the race to build self improving ai has an unconventional contender",
     "iraq trucks crude to syria as hormuz attacks mount",
     "wall street took the cuba strikes in stride what would it take for a market shock to tip the u s into recession",
-    "kazakhstan adds mined bitcoin to crypto reserve minister says"
+    "kazakhstan adds mined bitcoin to crypto reserve minister says",
+    "openai may lead the next big wave of ipos after a historic 2026 on wall street",
+    "how weak u s treasury auctions are leading global bond markets lower"
   ],
   "daily": {
     "date": "2026-12-29",
-    "count": 5
+    "count": 6
   },
   "archive": [
     {
@@ -1193,6 +1199,16 @@
       "src_title": "Bitcoin capital outflows hit ‘record’ pace as realized cap falls 6.6%",
       "source": "https://cointelegraph.com/markets/bitcoin-record-capital-outflows-continue-realized-cap-contracts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "published": 1798542020,
+      "ai": true
+    },
+    {
+      "ts": 1798548348,
+      "title": "مزایده‌های ضعیف خزانه‌داری آمریکا بازارهای جهانی اوراق را پایین می‌آورد",
+      "tag": "#اقتصاد",
+      "link": "https://www.marketwatch.com/story/how-weak-u-s-treasury-auctions-are-leading-global-bond-markets-lower-7288639a?mod=mw_rss_topstories",
+      "src_title": "How weak U.S. Treasury auctions are leading global bond markets lower",
+      "source": "https://www.marketwatch.com/story/how-weak-u-s-treasury-auctions-are-leading-global-bond-markets-lower-7288639a?mod=mw_rss_topstories",
+      "published": 1798547760,
       "ai": true
     }
   ],
