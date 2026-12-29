@@ -281,7 +281,8 @@
     "https://cointelegraph.com/news/ethereum-l2-hpp-shut-down-mainnet-migrate-base",
     "https://www.marketwatch.com/story/trump-calls-the-fed-americas-biggest-enemy-heres-why-and-why-he-cant-stop-rate-hikes-4ae8f598",
     "https://oilprice.com/Energy/Crude-Oil/Why-Iraq-Wont-Leave-OPEC-in-2027.html",
-    "https://cointelegraph.com/news/gold-worst-year-since-2013-bitcoin-braces-back-to-back-annual-losses"
+    "https://cointelegraph.com/news/gold-worst-year-since-2013-bitcoin-braces-back-to-back-annual-losses",
+    "https://oilprice.com/Energy/Natural-Gas/Patagonia-Wants-a-Share-of-Argentinas-51-Billion-LNG-Boom.html"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -560,7 +561,8 @@
     "7dc77b4d6e9ebc3b972ed72ef6a644f8c198e22fc4380f7ddfcaa9217621dc36",
     "947337fea962ab059d627684b8c5df00d9b9a4b038fb7f09b56602d4fc53c87c",
     "43a74a39df012409c79ba0503575cab4b1cca64adea997675369355e288b87db",
-    "c31c2e5e55a0989322bf06ef59c61b04b32cd73e7dc86b9e0e9d2d472789708f"
+    "c31c2e5e55a0989322bf06ef59c61b04b32cd73e7dc86b9e0e9d2d472789708f",
+    "74c212efd76926c684dd1af2415d8a19031d3eba465c12ec8e9d730d709252c1"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -839,11 +841,12 @@
     "ethereum l2 hpp to shut down mainnet migrate to base",
     "trump calls the fed america s biggest enemy here s why and why he can t stop rate hikes",
     "why iraq won t leave opec in 2027",
-    "gold faces worst year since 2013 bitcoin braces for back to back annual losses"
+    "gold faces worst year since 2013 bitcoin braces for back to back annual losses",
+    "patagonia wants a share of argentina s 51 billion lng boom"
   ],
   "daily": {
     "date": "2026-12-29",
-    "count": 2
+    "count": 3
   },
   "archive": [
     {
@@ -1097,6 +1100,16 @@
       "src_title": "Gold faces worst year since 2013, Bitcoin braces for back-to-back annual losses",
       "source": "https://cointelegraph.com/news/gold-worst-year-since-2013-bitcoin-braces-back-to-back-annual-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "published": 1798485430,
+      "ai": true
+    },
+    {
+      "ts": 1798519532,
+      "title": "پاتاگونیا خواستار سهمی از پروژه LNG آرژانتین",
+      "tag": "#اقتصاد",
+      "link": "https://oilprice.com/Energy/Natural-Gas/Patagonia-Wants-a-Share-of-Argentinas-51-Billion-LNG-Boom.html",
+      "src_title": "Patagonia Wants a Share of Argentina’s $51 Billion LNG Boom",
+      "source": "https://oilprice.com/Energy/Natural-Gas/Patagonia-Wants-a-Share-of-Argentinas-51-Billion-LNG-Boom.html",
+      "published": 1798488000,
       "ai": true
     }
   ],
