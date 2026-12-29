@@ -311,7 +311,9 @@
     "https://oilprice.com/Latest-Energy-News/World-News/Australia-Braces-for-Power-Cuts-Amid-Extreme-Heat-and-Winds.html",
     "https://www.marketwatch.com/story/feeling-checked-out-at-work-heres-how-to-get-your-spark-back-8fa14903",
     "https://cointelegraph.com/news/metaplanet-invests-fintech-nudge-bitcoin-rewards-card",
-    "https://oilprice.com/Latest-Energy-News/World-News/UK-Urged-to-Boost-Battery-Recycling-to-Source-Critical-Minerals.html"
+    "https://oilprice.com/Latest-Energy-News/World-News/UK-Urged-to-Boost-Battery-Recycling-to-Source-Critical-Minerals.html",
+    "https://www.marketwatch.com/story/moneymaxxing-in-the-new-year-a148260e",
+    "https://www.marketwatch.com/story/gold-could-bottom-well-before-the-fed-stops-raising-rates-if-it-hasnt-already-b78d6126"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -620,7 +622,9 @@
     "7b49cff4d76ceb3f88ea760d40f4749dfa76871f240799880e9d37b77027b600",
     "ef627ad5cc69006da6a34bf65f5c5c827a09e152e729ee6d6ffb6a0794890a1e",
     "9495298692446e5d279fae7cff821b7b8d8d5b1bdbaaa9f5ea277409a2dd1208",
-    "524234a117f17296723234ee3136662ac15c5f7ece1003ebc1d4248cdfd2a9a1"
+    "524234a117f17296723234ee3136662ac15c5f7ece1003ebc1d4248cdfd2a9a1",
+    "790841fd806f4fbd39c3bfd065996b1f3b4adc23c4468b41bcf32314e32725f9",
+    "119f06563604bf91594b2629fe97b1e715975d0f61ad92ba1d564f5395310ebd"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -929,11 +933,13 @@
     "australia braces for power cuts amid extreme heat and winds",
     "here s how to get your spark back at work in the new year",
     "metaplanet invests in japanese fintech nudge plans bitcoin rewards card",
-    "uk urged to boost battery recycling to source critical minerals"
+    "uk urged to boost battery recycling to source critical minerals",
+    "moneymaxxing in the new year",
+    "gold could bottom well before the fed stops raising rates if it hasn t already"
   ],
   "daily": {
     "date": "2026-12-29",
-    "count": 6
+    "count": 7
   },
   "archive": [
     {
@@ -1227,6 +1233,16 @@
       "src_title": "How weak U.S. Treasury auctions are leading global bond markets lower",
       "source": "https://www.marketwatch.com/story/how-weak-u-s-treasury-auctions-are-leading-global-bond-markets-lower-7288639a?mod=mw_rss_topstories",
       "published": 1798547760,
+      "ai": true
+    },
+    {
+      "ts": 1798555533,
+      "title": "قیمت طلا ممکن است پیش از توقف نرخ بهره به کف برسد",
+      "tag": "#طلا",
+      "link": "https://www.marketwatch.com/story/gold-could-bottom-well-before-the-fed-stops-raising-rates-if-it-hasnt-already-b78d6126?mod=mw_rss_topstories",
+      "src_title": "Gold could bottom well before the Fed stops raising rates — if it hasn’t already",
+      "source": "https://www.marketwatch.com/story/gold-could-bottom-well-before-the-fed-stops-raising-rates-if-it-hasnt-already-b78d6126?mod=mw_rss_topstories",
+      "published": 1798555260,
       "ai": true
     }
   ],
