@@ -322,7 +322,9 @@
     "https://oilprice.com/Latest-Energy-News/World-News/Dangote-Refinery-Increasingly-Relies-on-Domestic-Nigerian-Crude.html",
     "https://oilprice.com/Energy/Crude-Oil/Hormuz-Tensions-Keep-Brent-Above-90-Into-Year-End.html",
     "https://oilprice.com/Geopolitics/North-America/How-Long-Could-Cuba-Hold-Out-Against-a-US-Invasion.html",
-    "https://cointelegraph.com/markets/bitcoin-faces-45k-downside-risk-us-treasury-yields-climb"
+    "https://cointelegraph.com/markets/bitcoin-faces-45k-downside-risk-us-treasury-yields-climb",
+    "https://www.marketwatch.com/story/aptiv-investors-get-more-bad-news-wall-street-still-thinks-the-stock-can-take-off-99089c4d",
+    "https://oilprice.com/Latest-Energy-News/World-News/Brent-Near-90-Russian-Oil-Below-50-as-Discounts-Hit-Records.html"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -642,7 +644,9 @@
     "cada7a21731710344bbb5cd81c5812c9231f7de233bee734237b0b2309d4e6be",
     "5c3554991be952727bee81b4959f88d380f7b2be87b1f95afb29dc5ae1960ea8",
     "9b0be4515402a86d8aa9e0bf68dfc59a0ac5987dd89e402ce0c94e20e96e518c",
-    "f28dcd06295c2094ddfc7af06b4a39e6f841223636eaeac8f3f9f4277832aaf5"
+    "f28dcd06295c2094ddfc7af06b4a39e6f841223636eaeac8f3f9f4277832aaf5",
+    "f36ee5ea650802d7c06fb7893f8f1ff63f91ed9f7d44b562e8d081b02999edb8",
+    "64f212e577a9f8f902e5f35707dbbecf8a9c588fd44b81620ac7d26e35b8f47d"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -962,11 +966,13 @@
     "dangote refinery increasingly relies on domestic nigerian crude",
     "hormuz tensions keep brent above 90 into year end",
     "how long could cuba hold out against a us invasion",
-    "bitcoin faces 45k downside risk as us treasury yields climb"
+    "bitcoin faces 45k downside risk as us treasury yields climb",
+    "aptiv investors get more bad news wall street still thinks the stock can take off",
+    "brent near 90 russian oil below 50 as discounts hit records"
   ],
   "daily": {
     "date": "2026-12-29",
-    "count": 9
+    "count": 10
   },
   "archive": [
     {
@@ -1291,11 +1297,21 @@
       "source": "https://oilprice.com/Latest-Energy-News/World-News/UAEs-Economy-to-Surge-94-in-2027-as-Oil-Output-Jumps.html",
       "published": 1798558200,
       "ai": true
+    },
+    {
+      "ts": 1798565437,
+      "title": "نفت روسی زیر برنت؛ فشار بر تامین مالی جنگ",
+      "tag": "#نفت_و_انرژی",
+      "link": "https://oilprice.com/Latest-Energy-News/World-News/Brent-Near-90-Russian-Oil-Below-50-as-Discounts-Hit-Records.html",
+      "src_title": "Brent Near $90, Russian Oil Below $50 as Discounts Hit Records",
+      "source": "https://oilprice.com/Latest-Energy-News/World-News/Brent-Near-90-Russian-Oil-Below-50-as-Discounts-Hit-Records.html",
+      "published": 1798565400,
+      "ai": true
     }
   ],
   "digests": {
     "prices_at": 1798551035,
-    "daily": "2026-12-28",
+    "daily": "2026-12-29",
     "prices": "2026-12-29-pm",
     "welcome": 827,
     "poll": "2026-12-29",
