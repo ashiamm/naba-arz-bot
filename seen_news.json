@@ -316,7 +316,8 @@
     "https://www.marketwatch.com/story/gold-could-bottom-well-before-the-fed-stops-raising-rates-if-it-hasnt-already-b78d6126",
     "https://oilprice.com/Geopolitics/North-America/Why-Trump-Is-Taking-Aim-at-Cubas-Drone-Arsenal.html",
     "https://www.cnbc.com/2026/12/29/what-2027-has-in-store-for-prediction-markets.html",
-    "https://cointelegraph.com/magazine/stablecoins-wall-streets-thinking-blockchains-kraken-ceo"
+    "https://cointelegraph.com/magazine/stablecoins-wall-streets-thinking-blockchains-kraken-ceo",
+    "https://oilprice.com/Latest-Energy-News/World-News/UAEs-Economy-to-Surge-94-in-2027-as-Oil-Output-Jumps.html"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -630,7 +631,8 @@
     "119f06563604bf91594b2629fe97b1e715975d0f61ad92ba1d564f5395310ebd",
     "e98db1eeeda147887d21551f3bd1594bec6cdc3a1b8e4affa491761b2a0e2b06",
     "93421a8757e3981b35a1cfdaf9625398cc6fabc267f1e5e810b1c9cdd3ac522a",
-    "7d46f232d8e8cc7e43265847dcd604c7ac32fe141212dad611e2548465042f1e"
+    "7d46f232d8e8cc7e43265847dcd604c7ac32fe141212dad611e2548465042f1e",
+    "d2fd2778dfe007f9947af9a33ab8be7fad45b710791cae6828d992bfd75640de"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -944,11 +946,12 @@
     "gold could bottom well before the fed stops raising rates if it hasn t already",
     "why trump is taking aim at cuba s drone arsenal",
     "2026 was a pivotal year for prediction markets what awaits them in 2027",
-    "stablecoins are changing wall street s thinking on blockchains kraken co ceo"
+    "stablecoins are changing wall street s thinking on blockchains kraken co ceo",
+    "uae s economy to surge 9 4 in 2027 as oil output jumps"
   ],
   "daily": {
     "date": "2026-12-29",
-    "count": 8
+    "count": 9
   },
   "archive": [
     {
@@ -1262,6 +1265,16 @@
       "src_title": "Stablecoins are changing Wall Street’s thinking on blockchains: Kraken co-CEO",
       "source": "https://cointelegraph.com/magazine/stablecoins-wall-streets-thinking-blockchains-kraken-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "published": 1798556400,
+      "ai": true
+    },
+    {
+      "ts": 1798558234,
+      "title": "رشد اقتصاد امارات در ۲۰۲۷",
+      "tag": "#نفت_و_انرژی",
+      "link": "https://oilprice.com/Latest-Energy-News/World-News/UAEs-Economy-to-Surge-94-in-2027-as-Oil-Output-Jumps.html",
+      "src_title": "UAE’s Economy to Surge 9.4% in 2027 as Oil Output Jumps",
+      "source": "https://oilprice.com/Latest-Energy-News/World-News/UAEs-Economy-to-Surge-94-in-2027-as-Oil-Output-Jumps.html",
+      "published": 1798558200,
       "ai": true
     }
   ],
