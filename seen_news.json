@@ -393,7 +393,9 @@
     "https://oilprice.com/Energy/Natural-Gas/Russias-Biggest-Arctic-LNG-Plant-Slows-Before-EU-Ban.html",
     "https://cointelegraph.com/news/bittensor-co-founder-pledges-reimburse-users-following-39m-hack",
     "https://www.marketwatch.com/story/the-10-year-treasury-yield-is-on-track-to-finish-the-year-above-5-for-the-first-time-since-2001-heres-how-stocks-have-typically-performed-827c3ae4",
-    "https://oilprice.com/Geopolitics/Asia/China-Challenges-US-AI-Dominance-With-New-Global-Organization.html"
+    "https://oilprice.com/Geopolitics/Asia/China-Challenges-US-AI-Dominance-With-New-Global-Organization.html",
+    "https://cointelegraph.com/news/ethereum-foundation-researcher-claims-unverified-advance-in-elliptic-curve-cryptography",
+    "https://www.marketwatch.com/story/the-vix-is-at-its-lowest-level-since-october-and-that-could-spell-trouble-for-stocks-in-the-new-year-40d5743f"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -784,7 +786,9 @@
     "7241248505ffd81e4ce8980a878e0f74dd9eeaaebf6f2c523e63f358ad3ccde3",
     "aa8daa0470317c81fe08a4718e8551401397710893e5f169334a17a286c3d62a",
     "888f572ec248b986768e467cbb6f1bbb3ceaad8da5ac177fb1b688aad6a44760",
-    "8542707b3e54ded7966a7cb25f74397fc9eb26f0084638b518ab43381bed6a38"
+    "8542707b3e54ded7966a7cb25f74397fc9eb26f0084638b518ab43381bed6a38",
+    "e37cceae48a9835569481cf7016c65cc09ee09246e7fa8b67f415d0d3fd61cc5",
+    "636ce8de6655356ea021974505996538f8aae1687b79b5ea686935308ca5c403"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -1175,7 +1179,9 @@
     "russia s biggest arctic lng plant slows before eu ban",
     "bittensor co founder pledges to repay users after 39m hack",
     "the 10 year treasury yield is on track to finish the year above 5 for the first time since 2001 here s how stocks have typically performed",
-    "china challenges u s ai dominance with new global organization"
+    "china challenges u s ai dominance with new global organization",
+    "ethereum researcher claims ai advance that could weaken crypto wallet security",
+    "the vix is at its lowest level since october and that could spell trouble for stocks in the new year"
   ],
   "daily": {
     "date": "2026-12-30",
