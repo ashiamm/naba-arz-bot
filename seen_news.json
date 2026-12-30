@@ -383,7 +383,9 @@
     "https://www.marketwatch.com/story/the-secret-to-value-stocks-blowout-success-in-2026-came-from-an-unlikely-source-4b4ef36a",
     "https://oilprice.com/Energy/Crude-Oil/US-Petroleum-Inventories-See-Major-Growth-As-Year-Ends.html",
     "https://www.marketwatch.com/story/internet-access-is-an-essential-tool-for-life-but-the-cost-is-keeping-older-people-offline-and-putting-them-at-risk-a2c3bf86",
-    "https://cointelegraph.com/markets/bitcoin-price-tests-49k-as-markets-brace-for-fed-minutes"
+    "https://cointelegraph.com/markets/bitcoin-price-tests-49k-as-markets-brace-for-fed-minutes",
+    "https://oilprice.com/Latest-Energy-News/World-News/Germany-Faces-Daily-Attacks-on-Its-Grids.html",
+    "https://cointelegraph.com/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -764,7 +766,9 @@
     "24fcab979c24d5667c9d5a86f7c9e3d6d0e071bccdb282f95925556585922be1",
     "ecf745e104d3b118b1c994942a2abd4ba1f56d7638f392c4f9da2f6c2b93d07a",
     "e88254e80177aa212a743f6a4643776a5ba426c5790b1761d31aad6eb765dc02",
-    "96c230422e2b23673c2d9a993af1295e820c397a3de444e9fe4c22955968c786"
+    "96c230422e2b23673c2d9a993af1295e820c397a3de444e9fe4c22955968c786",
+    "6ce2f910dd47d1aa3a63f766b97cffbd298fc52ef278e00dadef2ed20cdfb79f",
+    "9ab0316b15ce190b477fece19b582b28300c379018fa3d0b1db2569eecf1fdff"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -1145,7 +1149,9 @@
     "the secret to value stocks blowout success in 2026 came from an unlikely source",
     "us petroleum inventories see major growth as year ends",
     "internet access is an essential tool for life but the cost is keeping older people offline and putting them at risk",
-    "bitcoin price tests 49k as markets brace for fed minutes"
+    "bitcoin price tests 49k as markets brace for fed minutes",
+    "germany faces daily attacks on its grids",
+    "why coinbase may need a new clearinghouse for bitcoin perpetuals"
   ],
   "daily": {
     "date": "2026-12-30",
