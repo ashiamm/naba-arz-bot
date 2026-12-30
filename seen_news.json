@@ -377,7 +377,8 @@
     "https://www.bbc.co.uk/news/articles/c68jj04n48meo",
     "https://cointelegraph.com/news/zcash-co-founder-quantum-proof-private-transactions-weeks",
     "https://www.marketwatch.com/story/should-i-dip-into-my-401-k-to-pay-my-credit-card-debt-what-happens-if-i-lose-my-job-7b7c7327",
-    "https://oilprice.com/Energy/Energy-General/Russia-Pounds-Ukraines-Power-Grid-Hours-Before-New-Year-Cease-Fire.html"
+    "https://oilprice.com/Energy/Energy-General/Russia-Pounds-Ukraines-Power-Grid-Hours-Before-New-Year-Cease-Fire.html",
+    "https://oilprice.com/Latest-Energy-News/World-News/Nigeria-Boosts-Oil-Production-as-It-Targets-2-Million-Bpd-Next-Year.html"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -752,7 +753,8 @@
     "d9f7a58ee25fdc3e1427b07d1ee833103321ad46f2e6cd04988440db488bb304",
     "bfb084d3298ace0ea91e36dea5b7a20e89ad30d4640acc81c65bf52f9639838d",
     "6157746e25d8aab35a992225f8d2f09108cf9cf53f83c5caf8eb6148b7e760ba",
-    "f02f26b44002c37480e29a51991ee9963fee256a50e2addfd1f2b745bd57778e"
+    "f02f26b44002c37480e29a51991ee9963fee256a50e2addfd1f2b745bd57778e",
+    "bc15ab3c598521c3ed3f43d9c4baeeb821307073594ec1c78555184d4a26cdb7"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -1127,11 +1129,12 @@
     "gucci owner shares fall after its boss said they milk big spenders like cows",
     "zcash co founder aims to make privacy proofs quantum resistant within weeks",
     "should i dip into my 401 k to pay my credit card debt what happens if i lose my job",
-    "russia pounds ukraine s power grid hours before new year cease fire"
+    "russia pounds ukraine s power grid hours before new year cease fire",
+    "nigeria boosts oil production as it targets 2 million bpd next year"
   ],
   "daily": {
     "date": "2026-12-30",
-    "count": 4
+    "count": 5
   },
   "archive": [
     {
@@ -1515,6 +1518,16 @@
       "src_title": "Three ways crypto could deepen its ties with Wall Street in 2027",
       "source": "https://cointelegraph.com/magazine/three-ways-crypto-deepen-ties-wall-street-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "published": 1798628400,
+      "ai": true
+    },
+    {
+      "ts": 1798644638,
+      "title": "نیجریه تولید نفت را برای هدف دو میلیون بشکه روزانه ارتقا می‌دهد",
+      "tag": "#نفت_و_انرژی",
+      "link": "https://oilprice.com/Latest-Energy-News/World-News/Nigeria-Boosts-Oil-Production-as-It-Targets-2-Million-Bpd-Next-Year.html",
+      "src_title": "Nigeria Boosts Oil Production as It Targets 2 Million Bpd Next Year",
+      "source": "https://oilprice.com/Latest-Energy-News/World-News/Nigeria-Boosts-Oil-Production-as-It-Targets-2-Million-Bpd-Next-Year.html",
+      "published": 1798644600,
       "ai": true
     }
   ],
