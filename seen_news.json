@@ -371,7 +371,10 @@
     "https://www.marketwatch.com/story/the-spacex-safety-net-is-gone-now-tesla-has-to-turn-hype-into-reality-e88ab099",
     "https://www.marketwatch.com/story/wall-street-faces-two-death-crosses-can-santa-claus-still-deliver-a-rally-9c23e60d",
     "https://www.marketwatch.com/story/6-stocks-that-look-attractive-because-they-are-beaten-down-by-tax-loss-selling-4012b457",
-    "https://cointelegraph.com/magazine/would-bitcoin-survive-a-zombie-apocalypse-big-questions"
+    "https://cointelegraph.com/magazine/would-bitcoin-survive-a-zombie-apocalypse-big-questions",
+    "https://oilprice.com/Latest-Energy-News/World-News/Europes-Gas-Prices-Sink-to-Their-Lowest-Level-Since-August.html",
+    "https://cointelegraph.com/news/us-judge-cftc-stock-perpetual-coinbase-bitnomial-kalshi",
+    "https://www.bbc.co.uk/news/articles/c68jj04n48meo"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -740,7 +743,10 @@
     "f0bdfc3dd5fb722f1976d97521ae9012827f2ee970c6a1585e4202d87a62ddbb",
     "3a202f9ccd8ab96f825b743cce1c64808a5abeaeb5746b864c25e85ae5a6875a",
     "4c2c6ee9d37cfef2f10c75b4000c9bd680e89ef909ef86026827c15d116fbdfc",
-    "45a6e8c6372af992375ef8e35ce8e3ce880644b2f5a3931a649bf7e4e9c669e6"
+    "45a6e8c6372af992375ef8e35ce8e3ce880644b2f5a3931a649bf7e4e9c669e6",
+    "77fb4daa2c41beddcc0d9e618345fcb38ca98d37752c44215d74be94fa82f56c",
+    "b74fb79b10cebe273ecb41b2bbbf711402addeb35f5f429c5332d0e3cfd1fd38",
+    "d9f7a58ee25fdc3e1427b07d1ee833103321ad46f2e6cd04988440db488bb304"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -1109,7 +1115,10 @@
     "the spacex safety net is gone now tesla has to turn hype into reality",
     "wall street faces two death crosses can santa claus still deliver a rally",
     "6 stocks that look attractive because they are beaten down by tax loss selling",
-    "would bitcoin survive a zombie apocalypse big questions"
+    "would bitcoin survive a zombie apocalypse big questions",
+    "europe s gas prices sink to their lowest level since august",
+    "us judge freezes approvals for stock perps on coinbase and kalshi",
+    "gucci owner shares fall after its boss said they milk big spenders like cows"
   ],
   "daily": {
     "date": "2026-12-30",
@@ -1501,11 +1510,11 @@
     }
   ],
   "digests": {
-    "prices_at": 1798608635,
+    "prices_at": 1798637438,
     "daily": "2026-12-29",
-    "prices": "2026-12-30-am",
+    "prices": "2026-12-30-pm",
     "welcome": 827,
-    "poll": "2026-12-29",
+    "poll": "2026-12-30",
     "weekly": "2026-12-25"
   },
   "dash": {
