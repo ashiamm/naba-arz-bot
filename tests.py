@@ -105,6 +105,10 @@ class BotTests(unittest.TestCase):
         self.assertEqual(bot.tehran_time(0).tm_hour, 3)
         self.assertEqual(bot.tehran_time(0).tm_min, 30)
 
+    def test_tehran_date_rolls_over_at_tehran_midnight(self):
+        self.assertEqual(bot.tehran_date(20 * 3600), "1970-01-01")
+        self.assertEqual(bot.tehran_date(21 * 3600), "1970-01-02")
+
     def test_quiet_hours(self):
         self.assertTrue(bot.is_quiet_time(0))  # 03:30 Tehran
         self.assertFalse(bot.is_quiet_time(8 * 3600))  # 11:30 Tehran

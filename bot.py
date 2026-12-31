@@ -951,6 +951,10 @@ def tehran_time(now=None):
     current = time.time() if now is None else now
     return time.gmtime(current + TEHRAN_OFFSET)
 
+def tehran_date(now=None):
+    """Return the calendar date in Tehran, not the runner's UTC date."""
+    return time.strftime("%Y-%m-%d", tehran_time(now))
+
 
 def send_due_digests(seen_state, token: str, channel_id: str, keyboard):
     local = tehran_time()
@@ -983,6 +987,7 @@ def send_due_digests(seen_state, token: str, channel_id: str, keyboard):
             asyncio.run(send_to_telegram(token, channel_id, text, reply_markup=keyboard))
             sent[name] = today
             save_seen(seen_state)
+            print(f"[DIGEST SENT] type={name} date={today}")
         except Exception as exc:
             print(f"[DIGEST ERROR] {exc}", file=sys.stderr)
 
@@ -1011,7 +1016,7 @@ def job():
         print(f"[DASHBOARD ERROR] {type(exc).__name__}", file=sys.stderr)
     save_seen(seen_state)
 
-    today = time.strftime("%Y-%m-%d", time.gmtime())
+    today = tehran_date()
     daily = seen_state.get("daily") or {}
     posted_today = daily.get("count", 0) if daily.get("date") == today else 0
     if posted_today >= MAX_POSTS_PER_DAY:
