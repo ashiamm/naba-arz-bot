@@ -417,7 +417,9 @@
     "https://cointelegraph.com/news/fed-officials-float-larger-rate-hikes-asinflation-progress-stalls",
     "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o",
     "https://www.marketwatch.com/story/is-the-stock-market-open-on-new-years-eve-and-new-years-day-8e83285c",
-    "https://cointelegraph.com/news/bitcoin-dev-stands-by-waystone-compromise-despite-nsa-warning"
+    "https://cointelegraph.com/news/bitcoin-dev-stands-by-waystone-compromise-despite-nsa-warning",
+    "https://oilprice.com/Energy/Crude-Oil/US-Rig-Count-Holds-at-614-in-Final-Baker-Hughes-Report-of-2026.html",
+    "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Jump-45-as-Trump-Weighs-New-Iran-Strikes.html"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -832,7 +834,9 @@
     "46408d6ae1506abe3865c9577b01a7a7b4edf16d8e139f4ac37a50b978a5fa70",
     "ca48e465ee31277c5bfc0348bd37e731d0225607335ece1ca11a88032b680a0b",
     "3b7478526e8a4d84410bdbb48d46a6476f6468a35021d5a8932511dd736f391f",
-    "2aa7cb263e27d7f565d9299f507e40cab5da7966be86e0e8daaff922989cfbed"
+    "2aa7cb263e27d7f565d9299f507e40cab5da7966be86e0e8daaff922989cfbed",
+    "abf3a191aa3a90bbc69619745f0edee1108bd24f48c354b0378dbca0c1ecd30b",
+    "cc3d402d8fb0f45352f2f8dc898ad4bdfa6630fb677b591560a428c616f9b73c"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -1247,11 +1251,13 @@
     "fed officials float larger rate hikes as inflation progress stalls",
     "trump signs legislation to ban chinese cars from us market",
     "is the stock market open on new year s eve and new year s day",
-    "bitcoin dev stands by waystone compromise despite nsa warning"
+    "bitcoin dev stands by waystone compromise despite nsa warning",
+    "u s rig count holds at 614 in final baker hughes report of 2026",
+    "oil prices jump 4 5 as trump weighs new iran strikes"
   ],
   "daily": {
     "date": "2026-12-31",
-    "count": 2
+    "count": 3
   },
   "archive": [
     {
@@ -1685,6 +1691,16 @@
       "src_title": "Fed officials float larger rate hikes as inflation progress stalls",
       "source": "https://cointelegraph.com/news/fed-officials-float-larger-rate-hikes-asinflation-progress-stalls?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "published": 1798667173,
+      "ai": true
+    },
+    {
+      "ts": 1798704042,
+      "title": "قیمت نفت پس از گزارش تصمیم‌گیری ترامپ درباره حملات جدید به ایران بالا رفت",
+      "tag": "#نفت_و_انرژی",
+      "link": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Jump-45-as-Trump-Weighs-New-Iran-Strikes.html",
+      "src_title": "Oil Prices Jump 4.5% as Trump Weighs New Iran Strikes",
+      "source": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Jump-45-as-Trump-Weighs-New-Iran-Strikes.html",
+      "published": 1798703239,
       "ai": true
     }
   ],
