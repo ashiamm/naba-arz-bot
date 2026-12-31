@@ -422,7 +422,9 @@
     "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Jump-45-as-Trump-Weighs-New-Iran-Strikes.html",
     "https://www.bbc.co.uk/news/articles/cr1eegddg6ewo",
     "https://www.bbc.co.uk/news/articles/cw8rrgvepl5zo",
-    "https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026"
+    "https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026",
+    "https://www.marketwatch.com/story/7-celebrities-who-celebrated-their-success-by-buying-homes-for-their-parents-0f94b6fc",
+    "https://www.marketwatch.com/story/copper-prices-are-surging-here-are-the-winners-and-losers-from-trumps-latest-tariff-action-0bbc7af1"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -842,7 +844,9 @@
     "cc3d402d8fb0f45352f2f8dc898ad4bdfa6630fb677b591560a428c616f9b73c",
     "85939da67b64443fe29da184d11dd5ab581a43da658abfcfa7a2fb65e56cae0a",
     "9c4ce67a9471cada1dec391bb76e69fba409ab89c4b13d47ad9a8467495af640",
-    "4be7f71506db3c4b601679c5e4515d1b803384611fc264ef5b09965693fa3710"
+    "4be7f71506db3c4b601679c5e4515d1b803384611fc264ef5b09965693fa3710",
+    "210e10bdb0123a99c65ad52e856530d7a6263b3b6ebafc3ee3d374205d6e5816",
+    "df57d80f6ebd43beeb35b73a78d16dd0df564b84fb785f8fc2e0209628342b61"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -1262,11 +1266,13 @@
     "oil prices jump 4 5 as trump weighs new iran strikes",
     "household energy bills forecast to fall in spring but by just 1",
     "bet365 boss gets 276m payout but profits fall",
-    "bitcoin etfs draw 53m in inflows on penultimate trading day of 2026"
+    "bitcoin etfs draw 53m in inflows on penultimate trading day of 2026",
+    "7 celebrities who celebrated their success by buying homes for their parents",
+    "copper prices are surging here are the winners and losers from trump s latest tariff action"
   ],
   "daily": {
     "date": "2026-12-31",
-    "count": 3
+    "count": 4
   },
   "archive": [
     {
@@ -1710,6 +1716,16 @@
       "src_title": "Oil Prices Jump 4.5% as Trump Weighs New Iran Strikes",
       "source": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Jump-45-as-Trump-Weighs-New-Iran-Strikes.html",
       "published": 1798703239,
+      "ai": true
+    },
+    {
+      "ts": 1798712135,
+      "title": "قیمت مس پس از اعلام تعرفه جدید افزایش یافت",
+      "tag": "#اقتصاد",
+      "link": "https://www.marketwatch.com/story/copper-prices-are-surging-here-are-the-winners-and-losers-from-trumps-latest-tariff-action-0bbc7af1?mod=mw_rss_topstories",
+      "src_title": "Copper prices are surging. Here are the winners and losers from Trump’s latest tariff action.",
+      "source": "https://www.marketwatch.com/story/copper-prices-are-surging-here-are-the-winners-and-losers-from-trumps-latest-tariff-action-0bbc7af1?mod=mw_rss_topstories",
+      "published": 1798711140,
       "ai": true
     }
   ],
