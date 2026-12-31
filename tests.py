@@ -17,6 +17,9 @@ class BotTests(unittest.TestCase):
         self.assertTrue(bot.is_financial_news("Markets today", "Inflation and the dollar rose", ""))
         self.assertTrue(bot.is_financial_news("Markets mixed", "Bitcoin and oil prices moved during the session.", ""))
         self.assertFalse(bot.is_financial_news("A new movie", "gold dollar", ""))
+        self.assertTrue(bot.is_financial_news("قیمت دلار آزاد افزایش یافت", "بازار ارز امروز نوسان داشت", ""))
+        self.assertTrue(bot.is_financial_news("رشد قیمت طلای ۱۸ عیار", "قیمت سکه نیز تغییر کرد", ""))
+        self.assertTrue(bot.is_financial_news("شاخص کل بورس تهران", "بازار سرمایه با رشد همراه شد", ""))
 
     def test_english_headline_is_rejected(self):
         with self.assertRaises(ValueError):
@@ -55,6 +58,13 @@ class BotTests(unittest.TestCase):
         self.assertFalse(bot.is_financial_news("TV prices stay below inflation", "", ""))
         self.assertFalse(bot.is_financial_news("Trump signs farm bill", "Markets react to policy", ""))
         self.assertFalse(bot.is_financial_news("SpaceX rocket launch succeeds", "Investors watch markets", ""))
+
+    def test_persian_categories(self):
+        self.assertEqual(bot.categorize({"title": "قیمت دلار آزاد افزایش یافت", "summary": ""}), "#ارز")
+        self.assertEqual(bot.categorize({"title": "طلای ۱۸ عیار رکورد زد", "summary": ""}), "#طلا")
+        self.assertEqual(bot.categorize({"title": "شاخص کل بورس تهران رشد کرد", "summary": ""}), "#بورس")
+        self.assertEqual(bot.categorize({"title": "بانک مرکزی نرخ بهره را تغییر داد", "summary": ""}), "#بانک_مرکزی")
+        self.assertEqual(bot.categorize({"title": "قیمت بیت‌کوین افزایش یافت", "summary": ""}), "#کریپتو")
 
     def test_publishing_cadence_configuration(self):
         self.assertEqual(bot.MIN_NEWS_GAP_MINUTES, 10)

@@ -51,6 +51,11 @@ MAX_STORED_TITLES = 500
 MAX_PHOTO_CAPTION_LEN = 1000
 
 RSS_FEEDS = [
+    # Persian-language coverage for the Iranian financial markets.
+    "https://donya-e-eqtesad.com/feeds/",
+    "https://poollnews.ir/category/بازارهای-مالی/feed/",
+    "https://news.google.com/rss/search?q=دلار+OR+طلا+OR+سکه+OR+بورس+OR+تتر+OR+بانک+مرکزی+when%3A1d&hl=fa&gl=IR&ceid=IR:fa",
+    "https://news.google.com/rss/search?q=اقتصاد+ایران+OR+تورم+OR+نرخ+ارز+OR+نرخ+بهره+when%3A1d&hl=fa&gl=IR&ceid=IR:fa",
     "https://www.federalreserve.gov/feeds/press_all.xml",
     "https://oilprice.com/rss/main",
     "https://cointelegraph.com/rss",
@@ -76,6 +81,15 @@ FINANCIAL_EXACT_KEYWORDS = (
     "gold", "silver", "crude oil", "brent", "commodities", "commodity",
     "crypto", "bitcoin", "tariff", "tariffs", "unemployment", "payroll", "retail sales",
     "treasury", "yield", "yields", "bonds", "central bank", "stock market",
+    # Persian market vocabulary for local RSS feeds.
+    "دلار", "دلار آزاد", "نرخ دلار", "بازار ارز", "نرخ ارز", "ارز", "یورو", "درهم", "یوان",
+    "طلا", "طلای ۱۸", "طلای ۲۴", "سکه", "سکه امامی", "اونس", "نقره",
+    "بورس", "بورس تهران", "شاخص کل", "شاخص بورس", "فرابورس", "سهام", "بازار سرمایه",
+    "بانک مرکزی", "فدرال رزرو", "نرخ بهره", "تورم", "نقدینگی", "پایه پولی",
+    "اقتصاد ایران", "رشد اقتصادی", "تولید ناخالص داخلی", "بودجه", "اوراق بدهی",
+    "نفت", "اوپک", "پتروشیمی", "انرژی", "صادرات", "واردات", "تجارت خارجی",
+    "بیت کوین", "بیت‌کوین", "رمزارز", "ارز دیجیتال", "اتریوم", "تتر", "کریپتو",
+    "صندوق طلا", "عرضه اولیه", "بازار مسکن",
 )
 
 NON_FINANCIAL_NOISE = (
@@ -431,17 +445,26 @@ def get_unseen_news_batch(seen_state, limit: int = MAX_POSTS_PER_RUN):
     found = []
     batch_links = set()
     batch_fps = set()
+    metrics = {
+        "feeds_ok": 0, "feeds_error": 0, "entries": 0, "scanned": 0,
+        "stale": 0, "short_summary": 0, "duplicate": 0,
+        "non_financial": 0, "candidates": 0,
+    }
 
     for url in RSS_FEEDS:
         try:
             feed = feedparser.parse(url, agent=HTTP_HEADERS["User-Agent"])
-            if getattr(feed, "bozo", False) and not getattr(feed, "entries", None):
+            entries = getattr(feed, "entries", None) or []
+            if getattr(feed, "bozo", False) and not entries:
+                metrics["feeds_error"] += 1
                 print(f"[RSS WARNING] Invalid or unreachable feed: {url}")
                 continue
 
-            entries = getattr(feed, "entries", None) or []
-            print(f"[RSS] {url.split('/')[2]}: {len(entries)} entries")
+            metrics["feeds_ok"] += 1
+            metrics["entries"] += len(entries)
+            print(f"[RSS] {urlsplit(url).netloc}: {len(entries)} entries")
             for entry in entries[:50]:
+                metrics["scanned"] += 1
                 raw_link = (entry.get("link") or "").strip()
                 norm_link = normalize_link(raw_link)
                 title = clean_html_text(entry.get("title", ""))
@@ -449,19 +472,25 @@ def get_unseen_news_batch(seen_state, limit: int = MAX_POSTS_PER_RUN):
                 summary = clean_html_text(raw_summary)
                 if not title and not summary:
                     continue
-                if is_stale(entry) or not has_real_summary(title, summary):
+                if is_stale(entry):
+                    metrics["stale"] += 1
+                    continue
+                if not has_real_summary(title, summary):
+                    metrics["short_summary"] += 1
                     continue
 
                 fp = make_content_fingerprint(title, summary)
                 if (norm_link and norm_link in batch_links) or (fp in batch_fps):
+                    metrics["duplicate"] += 1
                     continue
                 if is_duplicate_news(seen_state, raw_link, title, summary):
+                    metrics["duplicate"] += 1
                     continue
 
                 if not is_financial_news(title, summary, raw_link):
+                    metrics["non_financial"] += 1
                     print(f"[SKIPPED NON-FINANCIAL] {title[:70]}")
                     mark_news_seen(seen_state, raw_link, title, summary)
-                    save_seen(seen_state)
                     continue
 
                 image_url = extract_image_url(entry, base_link=raw_link)
@@ -472,17 +501,24 @@ def get_unseen_news_batch(seen_state, limit: int = MAX_POSTS_PER_RUN):
                     "summary": summary,
                     "image_url": image_url,
                 })
+                metrics["candidates"] += 1
                 if norm_link:
                     batch_links.add(norm_link)
                 batch_fps.add(fp)
 
                 if len(found) >= limit:
-                    return found
+                    break
         except Exception as exc:
-            print(f"[RSS ERROR] {url}: {exc}")
+            metrics["feeds_error"] += 1
+            print(f"[RSS ERROR] {url}: {type(exc).__name__}")
 
+        if len(found) >= limit:
+            break
+
+    print("[RSS SUMMARY] " + " | ".join(f"{key}={value}" for key, value in metrics.items()))
+    if metrics["non_financial"]:
+        save_seen(seen_state)
     return found
-
 
 def pick_topic_emoji(news, rewritten_text: str = "") -> str:
     text = f"{news.get('title', '')} {news.get('summary', '')} {rewritten_text}".lower()
@@ -807,12 +843,12 @@ async def send_to_telegram(token: str, channel_id: str, html_text: str, image_ur
 
 
 CATEGORIES = (
-    ("#کریپتو", ("bitcoin", "crypto", "ethereum")),
-    ("#طلا", ("gold", "silver")),
-    ("#نفت_و_انرژی", ("diesel", "gasoline", "oil", "crude", "brent", "opec", "natural gas")),
-    ("#بانک_مرکزی", ("fed", "federal reserve", "ecb", "boe", "boj", "central bank", "interest rate", "inflation", "cpi")),
-    ("#ارز", ("forex", "dollar", "euro", "yen", "yuan", "currency", "currencies")),
-    ("#بورس", ("stocks", "stock market", "wall street", "nasdaq", "dow", "s&p", "earnings", "ipo")),
+    ("#کریپتو", ("bitcoin", "crypto", "ethereum", "بیت کوین", "بیت‌کوین", "رمزارز", "ارز دیجیتال", "اتریوم", "تتر")),
+    ("#طلا", ("gold", "silver", "طلا", "طلای ۱۸", "طلای ۲۴", "سکه", "اونس", "نقره")),
+    ("#نفت_و_انرژی", ("diesel", "gasoline", "oil", "crude", "brent", "opec", "natural gas", "نفت", "اوپک", "پتروشیمی", "انرژی")),
+    ("#بانک_مرکزی", ("fed", "federal reserve", "ecb", "boe", "boj", "central bank", "interest rate", "inflation", "cpi", "بانک مرکزی", "فدرال رزرو", "نرخ بهره", "تورم", "نقدینگی")),
+    ("#ارز", ("forex", "dollar", "euro", "yen", "yuan", "currency", "currencies", "دلار", "ارز", "یورو", "درهم", "یوان", "نرخ ارز")),
+    ("#بورس", ("stocks", "stock market", "wall street", "nasdaq", "dow", "s&p", "earnings", "ipo", "بورس", "شاخص کل", "فرابورس", "سهام", "بازار سرمایه")),
 )
 DEFAULT_CATEGORY = "#اقتصاد"
 TEHRAN_OFFSET = 3 * 3600 + 30 * 60
