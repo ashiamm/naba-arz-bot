@@ -101,6 +101,10 @@ class BotTests(unittest.TestCase):
         self.assertTrue(bot.is_financial_news("US and China trade war hits stocks", "", ""))
         self.assertFalse(bot.is_war_news("Software company earnings rise"))
 
+    def test_tehran_clock_uses_utc_plus_330(self):
+        self.assertEqual(bot.tehran_time(0).tm_hour, 3)
+        self.assertEqual(bot.tehran_time(0).tm_min, 30)
+
     def test_quiet_hours(self):
         self.assertTrue(bot.is_quiet_time(0))  # 03:30 Tehran
         self.assertFalse(bot.is_quiet_time(8 * 3600))  # 11:30 Tehran

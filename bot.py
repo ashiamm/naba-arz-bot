@@ -946,8 +946,14 @@ def with_channel_footer(text: str, channel_id: str) -> str:
     return f"{text}\n\n📲 نبض ارز | {channel_id}"
 
 
+def tehran_time(now=None):
+    """Return a UTC struct_time shifted to Iran's UTC+03:30 clock."""
+    current = time.time() if now is None else now
+    return time.gmtime(current + TEHRAN_OFFSET)
+
+
 def send_due_digests(seen_state, token: str, channel_id: str, keyboard):
-    local = time.gmtime(time.time() + TEHRAN_OFFSET - 6 * 3600)
+    local = tehran_time()
     today = time.strftime("%Y-%m-%d", local)
     due = []
     if local.tm_hour >= 15 and local.tm_wday != 4:  # Friday has the weekly review
