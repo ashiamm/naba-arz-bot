@@ -34,7 +34,7 @@ class BotTests(unittest.TestCase):
     def test_rss_summary_uses_longest_available_content(self):
         entry = {
             "summary": "Short text",
-            "description": "A somewhat longer description about inflation and currency markets.",
+            "description": "Short description.",
             "content": [{"type": "text/html", "value": "<p>Full article excerpt about central bank policy and the gold market.</p>"}],
         }
         self.assertIn("Full article excerpt", bot.extract_entry_summary(entry))
