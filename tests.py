@@ -45,6 +45,7 @@ class BotTests(unittest.TestCase):
         self.assertFalse(bot.has_real_summary(title, title))
         self.assertTrue(bot.has_real_summary(title, ""))
         self.assertFalse(bot.has_real_summary("Gold rises", ""))
+        self.assertTrue(bot.has_real_summary("Gold prices fall after Fed update", ""))
         self.assertTrue(bot.has_real_summary(title, "Analysts expect central bank buying to slow next year as yields rise."))
 
     def test_headline_only_post_does_not_invent_details(self):

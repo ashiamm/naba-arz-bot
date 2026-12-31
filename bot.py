@@ -437,7 +437,7 @@ def has_real_summary(title: str, summary: str) -> bool:
     # A sufficiently descriptive financial headline can be screened on its own.
     # It is later published as a headline-only brief, never expanded with invented facts.
     if len(summary) < MIN_SUMMARY_CHARS:
-        return len(title.strip()) >= 35
+        return len(title.strip()) >= 20
     return SequenceMatcher(None, title.lower(), summary.lower()).ratio() < 0.8
 
 
