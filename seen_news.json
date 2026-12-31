@@ -435,7 +435,9 @@
     "https://www.marketwatch.com/story/forget-the-death-cross-the-stock-market-just-flashed-a-buy-signal-dc52bb7e",
     "https://www.marketwatch.com/story/wall-streets-21-favorite-stocks-for-2027-include-one-down-47-this-year-plus-a-warren-buffett-moment-well-cherish-bbbaaa14",
     "https://www.marketwatch.com/story/after-a-brutal-year-end-selloff-wall-street-sees-microns-stock-regaining-its-mojo-in-2027-fee9dcd3",
-    "https://cointelegraph.com/news/bittensor-exploit-points-serial-hacker-19-incidents"
+    "https://cointelegraph.com/news/bittensor-exploit-points-serial-hacker-19-incidents",
+    "https://www.marketwatch.com/story/social-securitys-future-dolly-partons-estate-and-college-kids-moving-into-retirement-communities-here-are-the-most-popular-retirement-stories-of-2026-f25492fd",
+    "https://www.marketwatch.com/story/my-financial-planner-is-targeting-a-12-return-in-my-60s-is-that-realistic-5b88fb27"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -868,7 +870,9 @@
     "470b1208fbae495a855b551746bce3e225d65fcb9e87d5c7da897e131a067628",
     "9131857db40906082f234e41c34da400b98da20e6ce879056a6d6840e2b4aad1",
     "37a1b43102b7e5c0b9f0444f2c1c517c823c0df088b1045798fd14108f29bd86",
-    "e3c4a662698b39e8b1f058a68b7f3bbadaa841b5c537751f8db6ad8436b0b06a"
+    "e3c4a662698b39e8b1f058a68b7f3bbadaa841b5c537751f8db6ad8436b0b06a",
+    "cf0932e2f3ad303a42a5f4081d5b59c27a571be2950b6e6e9e0b4871cb1db517",
+    "5f1f318d3bb829cdd8e379161c471119ff8fa7c7a6f7844a5cafcd7a9e9b5384"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -1301,7 +1305,9 @@
     "forget the death cross the stock market just flashed a buy signal",
     "wall street s 21 favorite stocks for 2027 include one down 47 this year plus a warren buffett moment we ll cherish",
     "after a brutal year end selloff wall street sees micron s stock regaining its mojo in 2027",
-    "a serial hacker bittensor attacker s wallets linked to 19 incidents"
+    "a serial hacker bittensor attacker s wallets linked to 19 incidents",
+    "social security s future dolly parton s estate and college kids moving into retirement communities here are the most popular retirement stories of 2026",
+    "my financial planner is targeting a 12 return in my 60s is that realistic"
   ],
   "daily": {
     "date": "2026-12-31",
@@ -1773,11 +1779,11 @@
     }
   ],
   "digests": {
-    "prices_at": 1798695033,
+    "prices_at": 1798723827,
     "daily": "2026-12-30",
-    "prices": "2026-12-31-am",
+    "prices": "2026-12-31-pm",
     "welcome": 827,
-    "poll": "2026-12-30",
+    "poll": "2026-12-31",
     "weekly": "2026-12-25"
   },
   "dash": {
