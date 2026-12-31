@@ -4,6 +4,7 @@ import time
 from urllib.parse import urlencode
 
 import requests
+import dashboard
 
 TEHRAN_OFFSET = 3 * 3600 + 30 * 60
 WELCOME = """📌 <b>به نبض ارز خوش آمدید</b>
@@ -45,8 +46,8 @@ def _api(token, method, **params):
     return data["result"]
 
 
-def build_share_keyboard(channel_id: str):
-    username = channel_id.lstrip("@") if channel_id.startswith("@") else ""
+def build_share_keyboard(channel_id: str, public_channel_url: str = ""):
+    username = dashboard.channel_username(channel_id, public_channel_url)
     if not username:
         return None
     channel_url = f"https://t.me/{username}"
@@ -79,7 +80,7 @@ def run(state: dict, token: str, channel_id: str, now=None):
         week_key = time.strftime("%G-W%V", local)
         if local.tm_wday == 4 and local.tm_hour >= 18 and sent.get("share_week") != week_key:
             _api(token, "sendMessage", chat_id=channel_id, text=SHARE_TEXT, parse_mode="HTML",
-                 disable_web_page_preview=True, reply_markup=build_share_keyboard(channel_id))
+                 disable_web_page_preview=True, reply_markup=build_share_keyboard(channel_id, os.environ.get("CHANNEL_URL", "")))
             sent["share_week"] = week_key
     except Exception as exc:
         # Do not print the request URL: it holds the token.

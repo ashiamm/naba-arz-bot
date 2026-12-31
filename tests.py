@@ -4,6 +4,7 @@ from unittest import mock
 
 import bot
 import dashboard
+import engage
 
 
 class BotTests(unittest.TestCase):
@@ -120,6 +121,13 @@ class BotTests(unittest.TestCase):
             dashboard.channel_username(-1005948269137, "https://t.me/+privateinvite"),
             "",
         )
+
+    def test_share_keyboard_works_with_numeric_channel_id(self):
+        keyboard = engage.build_share_keyboard(
+            -1005948269137,
+            "https://t.me/nabz_bours_arz",
+        )
+        self.assertIn("https://t.me/share/url?", keyboard["inline_keyboard"][0][0]["url"])
 
     def test_quiet_hours(self):
         self.assertTrue(bot.is_quiet_time(0))  # 03:30 Tehran
