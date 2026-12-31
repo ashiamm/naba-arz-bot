@@ -416,7 +416,8 @@
     "https://oilprice.com/Energy/Crude-Oil/How-Exxon-and-Chevron-Could-Rewrite-Iraqs-Oil-Future.html",
     "https://cointelegraph.com/news/fed-officials-float-larger-rate-hikes-asinflation-progress-stalls",
     "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o",
-    "https://www.marketwatch.com/story/is-the-stock-market-open-on-new-years-eve-and-new-years-day-8e83285c"
+    "https://www.marketwatch.com/story/is-the-stock-market-open-on-new-years-eve-and-new-years-day-8e83285c",
+    "https://cointelegraph.com/news/bitcoin-dev-stands-by-waystone-compromise-despite-nsa-warning"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -830,7 +831,8 @@
     "536dfe1d49f0c5446699beedefa4312c8378d1d1cad5801a55707a7f83616ce1",
     "46408d6ae1506abe3865c9577b01a7a7b4edf16d8e139f4ac37a50b978a5fa70",
     "ca48e465ee31277c5bfc0348bd37e731d0225607335ece1ca11a88032b680a0b",
-    "3b7478526e8a4d84410bdbb48d46a6476f6468a35021d5a8932511dd736f391f"
+    "3b7478526e8a4d84410bdbb48d46a6476f6468a35021d5a8932511dd736f391f",
+    "2aa7cb263e27d7f565d9299f507e40cab5da7966be86e0e8daaff922989cfbed"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -1244,7 +1246,8 @@
     "how exxon and chevron could rewrite iraq s oil future",
     "fed officials float larger rate hikes as inflation progress stalls",
     "trump signs legislation to ban chinese cars from us market",
-    "is the stock market open on new year s eve and new year s day"
+    "is the stock market open on new year s eve and new year s day",
+    "bitcoin dev stands by waystone compromise despite nsa warning"
   ],
   "daily": {
     "date": "2026-12-31",
@@ -1686,9 +1689,9 @@
     }
   ],
   "digests": {
-    "prices_at": 1798637438,
+    "prices_at": 1798695033,
     "daily": "2026-12-30",
-    "prices": "2026-12-30-pm",
+    "prices": "2026-12-31-am",
     "welcome": 827,
     "poll": "2026-12-30",
     "weekly": "2026-12-25"
@@ -1705,6 +1708,6 @@
       "2026-12-30": 82,
       "2026-12-31": 82
     },
-    "reported": "2026-12-30"
+    "reported": "2026-12-31"
   }
 }
