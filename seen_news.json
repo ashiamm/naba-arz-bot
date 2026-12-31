@@ -427,7 +427,8 @@
     "https://www.marketwatch.com/story/copper-prices-are-surging-here-are-the-winners-and-losers-from-trumps-latest-tariff-action-0bbc7af1",
     "https://cointelegraph.com/markets/bitcoin-active-addresses-fall-2019-levels-return",
     "https://oilprice.com/Geopolitics/Europe/Europes-New-Russia-Sanctions-Reveal-a-Deeper-Security-Fear.html",
-    "https://oilprice.com/Energy/Oil-Prices/Oils-War-Premium-Returns-With-a-Vengeance.html"
+    "https://oilprice.com/Energy/Oil-Prices/Oils-War-Premium-Returns-With-a-Vengeance.html",
+    "https://www.marketwatch.com/story/quantum-of-solace-bitcoins-year-end-rally-bursts-through-50-000-on-cryptography-hopes-3ee7dc6a"
   ],
   "fingerprints": [
     "9e14c2f9844ada1eac09a5229a16892424dd586bf66eed37bc1d0c63fdb15a6a",
@@ -852,7 +853,8 @@
     "df57d80f6ebd43beeb35b73a78d16dd0df564b84fb785f8fc2e0209628342b61",
     "e830ca5ffb66d2531550c53c84e492feb2815aba8fbcc8e2fb2814c1dc47f5a8",
     "d225f7de27eb1ad50aa9e091e0c81f0d48a51c5c0622b3d4e6d8c429c1bbcb72",
-    "79e367fa445ae5bd94ab3441fa83931d1db825001da4d3400359ffb114f0e753"
+    "79e367fa445ae5bd94ab3441fa83931d1db825001da4d3400359ffb114f0e753",
+    "2ccc43198fbe21951e78e0be477daff2f2e03b1761d7601f8c4695be71fd88ec"
   ],
   "titles": [
     "u s soldier convicted of wire fraud in polymarket bets case over maduro raid",
@@ -1277,11 +1279,12 @@
     "copper prices are surging here are the winners and losers from trump s latest tariff action",
     "bitcoin active addresses fall 11 in a week to lowest since 2019",
     "europe s new russia sanctions reveal a deeper security fear",
-    "oil s war premium returns with a vengeance"
+    "oil s war premium returns with a vengeance",
+    "quantum of solace bitcoin s year end rally bursts through 50 000 on cryptography hopes"
   ],
   "daily": {
     "date": "2026-12-31",
-    "count": 4
+    "count": 5
   },
   "archive": [
     {
@@ -1735,6 +1738,16 @@
       "src_title": "Copper prices are surging. Here are the winners and losers from Trump’s latest tariff action.",
       "source": "https://www.marketwatch.com/story/copper-prices-are-surging-here-are-the-winners-and-losers-from-trumps-latest-tariff-action-0bbc7af1?mod=mw_rss_topstories",
       "published": 1798711140,
+      "ai": true
+    },
+    {
+      "ts": 1798716637,
+      "title": "توافق توسعه‌دهندگان، شتاب‌گیری بیت‌کوین",
+      "tag": "#کریپتو",
+      "link": "https://www.marketwatch.com/story/quantum-of-solace-bitcoins-year-end-rally-bursts-through-50-000-on-cryptography-hopes-3ee7dc6a?mod=mw_rss_topstories",
+      "src_title": "Quantum of solace? Bitcoin’s year end rally bursts through $50,000 on cryptography hopes",
+      "source": "https://www.marketwatch.com/story/quantum-of-solace-bitcoins-year-end-rally-bursts-through-50-000-on-cryptography-hopes-3ee7dc6a?mod=mw_rss_topstories",
+      "published": 1798716480,
       "ai": true
     }
   ],
