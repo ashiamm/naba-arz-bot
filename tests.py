@@ -40,10 +40,19 @@ class BotTests(unittest.TestCase):
         self.assertIn("Full article excerpt", bot.extract_entry_summary(entry))
         self.assertTrue(bot.has_real_summary("Central bank policy update", bot.extract_entry_summary(entry)))
 
-    def test_headline_only_entries_are_skipped(self):
+    def test_headline_only_entries_are_allowed_for_screening(self):
         title = "Gold price forecast for 2027 - Morningstar"
         self.assertFalse(bot.has_real_summary(title, title))
+        self.assertTrue(bot.has_real_summary(title, ""))
+        self.assertFalse(bot.has_real_summary("Gold rises", ""))
         self.assertTrue(bot.has_real_summary(title, "Analysts expect central bank buying to slow next year as yields rise."))
+
+    def test_headline_only_post_does_not_invent_details(self):
+        news = {"title": "Gold price forecast for 2027 - Morningstar", "summary": "", "link": "https://example.com/news"}
+        with mock.patch.object(bot, "_translate_to_persian_fallback", return_value="پیش‌بینی قیمت طلا برای سال ۲۰۲۷"):
+            post = bot.build_fallback_html(news)
+        self.assertIn("پیش‌بینی قیمت طلا", post)
+        self.assertIn("مطالعه منبع اصلی خبر", post)
 
     def test_same_topic_is_spaced_out(self):
         state = {"archive": [{"tag": "#طلا", "ts": 1000}]}

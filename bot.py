@@ -434,8 +434,10 @@ def is_stale(entry, now=None) -> bool:
 
 
 def has_real_summary(title: str, summary: str) -> bool:
+    # A sufficiently descriptive financial headline can be screened on its own.
+    # It is later published as a headline-only brief, never expanded with invented facts.
     if len(summary) < MIN_SUMMARY_CHARS:
-        return False
+        return len(title.strip()) >= 35
     return SequenceMatcher(None, title.lower(), summary.lower()).ratio() < 0.8
 
 
@@ -665,7 +667,7 @@ def build_fallback_html(news) -> str:
     raw_summary = clean_html_text(news.get("summary", ""))
 
     title_fa = _translate_to_persian_fallback(raw_title) or raw_title
-    summary_fa = _translate_to_persian_fallback(raw_summary[:550]) if raw_summary else ""
+    summary_fa = _translate_to_persian_fallback(raw_summary[:550]) if len(raw_summary) >= MIN_SUMMARY_CHARS else ""
 
     if not re.search(r"[\u0600-\u06FF]", title_fa):
         raise ValueError("Translation failed; skipping untranslated post.")
@@ -789,6 +791,9 @@ def _call_groq_model(model_name: str, news, api_key: str) -> str:
 
 
 def analyze_and_rewrite_smart(news, groq_api_key: str):
+    if len(clean_html_text(news.get("summary", ""))) < MIN_SUMMARY_CHARS:
+        print("[HEADLINE-ONLY] Publishing a source-linked brief without adding unsupported details.")
+        return build_fallback_html(news), "Fallback (headline-only)"
     if groq_api_key:
         for idx, model_name in enumerate(GROQ_MODELS):
             try:
