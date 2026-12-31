@@ -3,6 +3,7 @@ import html
 import os
 import re
 import time
+from urllib.parse import urlsplit
 
 import requests
 
@@ -21,6 +22,31 @@ def _day(offset_days=0):
     return time.strftime("%Y-%m-%d", time.gmtime(time.time() + TEHRAN_OFFSET - offset_days * 86400))
 
 
+def channel_username(channel_id: str, channel_url: str = "") -> str:
+    """Resolve a public channel username from either @username or its public URL."""
+    value = str(channel_id or "").strip()
+    if value.startswith("@"):
+        return value[1:]
+    candidate = (channel_url or os.environ.get("CHANNEL_URL", "")).strip()
+    if not candidate:
+        return ""
+    if "://" not in candidate:
+        candidate = "https://" + candidate
+    try:
+        parsed = urlsplit(candidate)
+        if parsed.netloc.lower() not in {"t.me", "www.t.me", "telegram.me", "www.telegram.me"}:
+            return ""
+        parts = [part for part in parsed.path.split("/") if part]
+        if parts and parts[0] == "s":
+            parts = parts[1:]
+        username = parts[0] if parts else ""
+        if not username or username.startswith("+") or username.lower() == "joinchat":
+            return ""
+        return username
+    except Exception:
+        return ""
+
+
 def parse_views(page: str) -> dict:
     """Return {message_id: views} from a public t.me/s/<channel> page."""
     views = {}
@@ -33,11 +59,12 @@ def parse_views(page: str) -> dict:
     return views
 
 
-def fetch_views(channel_id: str) -> dict:
-    if not channel_id.startswith("@"):
+def fetch_views(channel_id: str, channel_url: str = "") -> dict:
+    username = channel_username(channel_id, channel_url)
+    if not username:
         return {}
     try:
-        resp = requests.get(f"https://t.me/s/{channel_id[1:]}", timeout=15)
+        resp = requests.get(f"https://t.me/s/{username}", timeout=15)
         return parse_views(resp.text)
     except Exception as exc:
         print(f"[DASHBOARD] views unavailable: {exc}")
@@ -77,12 +104,13 @@ def build_report(state, members, views, channel_id) -> str:
         if match and item["link"].startswith("https://t.me/"):
             by_id[int(match.group(1))] = item
 
+    username = channel_username(channel_id)
     top = sorted(views.items(), key=lambda pair: pair[1], reverse=True)[:3]
-    if top:
+    if top and username:
         lines += ["", "🏆 <b>پربازدیدترین‌های اخیر</b>"]
         for number, (message_id, count) in enumerate(top, 1):
             title = by_id.get(message_id, {}).get("title") or f"پست {message_id}"
-            link = f"https://t.me/{channel_id[1:]}/{message_id}"
+            link = f"https://t.me/{username}/{message_id}"
             lines.append(f'{number}. <a href="{link}">{html.escape(title[:70])}</a> ({count})')
 
     tags = {}
@@ -136,7 +164,7 @@ def run(state, token: str, channel_id: str):
     local = time.gmtime(time.time() + TEHRAN_OFFSET)
     morning = local.tm_hour >= 9 and dash.get("reported") != _day()
     if wants_report or morning:
-        text = build_report(state, members, fetch_views(channel_id), channel_id)
+        text = build_report(state, members, fetch_views(channel_id, os.environ.get("CHANNEL_URL", "")), channel_id)
         _api(token, "sendMessage", chat_id=admin, text=text, parse_mode="HTML",
              disable_web_page_preview=True)
         if morning:

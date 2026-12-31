@@ -3,6 +3,7 @@ import unittest
 from unittest import mock
 
 import bot
+import dashboard
 
 
 class BotTests(unittest.TestCase):
@@ -108,6 +109,17 @@ class BotTests(unittest.TestCase):
     def test_tehran_date_rolls_over_at_tehran_midnight(self):
         self.assertEqual(bot.tehran_date(20 * 3600), "1970-01-01")
         self.assertEqual(bot.tehran_date(21 * 3600), "1970-01-02")
+
+    def test_dashboard_resolves_public_channel_username_from_url(self):
+        self.assertEqual(
+            dashboard.channel_username(-1005948269137, "https://t.me/nabz_bours_arz"),
+            "nabz_bours_arz",
+        )
+        self.assertEqual(dashboard.channel_username("@nabz_bours_arz"), "nabz_bours_arz")
+        self.assertEqual(
+            dashboard.channel_username(-1005948269137, "https://t.me/+privateinvite"),
+            "",
+        )
 
     def test_quiet_hours(self):
         self.assertTrue(bot.is_quiet_time(0))  # 03:30 Tehran

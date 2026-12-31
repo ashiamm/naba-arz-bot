@@ -885,8 +885,9 @@ def archive_post(seen_state, news, message_html: str, channel_id: str, message_i
     headline = html.unescape(re.sub(r"<[^>]+>", "", message_html.split("\n")[0]))
     headline = re.sub(r"^[^\w\u0600-\u06FF]+", "", headline).strip()
     link = news.get("link", "")
-    if channel_id.startswith("@") and message_id:
-        link = f"https://t.me/{channel_id[1:]}/{message_id}"
+    username = dashboard.channel_username(channel_id, os.environ.get("CHANNEL_URL", ""))
+    if username and message_id:
+        link = f"https://t.me/{username}/{message_id}"
     seen_state.setdefault("archive", []).append(
         {
             "ts": int(time.time()),
@@ -941,9 +942,10 @@ def crypto_limit_reached(seen_state, news, now=None) -> bool:
 
 
 def with_channel_footer(text: str, channel_id: str) -> str:
-    if not channel_id.startswith("@"):
+    username = dashboard.channel_username(channel_id, os.environ.get("CHANNEL_URL", ""))
+    if not username:
         return text
-    return f"{text}\n\n📲 نبض ارز | {channel_id}"
+    return f"{text}\n\n📲 نبض ارز | @{username}"
 
 
 def tehran_time(now=None):
