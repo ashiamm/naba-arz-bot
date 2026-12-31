@@ -31,6 +31,15 @@ class BotTests(unittest.TestCase):
         self.assertLessEqual(len(short), bot.MAX_PHOTO_CAPTION_LEN)
         self.assertIn("src</a>", short)
 
+    def test_rss_summary_uses_longest_available_content(self):
+        entry = {
+            "summary": "Short text",
+            "description": "A somewhat longer description about inflation and currency markets.",
+            "content": [{"type": "text/html", "value": "<p>Full article excerpt about central bank policy and the gold market.</p>"}],
+        }
+        self.assertIn("Full article excerpt", bot.extract_entry_summary(entry))
+        self.assertTrue(bot.has_real_summary("Central bank policy update", bot.extract_entry_summary(entry)))
+
     def test_headline_only_entries_are_skipped(self):
         title = "Gold price forecast for 2027 - Morningstar"
         self.assertFalse(bot.has_real_summary(title, title))

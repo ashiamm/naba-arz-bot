@@ -232,6 +232,16 @@ def clean_html_text(raw_text: str) -> str:
     return text.strip()
 
 
+def extract_entry_summary(entry) -> str:
+    """Use the richest summary text exposed by an RSS entry, including content:encoded."""
+    candidates = [entry.get("summary"), entry.get("description")]
+    for item in entry.get("content") or []:
+        if isinstance(item, dict):
+            candidates.append(item.get("value"))
+    cleaned = [clean_html_text(value) for value in candidates if value]
+    return max(cleaned, key=len, default="")
+
+
 def extract_image_url(entry, base_link: str = "") -> str:
     for field in ("media_content", "media_thumbnail"):
         items = entry.get(field)
@@ -468,8 +478,7 @@ def get_unseen_news_batch(seen_state, limit: int = MAX_POSTS_PER_RUN):
                 raw_link = (entry.get("link") or "").strip()
                 norm_link = normalize_link(raw_link)
                 title = clean_html_text(entry.get("title", ""))
-                raw_summary = entry.get("summary", entry.get("description", ""))
-                summary = clean_html_text(raw_summary)
+                summary = extract_entry_summary(entry)
                 if not title and not summary:
                     continue
                 if is_stale(entry):
