@@ -27,6 +27,9 @@ jobs:
       - name: Install packages
         run: python -m pip install --upgrade pip && pip install feedparser requests python-telegram-bot schedule
 
+      - name: Run regression tests
+        run: python -m unittest discover -v
+
       - name: Run bot once
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
