@@ -1,4 +1,5 @@
 """Channel engagement: pinned welcome, evening poll, and a weekly shareable introduction."""
+import os
 import sys
 import time
 from urllib.parse import urlencode
